@@ -219,6 +219,9 @@
         <a href="#/page/disclaimer" data-nav="disclaimer" class="px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 hover:bg-slate-200 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 flex items-center gap-2">
           <span data-i8-slot="warning" data-i8-size="17" data-i8-color="f59e0b"></span><span>Disclaimer</span>
         </a>
+        <a href="#/page/dmca" data-nav="dmca" class="px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 hover:bg-slate-200 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 flex items-center gap-2">
+          <span data-i8-slot="shield" data-i8-size="17" data-i8-color="10b981"></span><span>DMCA</span>
+        </a>
         <a href="#/page/terms" data-nav="terms" class="px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 hover:bg-slate-200 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 flex items-center gap-2">
           <span data-i8-slot="document" data-i8-size="17" data-i8-color="0ea5e9"></span><span>Terms</span>
         </a>
@@ -274,6 +277,7 @@
           <a href="#/page/about" class="px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-500 text-slate-600 dark:text-slate-300">About</a>
           <a href="#/page/privacy-policy" class="px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-500 text-slate-600 dark:text-slate-300">Privacy Policy</a>
           <a href="#/page/disclaimer" class="px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-500 text-slate-600 dark:text-slate-300">Disclaimer</a>
+          <a href="#/page/dmca" class="px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-500 text-slate-600 dark:text-slate-300">DMCA</a>
           <a href="#/page/terms" class="px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-500 text-slate-600 dark:text-slate-300">Terms</a>
           <a href="#/page/contact" class="px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-500 text-slate-600 dark:text-slate-300">Contact</a>
         </div>
@@ -372,6 +376,7 @@
         <a href="#/page/about" class="hover:text-slate-900 dark:hover:text-white transition">About Us</a>
         <a href="#/page/privacy-policy" class="hover:text-slate-900 dark:hover:text-white transition">Privacy Policy</a>
         <a href="#/page/disclaimer" class="hover:text-slate-900 dark:hover:text-white transition">Disclaimer</a>
+        <a href="#/page/dmca" class="hover:text-slate-900 dark:hover:text-white transition">DMCA</a>
         <a href="#/page/terms" class="hover:text-slate-900 dark:hover:text-white transition">Terms &amp; Conditions</a>
         <a href="#/page/contact" class="hover:text-slate-900 dark:hover:text-white transition">Contact</a>
       </nav>
@@ -869,6 +874,18 @@
         body: `
           <p>All games, thumbnails, and preview media are provided for informational and entertainment purposes on an "as-is" and "as-available" basis. Availability, CDN routing, and gameplay performance may vary by region and device.</p>
           <p>Trademarks, game titles, and intellectual property belong to their respective owners and developers.</p>
+        `
+      },
+      'dmca': {
+        title: 'DMCA & Copyright Removal Policy',
+        updated: 'Last updated: December 2026',
+        body: `
+          <p>DEWATHEMES respects the intellectual property rights of game developers, publishers, and other creators. We review properly submitted copyright complaints concerning material displayed or linked on this website.</p>
+          <h2 class="text-base font-bold text-slate-900 dark:text-white pt-1">Submit a copyright notice</h2>
+          <p>Please email <a class="text-brand-600 dark:text-brand-300 underline" href="mailto:contact@dewathemes.it.com">contact@dewathemes.it.com</a> with the copyrighted work, the exact page or game URL, your contact details, a statement that you believe the use is unauthorized, and a statement that the information is accurate and that you are the rights holder or authorized to act for the rights holder.</p>
+          <h2 class="text-base font-bold text-slate-900 dark:text-white pt-1">Review and response</h2>
+          <p>We may temporarily disable or remove the reported listing while reviewing a complete notice. If additional information is required, we will contact the sender. Submitting a notice does not guarantee removal, and knowingly false claims may have legal consequences.</p>
+          <p>Where a game is hosted by a third-party provider, we may also refer the request to that provider or rights holder because we may not control the underlying game files.</p>
         `
       },
       'terms': {
