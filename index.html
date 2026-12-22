@@ -12,7 +12,7 @@
   <meta id="ogTitle" property="og:title" content="DEWATHEMES — Game HTML5 Gratis Instan" />
   <meta id="ogDescription" property="og:description" content="Koleksi game HTML5 terkurasi: Action, Adventure, Puzzle, Casual & Shooter. Klik dan mainkan langsung." />
   <meta property="og:type" content="website" />
-  <link id="manifestLink" rel="manifest" href="" />
+  <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="preconnect" href="https://img.icons8.com" crossorigin />
   <link rel="preconnect" href="https://feed.gamelauncher.net" crossorigin />
   <link rel="preconnect" href="https://webglfeed.gamelauncher.net" crossorigin />
@@ -39,8 +39,7 @@
     };
   </script>
   <style>
-    /* Deklarasi Font Lokal FUNNY BLONDE */
-    /* Pastikan file font berada di folder yang sama dengan file HTML ini */
+    /* Gunakan system font agar teks konsisten dan tidak bergantung pada font eksternal/lokal. */
     @font-face {
       font-family: 'FUNNY BLONDE';
       src: local('FUNNY BLONDE'),
@@ -57,14 +56,8 @@
       font-display: swap;
     }
 
-    /* Terapkan FUNNY BLONDE ke seluruh elemen teks */
-    html,
-    body,
-    *,
-    *::before,
-    *::after {
-      font-family: 'FUNNY BLONDE', system-ui, sans-serif !important;
-    }
+    html, body { font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+    button, input { font: inherit; }
 
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
@@ -792,30 +785,6 @@
         }
       }
 
-      const catalogSeeds = [
-        ['moo-harbor', 'Moo Harbor', 'Adventure Games'],
-        ['flip-and-match', 'Flip And Match', 'Puzzle Games'],
-        ['snow-panda', 'Snow Panda', 'Casual Games'],
-        ['cube-shooter', 'Cube Shooter', 'Shooter Games'],
-        ['gem-merge', 'Gem Merge', 'Puzzle Games'],
-        ['bike-stunt', 'Bike Stunt', 'Action Games'],
-        ['99-nights-survival', '99 Nights Survival', 'Action Games'],
-        ['age-of-cats', 'Age Of Cats', 'Casual Games'],
-        ['duck-survivor', 'Duck Survivor', 'Action Games'],
-        ['idle-kitty-miner', 'Idle Kitty Miner', 'Casual Games'],
-        ['mom-life-simulator', 'Mom Life Simulator', 'Casual Games'],
-        ['plants-vs-brainrot', 'Plants Vs Brainrot', 'Logical Games'],
-        ['war-of-gears', 'War Of Gears', 'Action Games'],
-        ['stickman-dash', 'Stickman Dash', 'Action Games']
-      ];
-
-      for (const [slug, title, cat] of catalogSeeds) {
-        if (map.size >= 125) break;
-        if (!map.has(slug)) {
-          map.set(slug, { slug, title, url: `https://html5.gamelauncher.net/game/${slug}`, categories: [cat] });
-        }
-      }
-
       return Array.from(map.values());
     }
 
@@ -827,7 +796,9 @@
     let currentGame = null;
     let currentEmbedList = [];
     let currentEmbedIdx = 0;
-    let favorites = JSON.parse(localStorage.getItem('gl_favorites') || '[]');
+    let favorites = [];
+    try { favorites = JSON.parse(localStorage.getItem('dewathemes_favorites') || '[]'); } catch (_) { favorites = []; }
+    if (!Array.isArray(favorites)) favorites = [];
 
     const catalogView = document.getElementById('catalogView');
     const detailView = document.getElementById('detailView');
@@ -910,7 +881,7 @@
         title: 'Contact & DMCA / Compliance',
         updated: 'Last updated: December 2026',
         body: `
-          <p>For partnership inquiries, advertising/AdSense compliance questions, or rights/removal requests, please reach out through our editorial compliance desk at <strong>compliance@dewathemes.com</strong>.</p>
+          <p>For partnership inquiries, advertising questions, or rights/removal requests, please contact our editorial team at <a class="text-brand-600 dark:text-brand-300 underline" href="mailto:contact@dewathemes.it.com">contact@dewathemes.it.com</a>.</p>
           <p>Include the game title, relevant details, and proof of authority so our team can review your request promptly.</p>
         `
       }
@@ -992,7 +963,7 @@
         favorites.push(slug);
         showToast('Ditambahkan ke favorit');
       }
-      localStorage.setItem('gl_favorites', JSON.stringify(favorites));
+      localStorage.setItem('dewathemes_favorites', JSON.stringify(favorites));
       favCount.textContent = favorites.length;
       updateDetailFavIcon();
       renderGames();
@@ -1018,7 +989,7 @@
     function applyTheme(mode) {
       const isDark = mode === 'dark';
       document.documentElement.classList.toggle('dark', isDark);
-      localStorage.setItem('rpm_theme', mode);
+      localStorage.setItem('dewathemes_theme', mode);
       if (themeIcon) {
         themeIcon.dataset.i8Slot = isDark ? 'sun' : 'moon';
         themeIcon.dataset.i8Color = 'auto';
@@ -1070,7 +1041,6 @@
       const videoCandidates = getVideoPreviewCandidates(game);
       const videoAttr = JSON.stringify(videoCandidates).replace(/"/g, '&quot;');
       const isPriority = index < 6;
-      const rating = (4.5 + ((game.slug.length * 7) % 5) / 10).toFixed(1);
       const isHot = index < 3 || (game.categories.includes('New Games') && index < 8);
 
       return `
@@ -1139,8 +1109,8 @@
               ${game.title}
             </h2>
             <div class="flex items-center justify-between text-[10px] text-slate-600 dark:text-slate-400">
-              <span class="inline-flex items-center gap-0.5 font-semibold text-slate-800 dark:text-slate-200">
-                ${icons8Icon('star', 12, 'auto')}${rating}
+              <span class="inline-flex items-center gap-1 font-medium text-slate-500 dark:text-slate-400">
+                ${icons8Icon('gamepad', 12, 'auto')}HTML5
               </span>
               <div class="flex items-center gap-1">
                 <button
@@ -1372,8 +1342,7 @@
       currentEmbedList = getDirectGameEmbedUrls(game);
       currentEmbedIdx = 0;
 
-      const rating = (4.5 + ((game.slug.length * 7) % 5) / 10).toFixed(1);
-      detailCtrStat.innerHTML = `${icons8Icon('star', 15, 'fbbf24')}<span>${rating} • Siap Main</span>`;
+      detailCtrStat.innerHTML = `${icons8Icon('gamepad', 15, '10b981')}<span>Game HTML5</span>`;
 
       detailTitle.textContent = game.title;
       detailCategories.innerHTML = game.categories.map(cat =>
@@ -1546,24 +1515,6 @@
     if (mobileNavFav) mobileNavFav.addEventListener('click', () => { if (favFilterBtn) favFilterBtn.click(); });
 
     function setupPwa() {
-      const manifest = {
-        name: 'DEWATHEMES — HTML5 Game Hub',
-        short_name: 'DEWATHEMES',
-        start_url: './',
-        display: 'standalone',
-        background_color: '#020617',
-        theme_color: '#7c3aed',
-        icons: [
-          {
-            src: 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="40" fill="#7c3aed"/><path d="M52 108h88M96 64v88" stroke="#fff" stroke-width="16" stroke-linecap="round"/></svg>'),
-            sizes: '192x192',
-            type: 'image/svg+xml'
-          }
-        ]
-      };
-      const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
-      document.getElementById('manifestLink').href = URL.createObjectURL(blob);
-
       // Deteksi apakah sedang berjalan di dalam aplikasi (PWA standalone / TWA / iOS WebApp)
       const isRunningAsApp =
         window.matchMedia('(display-mode: standalone)').matches ||
@@ -1575,7 +1526,7 @@
       const pwaPopupInstallBtn = document.getElementById('pwaPopupInstallBtn');
       const pwaPopupCloseBtn = document.getElementById('pwaPopupCloseBtn');
       const pwaPopupHint = document.getElementById('pwaPopupHint');
-      const SESSION_DISMISS_KEY = 'rpm_pwa_popup_hidden_session';
+      const SESSION_DISMISS_KEY = 'dewathemes_pwa_popup_hidden_session';
 
       if (isRunningAsApp) {
         if (pwaTopPopup) pwaTopPopup.classList.add('hidden');
@@ -1638,32 +1589,12 @@
       });
 
       if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-        const swCode = `
-          const CACHE_NAME = 'rpm-site-v1';
-          self.addEventListener('install', (e) => self.skipWaiting());
-          self.addEventListener('activate', (e) => {
-            e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE_NAME).map(k => caches.delete(k)))));
-          });
-          self.addEventListener('fetch', (e) => {
-            if (e.request.method !== 'GET') return;
-            e.respondWith(
-              caches.match(e.request).then(cached => cached || fetch(e.request).then(res => {
-                if (res && res.status === 200 && res.type === 'basic') {
-                  const clone = res.clone();
-                  caches.open(CACHE_NAME).then(c => c.put(e.request, clone));
-                }
-                return res;
-              }).catch(() => cached))
-            );
-          });
-        `;
-        const swBlob = new Blob([swCode], { type: 'application/javascript' });
-        navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
+        navigator.serviceWorker.register('./sw.js').catch(err => console.warn('DEWATHEMES service worker:', err));
       }
     }
 
     function init() {
-      const savedTheme = localStorage.getItem('rpm_theme') || 'dark';
+      const savedTheme = localStorage.getItem('dewathemes_theme') || 'dark';
       hydrateIcons8Slots(document);
       applyTheme(savedTheme);
       setupPwa();
