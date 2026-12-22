@@ -1,0 +1,1678 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DEWATHEMES — Mainkan Game HTML5 Gratis Langsung di Browser</title>
+  <meta id="metaDescription" name="description" content="Mainkan ratusan game HTML5 gratis tanpa instalasi di HP maupun desktop. Aksi, petualangan, puzzle, dan shooter instan dengan mode PWA super cepat." />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#7c3aed" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta id="ogTitle" property="og:title" content="DEWATHEMES — Game HTML5 Gratis Instan" />
+  <meta id="ogDescription" property="og:description" content="Koleksi game HTML5 terkurasi: Action, Adventure, Puzzle, Casual & Shooter. Klik dan mainkan langsung." />
+  <meta property="og:type" content="website" />
+  <link id="manifestLink" rel="manifest" href="" />
+  <link rel="preconnect" href="https://img.icons8.com" crossorigin />
+  <link rel="preconnect" href="https://feed.gamelauncher.net" crossorigin />
+  <link rel="preconnect" href="https://webglfeed.gamelauncher.net" crossorigin />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            // Mengatur Funny Blonde sebagai font sans utama
+            sans: ['"FUNNY BLONDE"', 'system-ui', 'sans-serif']
+          },
+          colors: {
+            brand: {
+              300: '#c4b5fd',
+              500: '#8b5cf6',
+              600: '#7c3aed',
+              700: '#6d28d9'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Deklarasi Font Lokal FUNNY BLONDE */
+    /* Pastikan file font berada di folder yang sama dengan file HTML ini */
+    @font-face {
+      font-family: 'FUNNY BLONDE';
+      src: local('FUNNY BLONDE'),
+           local('FUNNYBLONDE'),
+           url('./FUNNY BLONDE.woff') format('woff'),
+           url('./FUNNY BLONDE.otf') format('opentype'),
+           url('./FUNNY BLONDE.ttf') format('truetype'),
+           url('./FUNNYBLONDE.woff2') format('woff2'),
+           url('./FUNNYBLONDE.woff') format('woff'),
+           url('./FUNNYBLONDE.otf') format('opentype'),
+           url('./FUNNYBLONDE.ttf') format('truetype');
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    /* Terapkan FUNNY BLONDE ke seluruh elemen teks */
+    html,
+    body,
+    *,
+    *::before,
+    *::after {
+      font-family: 'FUNNY BLONDE', system-ui, sans-serif !important;
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .catalog-section { content-visibility: auto; contain-intrinsic-size: 0 720px; }
+    .game-card { content-visibility: auto; contain-intrinsic-size: 220px 270px; }
+    .i8-icon { display: inline-block; object-fit: contain; vertical-align: middle; flex-shrink: 0; }
+
+    /* Efek 3D saja (tanpa palet warna-warni khusus) */
+    .btn-3d {
+      border-bottom-width: 4px !important;
+      box-shadow: 0 4px 0 rgba(15, 23, 42, 0.25), 0 8px 14px rgba(15, 23, 42, 0.14);
+      transform: translateY(0);
+      transition: transform 0.12s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.12s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .dark .btn-3d {
+      box-shadow: 0 4px 0 rgba(2, 6, 23, 0.85), 0 8px 16px rgba(0, 0, 0, 0.45);
+    }
+    .btn-3d:hover {
+      transform: translateY(-2px);
+    }
+    .btn-3d:active {
+      transform: translateY(3px);
+      border-bottom-width: 2px !important;
+      box-shadow: 0 1px 0 rgba(15, 23, 42, 0.25), 0 3px 6px rgba(15, 23, 42, 0.12);
+    }
+
+    .card-3d {
+      border-bottom-width: 4px !important;
+      box-shadow: 0 6px 0 rgba(15, 23, 42, 0.18), 0 12px 20px rgba(15, 23, 42, 0.12);
+      transform: translateY(0);
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .dark .card-3d {
+      box-shadow: 0 6px 0 rgba(2, 6, 23, 0.9), 0 14px 24px rgba(0, 0, 0, 0.5);
+    }
+    .card-3d:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 0 rgba(15, 23, 42, 0.22), 0 18px 26px rgba(15, 23, 42, 0.2);
+    }
+    .dark .card-3d:hover {
+      box-shadow: 0 10px 0 rgba(2, 6, 23, 0.95), 0 18px 28px rgba(0, 0, 0, 0.6);
+    }
+    .card-3d:active {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 rgba(15, 23, 42, 0.25);
+    }
+  </style>
+  <script id="jsonLdSchema" type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      "name": "DEWATHEMES — HTML5 Game Hub",
+      "description": "Portal game HTML5 gratis dengan pemuatan cepat dan dukungan PWA."
+    }
+  </script>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen flex flex-col antialiased pb-16 sm:pb-0 transition-colors duration-200 font-sans">
+  <!-- PWA Install Pop-up Banner (Hanya di browser baru dibuka, tidak di aplikasi, bisa di-hide) -->
+  <div id="pwaTopPopup" class="hidden sticky top-0 z-50 bg-gradient-to-r from-brand-700 via-brand-600 to-fuchsia-600 text-white border-b border-white/15 shadow-lg">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-8 h-8 rounded-lg bg-white/15 flex items-center justify-center shrink-0" data-i8-slot="download" data-i8-size="18" data-i8-color="ffffff"></div>
+        <div class="min-w-0">
+          <p class="text-xs sm:text-sm font-bold leading-tight truncate">Install DEWATHEMES App</p>
+          <p id="pwaPopupHint" class="text-[11px] text-white/85 leading-tight truncate">Mainkan game HTML5 lebih cepat langsung dari layar utama.</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="pwaPopupInstallBtn" class="btn-3d px-3 py-1.5 rounded-xl bg-white text-slate-950 text-xs font-bold transition">
+          Install
+        </button>
+        <button id="pwaPopupCloseBtn" class="btn-3d p-1.5 rounded-xl bg-slate-950/30 hover:bg-slate-950/50 text-white transition" title="Sembunyikan" aria-label="Hide PWA popup">
+          <span data-i8-slot="close" data-i8-size="16" data-i8-color="ffffff"></span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header Internasional (Muncul Kembali + Hamburger Mobile) -->
+  <header class="sticky top-0 z-40 bg-white/90 dark:bg-slate-950/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <!-- Brand Logo -->
+      <div class="flex items-center gap-5 shrink-0">
+        <a href="#top" id="brandHomeLink" class="flex items-center gap-2.5 group">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-500 to-fuchsia-600 flex items-center justify-center shadow-lg shadow-brand-600/25" data-i8-slot="rocket" data-i8-size="22" data-i8-color="ffffff"></div>
+          <div class="flex items-center">
+            <span class="font-extrabold text-base sm:text-xl tracking-wide bg-gradient-to-r from-amber-400 via-pink-500 to-violet-500 bg-clip-text text-transparent">DEWATHEMES</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation (AdSense / International Standard) -->
+        <nav class="hidden lg:flex items-center gap-4 text-xs font-semibold text-slate-600 dark:text-slate-300">
+          <a href="#top" data-nav="home" class="hover:text-slate-900 dark:hover:text-white transition">Games</a>
+          <a href="#/page/about" data-nav="about" class="hover:text-slate-900 dark:hover:text-white transition">About</a>
+          <a href="#/page/privacy-policy" data-nav="privacy-policy" class="hover:text-slate-900 dark:hover:text-white transition">Privacy</a>
+          <a href="#/page/disclaimer" data-nav="disclaimer" class="hover:text-slate-900 dark:hover:text-white transition">Disclaimer</a>
+          <a href="#/page/contact" data-nav="contact" class="hover:text-slate-900 dark:hover:text-white transition">Contact</a>
+        </nav>
+      </div>
+
+      <!-- Kolom Pencarian -->
+      <div class="relative flex-1 min-w-[180px] max-w-md hidden md:block">
+        <span class="absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" data-i8-slot="search" data-i8-size="16" data-i8-color="94a3b8"></span>
+        <input
+          id="searchInput"
+          type="search"
+          placeholder="Search games or categories..."
+          class="w-full pl-10 pr-9 py-2 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 focus:border-brand-500 focus:outline-none text-sm text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 transition"
+        />
+        <button id="clearSearchBtn" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-900 dark:hover:text-white text-sm px-1" aria-label="Clear search" data-i8-slot="close" data-i8-size="16" data-i8-color="94a3b8"></button>
+      </div>
+
+      <!-- Tombol Aksi + Dual Theme Toggle + Hamburger Mobile -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="themeToggleBtn" class="btn-3d p-2 rounded-xl bg-slate-100 dark:bg-slate-900 hover:bg-slate-200 dark:hover:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-100 transition" title="Ganti Mode Terang / Gelap" aria-label="Toggle theme">
+          <span id="themeIcon" data-i8-slot="sun" data-i8-size="18" data-i8-color="auto"></span>
+        </button>
+        <button id="installPwaBtn" class="btn-3d hidden px-3 py-2 rounded-xl bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-950 border border-slate-950 dark:border-slate-300 text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition">
+          <span data-i8-slot="download" data-i8-size="16" data-i8-color="auto"></span>
+          <span class="hidden sm:inline">Install App</span>
+        </button>
+        <button id="randomGameBtn" class="btn-3d px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-900 hover:bg-slate-200 dark:hover:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-100 flex items-center gap-1.5 transition" title="Random Game">
+          <span data-i8-slot="dice" data-i8-size="16" data-i8-color="auto"></span>
+          <span class="hidden sm:inline">Random</span>
+        </button>
+        <button id="favFilterBtn" class="btn-3d px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-900 hover:bg-slate-200 dark:hover:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-100 flex items-center gap-1.5 transition" title="Favorites">
+          <span data-i8-slot="heart-solid" data-i8-size="16" data-i8-color="auto"></span>
+          <span id="favCount" class="text-xs text-slate-700 dark:text-slate-200">0</span>
+        </button>
+        <button id="hamburgerBtn" class="btn-3d lg:hidden p-2 rounded-xl bg-slate-100 dark:bg-slate-900 hover:bg-slate-200 dark:hover:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-100 transition" aria-label="Open menu" aria-expanded="false">
+          <span data-i8-slot="menu" data-i8-size="20" data-i8-color="auto"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Hamburger Drawer Menu -->
+    <div id="mobileDrawer" class="hidden lg:hidden border-t border-slate-200 dark:border-slate-800 bg-white/98 dark:bg-slate-950/98 px-4 py-4 space-y-4">
+      <div class="relative">
+        <span class="absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" data-i8-slot="search" data-i8-size="16" data-i8-color="94a3b8"></span>
+        <input
+          id="mobileSearchInput"
+          type="search"
+          placeholder="Search games or categories..."
+          class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 focus:border-brand-500 focus:outline-none text-sm text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 transition"
+        />
+      </div>
+      <nav class="grid grid-cols-2 gap-2 text-sm font-semibold text-slate-700 dark:text-slate-200">
+        <a href="#top" data-nav="home" class="px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 hover:bg-slate-200 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 flex items-center gap-2">
+          <span data-i8-slot="home" data-i8-size="17" data-i8-color="8b5cf6"></span><span>Games</span>
+        </a>
+        <a href="#/page/about" data-nav="about" class="px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 hover:bg-slate-200 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 flex items-center gap-2">
+          <span data-i8-slot="info" data-i8-size="17" data-i8-color="8b5cf6"></span><span>About Us</span>
+        </a>
+        <a href="#/page/privacy-policy" data-nav="privacy-policy" class="px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 hover:bg-slate-200 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 flex items-center gap-2">
+          <span data-i8-slot="shield" data-i8-size="17" data-i8-color="10b981"></span><span>Privacy Policy</span>
+        </a>
+        <a href="#/page/disclaimer" data-nav="disclaimer" class="px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 hover:bg-slate-200 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 flex items-center gap-2">
+          <span data-i8-slot="warning" data-i8-size="17" data-i8-color="f59e0b"></span><span>Disclaimer</span>
+        </a>
+        <a href="#/page/terms" data-nav="terms" class="px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 hover:bg-slate-200 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 flex items-center gap-2">
+          <span data-i8-slot="document" data-i8-size="17" data-i8-color="0ea5e9"></span><span>Terms</span>
+        </a>
+        <a href="#/page/contact" data-nav="contact" class="px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 hover:bg-slate-200 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 flex items-center gap-2">
+          <span data-i8-slot="mail" data-i8-size="17" data-i8-color="d946ef"></span><span>Contact</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Konten Utama -->
+  <main id="top" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-5 space-y-6">
+
+    <!-- Tampilan Beranda (Tanpa Hero: Langsung Kategori di Bawah Header + Grid Game) -->
+    <div id="catalogView" class="space-y-6">
+      <!-- Bar Filter Kategori (Langsung di bawah header, tanpa judul/counter) -->
+      <section aria-label="Game categories">
+        <div id="categoryTabs" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
+          <!-- Diisi dinamis oleh JS -->
+        </div>
+      </section>
+
+      <!-- Grid Kartu Game (Padat & Tampil per Kategori) -->
+      <section id="gamesGrid" class="catalog-section space-y-6">
+        <!-- Diisi dinamis oleh JS -->
+      </section>
+
+      <!-- State Kosong Jika Tidak Ada Hasil -->
+      <div id="emptyState" class="hidden py-16 text-center rounded-3xl border border-dashed border-slate-300 dark:border-slate-800 bg-white/60 dark:bg-slate-900/40">
+        <div class="w-14 h-14 mx-auto rounded-2xl bg-slate-200 dark:bg-slate-800 flex items-center justify-center mb-4" data-i8-slot="sad" data-i8-size="30" data-i8-color="94a3b8"></div>
+        <h3 class="text-lg font-bold text-slate-900 dark:text-white">Game tidak ditemukan</h3>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Coba kata kunci pencarian lain atau pilih kategori berbeda.</p>
+        <button id="resetFilterBtn" class="mt-4 px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-500 text-white text-sm font-semibold transition">
+          Reset Filter
+        </button>
+      </div>
+
+      <!-- Direktori Link Kategori Eksternal dari JSON (disembunyikan agar link sumber tidak tampil) -->
+      <section class="hidden pt-4 border-t border-slate-800/80 space-y-3" aria-hidden="true">
+        <h2 class="text-sm font-semibold uppercase tracking-wider text-slate-400">Indeks Kategori Sumber</h2>
+        <div id="sourceCategoryLinks" class="flex flex-wrap gap-2"></div>
+      </section>
+    </div>
+
+    <!-- Tampilan Halaman Editorial Legal & Standar Google AdSense -->
+    <section id="editorialPageView" class="hidden max-w-4xl mx-auto space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <button id="backFromPageBtn" class="px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 text-sm font-semibold flex items-center gap-2 transition">
+          <i class="uil uil-angle-left text-lg"></i>
+          <span>Back to Games</span>
+        </button>
+        <div id="pageSwitcher" class="flex flex-wrap gap-1.5 text-xs">
+          <a href="#/page/about" class="px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-500 text-slate-600 dark:text-slate-300">About</a>
+          <a href="#/page/privacy-policy" class="px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-500 text-slate-600 dark:text-slate-300">Privacy Policy</a>
+          <a href="#/page/disclaimer" class="px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-500 text-slate-600 dark:text-slate-300">Disclaimer</a>
+          <a href="#/page/terms" class="px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-500 text-slate-600 dark:text-slate-300">Terms</a>
+          <a href="#/page/contact" class="px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-500 text-slate-600 dark:text-slate-300">Contact</a>
+        </div>
+      </div>
+
+      <article class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 space-y-5">
+        <div class="border-b border-slate-200 dark:border-slate-800 pb-4 space-y-1">
+          <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emerald-500 dark:text-emerald-400">
+            <span data-i8-slot="shield" data-i8-size="15" data-i8-color="10b981"></span>
+            <span>Google AdSense &amp; International Compliance</span>
+          </span>
+          <h1 id="editorialPageTitle" class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">Privacy Policy</h1>
+          <p id="editorialPageUpdated" class="text-xs text-slate-500 dark:text-slate-400">Last updated: December 2026</p>
+        </div>
+        <div id="editorialPageContent" class="space-y-4 text-sm leading-relaxed text-slate-600 dark:text-slate-300"></div>
+      </article>
+    </section>
+
+    <!-- Tampilan Halaman Detail Game Mandiri (Embed Bersih) -->
+    <section id="detailView" class="hidden space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <button id="backToCatalogBtn" class="px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 text-sm font-semibold flex items-center gap-2 transition">
+          <span data-i8-slot="chevron-left" data-i8-size="18" data-i8-color="auto"></span>
+          <span>Kembali ke Daftar</span>
+        </button>
+
+        <div class="flex items-center gap-2">
+          <button id="switchServerBtn" class="px-3 py-2 rounded-xl bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 text-xs sm:text-sm font-medium flex items-center gap-1.5 transition" title="Coba server CDN berikutnya">
+            <span data-i8-slot="swap" data-i8-size="16" data-i8-color="8b5cf6"></span>
+            <span>Ganti Server (<span id="serverIndexText">1/2</span>)</span>
+          </button>
+          <button id="detailFavBtn" class="p-2 rounded-xl bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 transition" title="Simpan ke Favorit">
+            <span data-i8-slot="heart" data-i8-size="20" data-i8-color="auto"></span>
+          </button>
+          <button id="fullscreenBtn" class="p-2 rounded-xl bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 transition" title="Layar Penuh">
+            <span data-i8-slot="fullscreen" data-i8-size="20" data-i8-color="auto"></span>
+          </button>
+        </div>
+      </div>
+
+      <div id="iframeWrapper" class="relative w-full aspect-video min-h-[360px] lg:min-h-[540px] rounded-2xl overflow-hidden bg-black border border-slate-800 shadow-2xl">
+        <iframe
+          id="gameIframe"
+          src=""
+          class="w-full h-full border-0"
+          allow="fullscreen; autoplay; gamepad"
+          sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
+          loading="eager"
+        ></iframe>
+      </div>
+
+      <article class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 sm:p-7 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 dark:border-slate-800/80 pb-5">
+          <div class="space-y-2">
+            <div class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-brand-600 dark:text-brand-300">
+              <span data-i8-slot="book" data-i8-size="15" data-i8-color="8b5cf6"></span>
+              <span>Editorial &amp; Panduan Bermain</span>
+            </div>
+            <h1 id="detailTitle" class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">Judul Game</h1>
+            <div id="detailCategories" class="flex flex-wrap gap-1.5"></div>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 self-start sm:self-center">
+            <span id="detailCtrStat" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-xs font-bold text-emerald-600 dark:text-emerald-300">
+              <span data-i8-slot="star" data-i8-size="15" data-i8-color="fbbf24"></span>
+              <span>4.8 • Populer</span>
+            </span>
+            <div id="detailHighlightBadge" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 text-xs font-medium text-slate-700 dark:text-slate-300">
+              <span data-i8-slot="bolt" data-i8-size="16" data-i8-color="fbbf24"></span>
+              <span>Siap Dimainkan di Browser</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="editorialBody" class="grid grid-cols-1 lg:grid-cols-3 gap-6 text-sm leading-relaxed text-slate-600 dark:text-slate-300"></div>
+      </article>
+
+      <div class="space-y-3 pt-2">
+        <h2 class="text-sm font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
+          <span data-i8-slot="apps" data-i8-size="16" data-i8-color="8b5cf6"></span>
+          <span>Game Serupa</span>
+        </h2>
+        <div id="relatedGamesGrid" class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-2 sm:gap-2.5"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer Internasional (Google AdSense Ready) -->
+  <footer class="border-t border-slate-200 dark:border-slate-800/80 bg-white/90 dark:bg-slate-950/90 mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div class="space-y-1">
+        <p class="text-sm font-extrabold tracking-wide bg-gradient-to-r from-amber-400 via-pink-500 to-violet-500 bg-clip-text text-transparent">DEWATHEMES</p>
+        <p class="text-xs text-slate-500 dark:text-slate-400">International HTML5 gaming hub built for fast loading, editorial clarity, and AdSense compliance.</p>
+      </div>
+      <nav class="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium text-slate-500 dark:text-slate-400">
+        <a href="#top" class="hover:text-slate-900 dark:hover:text-white transition">Home</a>
+        <a href="#/page/about" class="hover:text-slate-900 dark:hover:text-white transition">About Us</a>
+        <a href="#/page/privacy-policy" class="hover:text-slate-900 dark:hover:text-white transition">Privacy Policy</a>
+        <a href="#/page/disclaimer" class="hover:text-slate-900 dark:hover:text-white transition">Disclaimer</a>
+        <a href="#/page/terms" class="hover:text-slate-900 dark:hover:text-white transition">Terms &amp; Conditions</a>
+        <a href="#/page/contact" class="hover:text-slate-900 dark:hover:text-white transition">Contact</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- Bottom Navigation Mobile (PWA Feel) -->
+  <nav class="sm:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 dark:bg-slate-950/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 px-3 py-2 flex items-center justify-around text-[11px] font-semibold">
+    <a href="#top" id="mobileNavHome" class="flex flex-col items-center gap-0.5 text-brand-600 dark:text-brand-300">
+      <span data-i8-slot="home" data-i8-size="18" data-i8-color="8b5cf6"></span>
+      <span>Beranda</span>
+    </a>
+    <button id="mobileNavRandom" class="flex flex-col items-center gap-0.5 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
+      <span data-i8-slot="dice" data-i8-size="18" data-i8-color="auto"></span>
+      <span>Acak</span>
+    </button>
+    <button id="mobileNavFav" class="flex flex-col items-center gap-0.5 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
+      <span data-i8-slot="heart" data-i8-size="18" data-i8-color="auto"></span>
+      <span>Favorit</span>
+    </button>
+  </nav>
+
+  <!-- Toast Notifikasi -->
+  <div id="toast" class="fixed bottom-20 sm:bottom-5 right-5 z-50 hidden px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-slate-800 border border-slate-700 text-white text-sm font-medium shadow-xl transition-all"></div>
+
+  <script>
+    const RAW_DATA = {
+      sourceUrl: "https://html5.gamelauncher.net/",
+      mainContent: `## New Games
+[Alien Deadzone](https://html5.gamelauncher.net/game/alien-deadzone)
+[Tribal Match](https://html5.gamelauncher.net/game/tribal-match)
+[Brainrots and Pets](https://html5.gamelauncher.net/game/brainrots-and-pets)
+[Super Archer](https://html5.gamelauncher.net/game/super-archer)
+[Trigger Master](https://html5.gamelauncher.net/game/trigger-master)
+[Timeless Trimble](https://html5.gamelauncher.net/game/timeless-trimble)
+[Tiles Puzzle](https://html5.gamelauncher.net/game/tiles-puzzle)
+[Stickman Escape](https://html5.gamelauncher.net/game/stickman-escape)
+[Super Hexer](https://html5.gamelauncher.net/game/super-hexer)
+[Tap Fun](https://html5.gamelauncher.net/game/tap-fun)
+[The Memory Matrix](https://html5.gamelauncher.net/game/the-memory-matrix)
+[Tile Merge](https://html5.gamelauncher.net/game/tile-merge)
+[Triangle Merge](https://html5.gamelauncher.net/game/triangle-merge)
+[Tiny Racers](https://html5.gamelauncher.net/game/tiny-racers)
+[Tribal Twist](https://html5.gamelauncher.net/game/tribal-twist)
+[Kabeer - Born to Fight](https://html5.gamelauncher.net/game/kabeer-born-to-fight)
+[Stickman Bow Master](https://html5.gamelauncher.net/game/stickman-bow-master)
+[Street Skater](https://html5.gamelauncher.net/game/street-skater)
+
+## Adventure Games
+[Gonist Adventure](https://html5.gamelauncher.net/game/gonist-adventure)
+[Red Ball Breakout](https://html5.gamelauncher.net/game/red-ball-breakout)
+[Candy Boy](https://html5.gamelauncher.net/game/candy-boy)
+[Snowland Adventure](https://html5.gamelauncher.net/game/snowland-adventure)
+[Heroes Rush Adventure](https://html5.gamelauncher.net/game/heroes-rush-adventure)
+[Shaolins Path](https://html5.gamelauncher.net/game/shaolins-path)
+[Adventure of Tommy](https://html5.gamelauncher.net/game/adventure-of-tommy)
+[Moo Harbor](https://html5.gamelauncher.net/game/moo-harbor)
+[Lily Adventure](https://html5.gamelauncher.net/game/lily-adventure)
+[Shadow Quest](https://html5.gamelauncher.net/game/shadow-quest)
+[Buddy Rescue](https://html5.gamelauncher.net/game/buddy-rescue)
+[Skyward Princess](https://html5.gamelauncher.net/game/skyward-princess)
+[Lukas Adventure](https://html5.gamelauncher.net/game/lukas-adventure)
+[Hidden Treasures](https://html5.gamelauncher.net/game/hidden-treasures)
+[Runner Boy Henry](https://html5.gamelauncher.net/game/runner-boy-henry)
+[Majestic Dash](https://html5.gamelauncher.net/game/majestic-dash)
+[Wizard Adventure](https://html5.gamelauncher.net/game/wizard-adventure)
+[Timeless Trimble](https://html5.gamelauncher.net/game/timeless-trimble)
+
+## Action Games
+[Target Tracer](https://html5.gamelauncher.net/game/target-tracer)
+[Metal Warfare Elite](https://html5.gamelauncher.net/game/metal-warfare-elite)
+[Fire Arc Dragon](https://html5.gamelauncher.net/game/fire-arc-dragon)
+[Tower Defender](https://html5.gamelauncher.net/game/tower-defender)
+[Face Breaker](https://html5.gamelauncher.net/game/face-breaker)
+[Stickman Payback](https://html5.gamelauncher.net/game/stickman-payback)
+[Sand Reaper](https://html5.gamelauncher.net/game/sand-reaper)
+[Zombie Slayer](https://html5.gamelauncher.net/game/zombie-slayer)
+[Hit Clash](https://html5.gamelauncher.net/game/hit-clash)
+[Stick Clash](https://html5.gamelauncher.net/game/stick-clash)
+[Urban Protector](https://html5.gamelauncher.net/game/urban-protector)
+[Car Fighter](https://html5.gamelauncher.net/game/car-fighter)
+[Urban Defence](https://html5.gamelauncher.net/game/urban-defence)
+[Zombie Breaker](https://html5.gamelauncher.net/game/zombie-breaker)
+[Bullet Man](https://html5.gamelauncher.net/game/bullet-man)
+[Ninja Phantom](https://html5.gamelauncher.net/game/ninja-phantom)
+[Zombie Redemption](https://html5.gamelauncher.net/game/zombie-redemption)
+[Stickman Dash](https://html5.gamelauncher.net/game/stickman-dash)
+
+## Casual Games
+[Block Blaster](https://html5.gamelauncher.net/game/block-blaster)
+[Art Solve Master](https://html5.gamelauncher.net/game/art-solve-master)
+[Battle Tower Quest](https://html5.gamelauncher.net/game/battle-tower-quest)
+[Wave Rider](https://html5.gamelauncher.net/game/wave-rider)
+[Monster Smash](https://html5.gamelauncher.net/game/monster-smash)
+[Watermelon Fun](https://html5.gamelauncher.net/game/watermelon-fun)
+[Snake Climb Rush](https://html5.gamelauncher.net/game/snake-climb-rush)
+[Tetra Challenge](https://html5.gamelauncher.net/game/tetra-challenge)
+[Hexa Puzzle Jam](https://html5.gamelauncher.net/game/hexa-puzzle-jam)
+[Honey Catcher](https://html5.gamelauncher.net/game/honey-catcher)
+[Ultimate Boat](https://html5.gamelauncher.net/game/ultimate-boat)
+[Satisly](https://html5.gamelauncher.net/game/satisly)
+[Wash Master Garage](https://html5.gamelauncher.net/game/wash-master-garage)
+[Solo Wheel Master](https://html5.gamelauncher.net/game/solo-wheel-master)
+[Ludo Roll Royale](https://html5.gamelauncher.net/game/ludo-roll-royale)
+[Kitty Shuffle](https://html5.gamelauncher.net/game/kitty-shuffle)
+[Magic Line Draw](https://html5.gamelauncher.net/game/magic-line-draw)
+[Bubble Burst Tower](https://html5.gamelauncher.net/game/bubble-burst-tower)
+
+## Logical Games
+[Card Master](https://html5.gamelauncher.net/game/card-master)
+[Color Fun](https://html5.gamelauncher.net/game/color-fun)
+[Triangle Merge](https://html5.gamelauncher.net/game/triangle-merge)
+[Tiles Puzzle](https://html5.gamelauncher.net/game/tiles-puzzle)
+[Number Linker](https://html5.gamelauncher.net/game/number-linker)
+[Magnet Fun](https://html5.gamelauncher.net/game/magnet-fun)
+[Light Stream](https://html5.gamelauncher.net/game/light-stream)
+[Mystic Stones](https://html5.gamelauncher.net/game/mystic-stones)
+[Pin Puzzle Escape](https://html5.gamelauncher.net/game/pin-puzzle-escape)
+[Mythical Merge](https://html5.gamelauncher.net/game/mythical-merge)
+[Zenith Rescue](https://html5.gamelauncher.net/game/zenith-rescue)
+[Detective And Thief](https://html5.gamelauncher.net/game/detective-and-thief)
+[Twisted Rummy](https://html5.gamelauncher.net/game/twisted-rummy)
+[Line Merge](https://html5.gamelauncher.net/game/line-merge)
+[Cat Challenge](https://html5.gamelauncher.net/game/cat-challenge)
+[Number Merger](https://html5.gamelauncher.net/game/number-merger)
+[Magical Water](https://html5.gamelauncher.net/game/magical-water)
+[Tap Puzzle](https://html5.gamelauncher.net/game/tap-puzzle)
+
+## Puzzle Games
+[Paper Merge](https://html5.gamelauncher.net/game/paper-merge)
+[Space Quest](https://html5.gamelauncher.net/game/space-quest)
+[Nut & Bolt Saga](https://html5.gamelauncher.net/game/nut-bolt-saga)
+[Puzzle Slide](https://html5.gamelauncher.net/game/puzzle-slide)
+[Outer Space](https://html5.gamelauncher.net/game/outer-space)
+[Brush & Paint Play](https://html5.gamelauncher.net/game/brush-paint-play)
+[Burst Hue](https://html5.gamelauncher.net/game/burst-hue)
+[Unscrew Wood](https://html5.gamelauncher.net/game/unscrew-wood)
+[Kitty Maze](https://html5.gamelauncher.net/game/kitty-maze)
+[Numerix Merge](https://html5.gamelauncher.net/game/numerix-merge)
+[Can You Find It](https://html5.gamelauncher.net/game/can-you-find-it)
+[Sugar Loop](https://html5.gamelauncher.net/game/sugar-loop)
+[Neon Booster](https://html5.gamelauncher.net/game/neon-booster)
+[Nature Night](https://html5.gamelauncher.net/game/nature-night)
+[Sugar Splash](https://html5.gamelauncher.net/game/sugar-splash)
+[Target Blocks](https://html5.gamelauncher.net/game/target-blocks)
+[King of Ball](https://html5.gamelauncher.net/game/king-of-ball)
+[Lost Mine Explorer](https://html5.gamelauncher.net/game/lost-mine-explorer)
+
+## Shooter Games
+[Impostor Battle](https://html5.gamelauncher.net/game/impostor-battle)
+[Poison Shooter](https://html5.gamelauncher.net/game/poison-shooter)
+[Astro Blaster](https://html5.gamelauncher.net/game/astro-blaster)
+[Shoot Battle](https://html5.gamelauncher.net/game/shoot-battle)
+[Missile Destroyer](https://html5.gamelauncher.net/game/missile-destroyer)
+[Wave Blaster](https://html5.gamelauncher.net/game/wave-blaster)
+[Dead Walk Night](https://html5.gamelauncher.net/game/dead-walk-night)
+[Arrow Clash](https://html5.gamelauncher.net/game/arrow-clash)
+[Charlie and Kittens](https://html5.gamelauncher.net/game/charlie-and-kittens)
+[Gun IQ](https://html5.gamelauncher.net/game/gun-iq)
+[Trigger Master](https://html5.gamelauncher.net/game/trigger-master)
+[Boss Blaze](https://html5.gamelauncher.net/game/boss-blaze)
+[Cannon Buddy](https://html5.gamelauncher.net/game/cannon-buddy)
+[Stickman Archary](https://html5.gamelauncher.net/game/stickman-archary)
+[Glow Sphere](https://html5.gamelauncher.net/game/glow-sphere)
+[Stickman Firefight](https://html5.gamelauncher.net/game/stickman-firefight)
+[Force Of Order](https://html5.gamelauncher.net/game/force-of-order)
+[Kick & Destroy](https://html5.gamelauncher.net/game/kick-destroy)`,
+      links: [
+        "https://html5.gamelauncher.net/game/little-difenders",
+        "https://html5.gamelauncher.net/game/battle-tower-quest",
+        "https://html5.gamelauncher.net/game/car-fighter",
+        "https://html5.gamelauncher.net/game/shoot-battle",
+        "https://html5.gamelauncher.net/game/kitty-shuffle",
+        "https://html5.gamelauncher.net/game/glow-sphere",
+        "https://html5.gamelauncher.net/game/target-blocks",
+        "https://html5.gamelauncher.net/game/moo-harbor",
+        "https://html5.gamelauncher.net/game/flip-and-match",
+        "https://html5.gamelauncher.net/game/snow-panda",
+        "https://html5.gamelauncher.net/category/casual",
+        "https://html5.gamelauncher.net/category/puzzle",
+        "https://html5.gamelauncher.net/category/arcade",
+        "https://html5.gamelauncher.net/category/adventure",
+        "https://html5.gamelauncher.net/category/action",
+        "https://html5.gamelauncher.net/category/shooter",
+        "https://html5.gamelauncher.net/category/logical",
+        "https://html5.gamelauncher.net/category/kids",
+        "https://html5.gamelauncher.net/category/educational",
+        "https://html5.gamelauncher.net/category/premium",
+        "https://html5.gamelauncher.net/category/sports",
+        "https://html5.gamelauncher.net/category/racing",
+        "https://html5.gamelauncher.net/categories",
+        "https://html5.gamelauncher.net/latest",
+        "https://portal.gamelauncher.net/"
+      ]
+    };
+
+    const CATEGORY_META = {
+      'New Games':       { label: 'New',       iconKey: 'sparkles' },
+      'Adventure Games': { label: 'Adventure', iconKey: 'compass'  },
+      'Action Games':    { label: 'Action',    iconKey: 'sword'    },
+      'Casual Games':    { label: 'Casual',    iconKey: 'smile'    },
+      'Logical Games':   { label: 'Logical',   iconKey: 'brain'    },
+      'Puzzle Games':    { label: 'Puzzle',    iconKey: 'puzzle'   },
+      'Shooter Games':   { label: 'Shooter',   iconKey: 'crosshair'}
+    };
+    // Icons8 Catalog + Fallback SVG agar ikon selalu bekerja di semua jaringan
+    const ICONS8_MAP = {
+      play:         { slug: 'play',         svg: '<polygon points="6 4 20 12 6 20 6 4"/>' },
+      heart:        { slug: 'like--v1',     svg: '<path d="M12 21s-7.5-4.7-9.5-9.2C1 8.4 3.4 5 7 5c2.1 0 3.9 1.1 5 2.7C13.1 6.1 14.9 5 17 5c3.6 0 6 3.4 4.5 6.8C19.5 16.3 12 21 12 21z"/>' },
+      'heart-solid':{ slug: 'like--v1',     svg: '<path fill="currentColor" d="M12 21s-7.5-4.7-9.5-9.2C1 8.4 3.4 5 7 5c2.1 0 3.9 1.1 5 2.7C13.1 6.1 14.9 5 17 5c3.6 0 6 3.4 4.5 6.8C19.5 16.3 12 21 12 21z"/>' },
+      star:         { slug: 'star--v1',     svg: '<polygon fill="currentColor" points="12 2.5 15 9 22 9.8 16.8 14.5 18.3 21.5 12 17.9 5.7 21.5 7.2 14.5 2 9.8 9 9 12 2.5"/>' },
+      share:        { slug: 'share--v1',    svg: '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="10.7" x2="15.4" y2="6.3"/><line x1="8.6" y1="13.3" x2="15.4" y2="17.7"/>' },
+      search:       { slug: 'search--v1',   svg: '<circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.6" y2="16.6"/>' },
+      close:        { slug: 'multiply',     svg: '<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>' },
+      menu:         { slug: 'menu--v1',     svg: '<line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>' },
+      sun:          { slug: 'sun--v1',      svg: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4m11.4-11.4 1.4-1.4"/>' },
+      moon:         { slug: 'moon-symbol',  svg: '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>' },
+      download:     { slug: 'download--v1', svg: '<path d="M12 3v12m0 0-4-4m4 4 4-4M4 19h16"/>' },
+      dice:         { slug: 'dice',         svg: '<rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/>' },
+      rocket:       { slug: 'rocket--v1',   svg: '<path d="M14 4c3 0 6 3 6 6-2 4-6 7-10 9l-4-4c2-4 5-8 9-11z"/><circle cx="14" cy="10" r="1.5"/>' },
+      home:         { slug: 'home--v1',     svg: '<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/>' },
+      info:         { slug: 'info--v1',     svg: '<circle cx="12" cy="12" r="9"/><line x1="12" y1="11" x2="12" y2="16"/><circle cx="12" cy="8" r="1" fill="currentColor"/>' },
+      shield:       { slug: 'shield--v1',   svg: '<path d="M12 3 4.5 6.5v6c0 4.6 3.2 7.8 7.5 9 4.3-1.2 7.5-4.4 7.5-9v-6L12 3z"/>' },
+      warning:      { slug: 'error--v1',    svg: '<path d="M12 3 2.5 20h19L12 3z"/><line x1="12" y1="9" x2="12" y2="14"/><circle cx="12" cy="17" r="1" fill="currentColor"/>' },
+      document:     { slug: 'document--v1', svg: '<path d="M6 3h9l5 5v13H6V3z"/><path d="M15 3v5h5"/>' },
+      mail:         { slug: 'mail--v1',     svg: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>' },
+      sad:          { slug: 'sad--v1',      svg: '<circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r="1" fill="currentColor"/><circle cx="15" cy="10" r="1" fill="currentColor"/><path d="M8.5 16.5c1-1.3 2.2-2 3.5-2s2.5.7 3.5 2"/>' },
+      'chevron-left':{ slug: 'chevron-left',svg: '<path d="m15 6-6 6 6 6"/>' },
+      swap:         { slug: 'data-transfer',svg: '<path d="M7 7h11l-3-3M17 17H6l3 3"/>' },
+      fullscreen:   { slug: 'full-screen',  svg: '<path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/>' },
+      book:         { slug: 'book--v1',     svg: '<path d="M4 5a2 2 0 0 1 2-2h14v18H6a2 2 0 0 0-2 2V5z"/>' },
+      bolt:         { slug: 'flash-on',     svg: '<polygon fill="currentColor" points="13 2 4 14 11 14 10 22 20 10 13 10 13 2"/>' },
+      apps:         { slug: 'circled-menu', svg: '<rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/>' },
+      'file-text':  { slug: 'document--v1', svg: '<path d="M6 3h9l5 5v13H6V3z"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="15" y2="17"/>' },
+      gamepad:      { slug: 'controller',   svg: '<rect x="2" y="7" width="20" height="10" rx="5"/><path d="M8 10v4M6 12h4"/><circle cx="16" cy="11" r="1" fill="currentColor"/><circle cx="18" cy="13" r="1" fill="currentColor"/>' },
+      bulb:         { slug: 'idea',         svg: '<path d="M9 18h6m-5 3h4M12 3a6 6 0 0 0-3.5 10.9c.7.5 1.2 1.2 1.4 2.1h4.2c.2-.9.7-1.6 1.4-2.1A6 6 0 0 0 12 3z"/>' },
+      sparkles:     { slug: 'sparkling',    svg: '<path d="m12 3 1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8L12 3z"/>' },
+      compass:      { slug: 'compass--v1',  svg: '<circle cx="12" cy="12" r="9"/><polygon points="16 8 13.5 13.5 8 16 10.5 10.5 16 8"/>' },
+      sword:        { slug: 'sword',        svg: '<path d="M14.5 4.5 19.5 9.5 9 20H4v-5L14.5 4.5z"/>' },
+      smile:        { slug: 'happy--v1',    svg: '<circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r="1" fill="currentColor"/><circle cx="15" cy="10" r="1" fill="currentColor"/><path d="M8.5 14.5c1 1.3 2.2 2 3.5 2s2.5-.7 3.5-2"/>' },
+      brain:        { slug: 'brain--v1',    svg: '<path d="M9 5a3 3 0 0 0-3 3c0 1.2.7 2.2 1.7 2.7A3 3 0 0 0 9 16v3h6v-3a3 3 0 0 0 1.3-5.3A3 3 0 0 0 15 5c-1.1 0-2.1.6-2.6 1.5L12 7l-.4-.5C11.1 5.6 10.1 5 9 5z"/>' },
+      puzzle:       { slug: 'puzzle--v1',   svg: '<path d="M10 4h4v2.5a1.5 1.5 0 0 0 3 0V4h3v4h-2.5a1.5 1.5 0 0 0 0 3H20v4h-4v2.5a1.5 1.5 0 0 1-3 0V15H9v-4H6.5a1.5 1.5 0 0 1 0-3H9V4h1z"/>' },
+      crosshair:    { slug: 'target--v1',   svg: '<circle cx="12" cy="12" r="7"/><line x1="12" y1="2" x2="12" y2="6"/><line x1="12" y1="18" x2="12" y2="22"/><line x1="2" y1="12" x2="6" y2="12"/><line x1="18" y1="12" x2="22" y2="12"/>' }
+    };
+
+    function resolveColorHex(color) {
+      if (color === 'auto') {
+        return document.documentElement.classList.contains('dark') ? 'e2e8f0' : '1e293b';
+      }
+      return String(color || 'ffffff').replace('#', '');
+    }
+
+    function icons8Icon(key, size = 18, color = 'auto', extraClass = '') {
+      const cfg = ICONS8_MAP[key] || ICONS8_MAP.apps;
+      const hex = resolveColorHex(color);
+      const src = `https://img.icons8.com/fluency-systems-regular/${Math.max(24, size * 2)}/${hex}/${cfg.slug}.png`;
+      return `
+        <span class="inline-flex items-center justify-center shrink-0 ${extraClass}" style="width:${size}px;height:${size}px;">
+          <img
+            src="${src}"
+            alt=""
+            width="${size}"
+            height="${size}"
+            loading="lazy"
+            decoding="async"
+            class="i8-icon w-full h-full"
+            onerror="this.style.display='none';this.nextElementSibling.style.display='block';"
+          />
+          <svg viewBox="0 0 24 24" fill="none" stroke="#${hex}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;width:${size}px;height:${size}px;" aria-hidden="true">${cfg.svg}</svg>
+        </span>
+      `;
+    }
+
+    function hydrateIcons8Slots(root = document) {
+      root.querySelectorAll('[data-i8-slot]').forEach(el => {
+        const key = el.dataset.i8Slot;
+        const size = parseInt(el.dataset.i8Size || '18', 10);
+        const color = el.dataset.i8Color || 'auto';
+        const extraClass = el.dataset.i8Class || '';
+        el.innerHTML = icons8Icon(key, size, color, extraClass);
+      });
+    }
+
+    // Komponen ikon Play berbasis Icons8
+    function renderIcons8PlayIcon(size = 16, color = 'ffffff', extraClass = 'ml-0.5') {
+      return icons8Icon('play', size, color, extraClass);
+    }
+
+    function slugToTitle(slug) {
+      return slug.split('-').filter(Boolean).map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+    }
+
+    // Pemetaan nama folder CDN yang berbeda dari judul/slug game
+    const CDN_FOLDER_OVERRIDES = {
+      'timeless-trimble': 'Timeless Tumble',
+      'super-dio-dash': 'Super Duo Dash',
+      'adventure-of-tommy': 'Advanture Of Tommy',
+      'journey-of-carter': 'Journey Of  Carter',
+      'zenifer-adventure': 'Zenifer  Adventure',
+      'urban-defence': 'Urban Defense',
+      'car-fighter': 'Car Fighter (1)',
+      'flying-slice': 'Flying Slice 3D',
+      'detective-and-thief': 'Detective & the thief',
+      'where-is-my-ice-cream': 'Where  Is My Ice Cream',
+      'nature-night': 'Nature Knight',
+      'hangcraft-battle': 'HangCraft Battle',
+      'kick-destroy': 'Kick & Destroy'
+    };
+
+    function getCdnFolderNames(game) {
+      const names = [];
+      if (CDN_FOLDER_OVERRIDES[game.slug]) names.push(CDN_FOLDER_OVERRIDES[game.slug]);
+      const cleanTitle = game.title.replace(/\s*-\s*/g, ' ').trim();
+      if (cleanTitle && !names.includes(cleanTitle)) names.push(cleanTitle);
+      const slugTitle = slugToTitle(game.slug);
+      if (slugTitle && !names.includes(slugTitle)) names.push(slugTitle);
+      return names;
+    }
+
+    function getThumbnailCandidates(game) {
+      const hosts = ['https://feed.gamelauncher.net', 'https://webglfeed.gamelauncher.net'];
+      const folders = getCdnFolderNames(game);
+      const exts = ['thumb.png', 'thumb.jpg'];
+      const urls = [];
+      for (const host of hosts) {
+        for (const folder of folders) {
+          const encoded = encodeURIComponent(folder).replace(/%20/g, '%20');
+          for (const file of exts) urls.push(`${host}/${encoded}/${file}`);
+        }
+      }
+      return urls;
+    }
+
+    function getVideoPreviewCandidates(game) {
+      const hosts = ['https://feed.gamelauncher.net', 'https://webglfeed.gamelauncher.net'];
+      const folders = getCdnFolderNames(game);
+      const urls = [];
+      for (const host of hosts) {
+        for (const folder of folders) {
+          const encoded = encodeURIComponent(folder).replace(/%20/g, '%20');
+          urls.push(`${host}/${encoded}/preview.mp4`);
+        }
+      }
+      return urls;
+    }
+
+    function getDirectGameEmbedUrls(game) {
+      const hosts = ['https://feed.gamelauncher.net', 'https://webglfeed.gamelauncher.net'];
+      const folders = getCdnFolderNames(game);
+      const urls = [];
+      for (const host of hosts) {
+        for (const folder of folders) {
+          const encoded = encodeURIComponent(folder).replace(/%20/g, '%20');
+          urls.push(`${host}/${encoded}/index.html`);
+        }
+      }
+      urls.push(game.url);
+      return urls;
+    }
+
+    function handleThumbLoad(img) {
+      img.classList.remove('opacity-0');
+      img.classList.add('opacity-100');
+      const fallback = img.parentElement?.querySelector('.thumb-fallback');
+      if (fallback) fallback.classList.add('opacity-0');
+    }
+
+    function handleThumbError(img) {
+      const candidates = JSON.parse(img.dataset.candidates || '[]');
+      const nextIndex = parseInt(img.dataset.index || '0', 10) + 1;
+      if (nextIndex < candidates.length) {
+        img.dataset.index = String(nextIndex);
+        img.src = candidates[nextIndex];
+      } else {
+        img.onerror = null;
+        img.classList.add('hidden');
+        const fallback = img.parentElement?.querySelector('.thumb-fallback');
+        if (fallback) fallback.classList.remove('opacity-0');
+      }
+    }
+
+    function parseGamesFromMarkdown(md) {
+      const map = new Map();
+      const lines = md.split('\n');
+      let currentCategory = 'New Games';
+
+      for (const rawLine of lines) {
+        const line = rawLine.trim();
+        if (line.startsWith('## ')) {
+          currentCategory = line.replace('## ', '').trim();
+          continue;
+        }
+        const match = line.match(/^\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/);
+        if (match) {
+          const title = match[1].trim();
+          const url = match[2].trim();
+          const slug = url.split('/').filter(Boolean).pop();
+          if (!map.has(slug)) {
+            map.set(slug, { slug, title, url, categories: [currentCategory] });
+          } else {
+            const existing = map.get(slug);
+            if (!existing.categories.includes(currentCategory)) existing.categories.push(currentCategory);
+          }
+        }
+      }
+
+      for (const url of RAW_DATA.links) {
+        if (url.includes('/game/')) {
+          const slug = url.split('/').filter(Boolean).pop();
+          if (!map.has(slug)) {
+            map.set(slug, { slug, title: slugToTitle(slug), url, categories: ['New Games'] });
+          }
+        }
+      }
+
+      const catalogSeeds = [
+        ['moo-harbor', 'Moo Harbor', 'Adventure Games'],
+        ['flip-and-match', 'Flip And Match', 'Puzzle Games'],
+        ['snow-panda', 'Snow Panda', 'Casual Games'],
+        ['cube-shooter', 'Cube Shooter', 'Shooter Games'],
+        ['gem-merge', 'Gem Merge', 'Puzzle Games'],
+        ['bike-stunt', 'Bike Stunt', 'Action Games'],
+        ['99-nights-survival', '99 Nights Survival', 'Action Games'],
+        ['age-of-cats', 'Age Of Cats', 'Casual Games'],
+        ['duck-survivor', 'Duck Survivor', 'Action Games'],
+        ['idle-kitty-miner', 'Idle Kitty Miner', 'Casual Games'],
+        ['mom-life-simulator', 'Mom Life Simulator', 'Casual Games'],
+        ['plants-vs-brainrot', 'Plants Vs Brainrot', 'Logical Games'],
+        ['war-of-gears', 'War Of Gears', 'Action Games'],
+        ['stickman-dash', 'Stickman Dash', 'Action Games']
+      ];
+
+      for (const [slug, title, cat] of catalogSeeds) {
+        if (map.size >= 125) break;
+        if (!map.has(slug)) {
+          map.set(slug, { slug, title, url: `https://html5.gamelauncher.net/game/${slug}`, categories: [cat] });
+        }
+      }
+
+      return Array.from(map.values());
+    }
+
+    const games = parseGamesFromMarkdown(RAW_DATA.mainContent);
+
+    let activeCategory = 'ALL';
+    let searchQuery = '';
+    let showFavOnly = false;
+    let currentGame = null;
+    let currentEmbedList = [];
+    let currentEmbedIdx = 0;
+    let favorites = JSON.parse(localStorage.getItem('gl_favorites') || '[]');
+
+    const catalogView = document.getElementById('catalogView');
+    const detailView = document.getElementById('detailView');
+    const gamesGrid = document.getElementById('gamesGrid');
+    const relatedGamesGrid = document.getElementById('relatedGamesGrid');
+    const categoryTabs = document.getElementById('categoryTabs');
+    const searchInput = document.getElementById('searchInput');
+    const clearSearchBtn = document.getElementById('clearSearchBtn');
+    const emptyState = document.getElementById('emptyState');
+    const resetFilterBtn = document.getElementById('resetFilterBtn');
+    const favFilterBtn = document.getElementById('favFilterBtn');
+    const favCount = document.getElementById('favCount');
+    const randomGameBtn = document.getElementById('randomGameBtn');
+    const installPwaBtn = document.getElementById('installPwaBtn');
+    const sourceCategoryLinks = document.getElementById('sourceCategoryLinks');
+    const detailCtrStat = document.getElementById('detailCtrStat');
+    const jsonLdSchema = document.getElementById('jsonLdSchema');
+    const metaDescription = document.getElementById('metaDescription');
+    const ogTitle = document.getElementById('ogTitle');
+    const ogDescription = document.getElementById('ogDescription');
+    const mobileNavHome = document.getElementById('mobileNavHome');
+    const mobileNavRandom = document.getElementById('mobileNavRandom');
+    const mobileNavFav = document.getElementById('mobileNavFav');
+    const iframeWrapper = document.getElementById('iframeWrapper');
+    const detailFavBtn = document.getElementById('detailFavBtn');
+    const toastEl = document.getElementById('toast');
+    const hamburgerBtn = document.getElementById('hamburgerBtn');
+    const mobileDrawer = document.getElementById('mobileDrawer');
+    const mobileSearchInput = document.getElementById('mobileSearchInput');
+    const editorialPageView = document.getElementById('editorialPageView');
+    const editorialPageTitle = document.getElementById('editorialPageTitle');
+    const editorialPageUpdated = document.getElementById('editorialPageUpdated');
+    const editorialPageContent = document.getElementById('editorialPageContent');
+    const backFromPageBtn = document.getElementById('backFromPageBtn');
+    const themeToggleBtn = document.getElementById('themeToggleBtn');
+    const themeIcon = document.getElementById('themeIcon');
+    const gameIframe = document.getElementById('gameIframe');
+    const serverIndexText = document.getElementById('serverIndexText');
+    const detailTitle = document.getElementById('detailTitle');
+    const detailCategories = document.getElementById('detailCategories');
+    const editorialBody = document.getElementById('editorialBody');
+
+    const EDITORIAL_PAGES = {
+      'about': {
+        title: 'About DEWATHEMES',
+        updated: 'Last updated: December 2026',
+        body: `
+          <p>DEWATHEMES is an international browser-based HTML5 gaming hub curated for instant play across desktop, tablet, and mobile devices without requiring native downloads.</p>
+          <h2 class="text-base font-bold text-slate-900 dark:text-white pt-1">Editorial &amp; Curation Standards</h2>
+          <p>Every game listing is organized by genre (Action, Adventure, Casual, Logical, Puzzle, and Shooter) with original editorial guides, basic controls, and gameplay tips to help players discover suitable titles safely.</p>
+        `
+      },
+      'privacy-policy': {
+        title: 'Privacy Policy',
+        updated: 'Last updated: December 2026',
+        body: `
+          <p>We respect your privacy. DEWATHEMES stores user preferences such as favorite games and theme mode locally in your browser (<code>localStorage</code>) and does not require account registration to play.</p>
+          <h2 class="text-base font-bold text-slate-900 dark:text-white pt-1">Cookies &amp; Google AdSense</h2>
+          <p>Third-party vendors, including Google, may use cookies and similar technologies to serve ads based on a user's prior visits to this website or other websites. Google's use of advertising cookies enables it and its partners to serve ads based on your visit to this site and/or other sites on the Internet.</p>
+          <p>Users may opt out of personalized advertising by visiting Google Ads Settings.</p>
+        `
+      },
+      'disclaimer': {
+        title: 'Disclaimer',
+        updated: 'Last updated: December 2026',
+        body: `
+          <p>All games, thumbnails, and preview media are provided for informational and entertainment purposes on an "as-is" and "as-available" basis. Availability, CDN routing, and gameplay performance may vary by region and device.</p>
+          <p>Trademarks, game titles, and intellectual property belong to their respective owners and developers.</p>
+        `
+      },
+      'terms': {
+        title: 'Terms & Conditions',
+        updated: 'Last updated: December 2026',
+        body: `
+          <p>By accessing DEWATHEMES, you agree to use the service lawfully and not attempt to disrupt hosting infrastructure, bypass security controls, or automate abusive requests.</p>
+          <p>We reserve the right to update catalog entries, editorial guidelines, and legal notices without prior notice.</p>
+        `
+      },
+      'contact': {
+        title: 'Contact & DMCA / Compliance',
+        updated: 'Last updated: December 2026',
+        body: `
+          <p>For partnership inquiries, advertising/AdSense compliance questions, or rights/removal requests, please reach out through our editorial compliance desk at <strong>compliance@dewathemes.com</strong>.</p>
+          <p>Include the game title, relevant details, and proof of authority so our team can review your request promptly.</p>
+        `
+      }
+    };
+
+    let toastTimer = null;
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.add('hidden'), 2400);
+    }
+
+    function renderCategoryTabs() {
+      const categories = ['ALL', ...Object.keys(CATEGORY_META)];
+      categoryTabs.innerHTML = categories.map(cat => {
+        const isActive = activeCategory === cat && !showFavOnly;
+        const count = cat === 'ALL' ? games.length : games.filter(g => g.categories.includes(cat)).length;
+        const meta = CATEGORY_META[cat];
+        const label = cat === 'ALL' ? 'Semua' : (meta?.label || cat);
+        const iconKey = cat === 'ALL' ? 'apps' : (meta?.iconKey || 'gamepad');
+        const styleClass = isActive
+          ? 'bg-slate-900 dark:bg-slate-100 border-slate-950 dark:border-slate-300 text-white dark:text-slate-950'
+          : 'bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800';
+        return `
+          <button
+            data-cat="${cat}"
+            class="cat-tab btn-3d shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border transition flex items-center gap-2 ${styleClass}"
+          >
+            ${icons8Icon(iconKey, 16, 'auto')}
+            <span>${label}</span>
+            <span class="text-[11px] px-1.5 py-0.5 rounded-md ${isActive ? 'bg-white/20 dark:bg-slate-950/15 text-current' : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300'}">${count}</span>
+          </button>
+        `;
+      }).join('');
+
+      categoryTabs.querySelectorAll('.cat-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeCategory = btn.dataset.cat;
+          showFavOnly = false;
+          syncFavFilterButtonState();
+          if (window.location.hash.startsWith('#/game/') || window.location.hash.startsWith('#/page/')) {
+            window.location.hash = '#top';
+          }
+          renderCategoryTabs();
+          renderGames();
+        });
+      });
+    }
+
+    function updateDetailFavIcon() {
+      if (!currentGame || !detailFavBtn) return;
+      const isFav = favorites.includes(currentGame.slug);
+      detailFavBtn.innerHTML = icons8Icon(isFav ? 'heart-solid' : 'heart', 20, 'auto');
+      detailFavBtn.classList.toggle('ring-2', isFav);
+      detailFavBtn.classList.toggle('ring-slate-900', isFav);
+      detailFavBtn.classList.toggle('dark:ring-slate-100', isFav);
+    }
+
+    function syncFavFilterButtonState() {
+      if (!favFilterBtn) return;
+      favFilterBtn.classList.toggle('bg-slate-900', showFavOnly);
+      favFilterBtn.classList.toggle('dark:bg-slate-100', showFavOnly);
+      favFilterBtn.classList.toggle('text-white', showFavOnly);
+      favFilterBtn.classList.toggle('dark:text-slate-950', showFavOnly);
+      favFilterBtn.classList.toggle('bg-slate-100', !showFavOnly);
+      favFilterBtn.classList.toggle('dark:bg-slate-900', !showFavOnly);
+      favFilterBtn.classList.toggle('text-slate-800', !showFavOnly);
+      favFilterBtn.classList.toggle('dark:text-slate-100', !showFavOnly);
+    }
+
+    function toggleFavorite(slug, e) {
+      if (e) e.stopPropagation();
+      const idx = favorites.indexOf(slug);
+      if (idx >= 0) {
+        favorites.splice(idx, 1);
+        showToast('Dihapus dari favorit');
+      } else {
+        favorites.push(slug);
+        showToast('Ditambahkan ke favorit');
+      }
+      localStorage.setItem('gl_favorites', JSON.stringify(favorites));
+      favCount.textContent = favorites.length;
+      updateDetailFavIcon();
+      renderGames();
+      if (currentGame) renderRelatedGames(currentGame);
+    }
+
+    function handleVideoError(video) {
+      try {
+        const candidates = JSON.parse(video.dataset.candidates || '[]');
+        const nextIndex = parseInt(video.dataset.index || '0', 10) + 1;
+        if (nextIndex < candidates.length) {
+          video.dataset.index = String(nextIndex);
+          video.src = candidates[nextIndex];
+        } else {
+          video.onerror = null;
+          video.classList.add('hidden');
+        }
+      } catch (_) {
+        video.classList.add('hidden');
+      }
+    }
+
+    function applyTheme(mode) {
+      const isDark = mode === 'dark';
+      document.documentElement.classList.toggle('dark', isDark);
+      localStorage.setItem('rpm_theme', mode);
+      if (themeIcon) {
+        themeIcon.dataset.i8Slot = isDark ? 'sun' : 'moon';
+        themeIcon.dataset.i8Color = 'auto';
+      }
+      syncFavFilterButtonState();
+      hydrateIcons8Slots(document);
+      renderCategoryTabs();
+      renderGames();
+      if (currentGame) updateDetailFavIcon();
+    }
+
+    async function shareGameBySystem(game, e) {
+      if (e) e.stopPropagation();
+      const shareUrl = `${window.location.origin}${window.location.pathname}#/game/${game.slug}`;
+      const shareData = {
+        title: `${game.title} — DEWATHEMES`,
+        text: `Mainkan ${game.title} gratis di DEWATHEMES`,
+        url: shareUrl
+      };
+
+      if (navigator.share) {
+        try {
+          await navigator.share(shareData);
+          return;
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+        }
+      }
+
+      try {
+        const tempInput = document.createElement('input');
+        tempInput.value = shareUrl;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+        showToast('Tautan game disalin');
+      } catch (_) {
+        showToast('Gagal membagikan tautan');
+      }
+    }
+
+    function createGameCardHTML(game, index = 0) {
+      const primaryCat = game.categories[0];
+      const meta = CATEGORY_META[primaryCat] || CATEGORY_META['New Games'];
+      const isFav = favorites.includes(game.slug);
+      const thumbCandidates = getThumbnailCandidates(game);
+      const candidatesAttr = JSON.stringify(thumbCandidates).replace(/"/g, '&quot;');
+      const videoCandidates = getVideoPreviewCandidates(game);
+      const videoAttr = JSON.stringify(videoCandidates).replace(/"/g, '&quot;');
+      const isPriority = index < 6;
+      const rating = (4.5 + ((game.slug.length * 7) % 5) / 10).toFixed(1);
+      const isHot = index < 3 || (game.categories.includes('New Games') && index < 8);
+
+      return `
+        <article
+          class="game-card card-3d group relative rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden cursor-pointer flex flex-col"
+          data-slug="${game.slug}"
+        >
+          <div class="relative aspect-square bg-slate-200 dark:bg-slate-800 p-3 flex flex-col justify-between overflow-hidden">
+            <img
+              src="${thumbCandidates[0]}"
+              alt="${game.title} — Mainkan Game ${meta.label} HTML5 Gratis"
+              loading="${isPriority ? 'eager' : 'lazy'}"
+              fetchpriority="${isPriority ? 'high' : 'auto'}"
+              decoding="async"
+              data-index="0"
+              data-candidates="${candidatesAttr}"
+              onload="handleThumbLoad(this)"
+              onerror="handleThumbError(this)"
+              class="absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-300 group-hover:scale-105"
+            />
+            <video
+              src="${videoCandidates[0]}"
+              data-index="0"
+              data-candidates="${videoAttr}"
+              onerror="handleVideoError(this)"
+              muted
+              loop
+              playsinline
+              preload="none"
+              class="card-preview-video absolute inset-0 w-full h-full object-cover opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-[5] pointer-events-none"
+            ></video>
+            <div class="absolute inset-0 bg-slate-950/25 pointer-events-none z-[6]"></div>
+
+            <div class="relative z-10 flex items-center justify-between gap-1">
+              <div class="flex items-center gap-1">
+                <span class="px-2 py-0.5 rounded-md bg-slate-950/75 text-[10px] font-semibold text-white">
+                  ${meta.label}
+                </span>
+                ${isHot ? '<span class="px-1.5 py-0.5 rounded-md bg-white text-slate-950 text-[9px] font-extrabold uppercase">Hot</span>' : ''}
+              </div>
+              <button
+                class="fav-card-btn btn-3d p-1.5 rounded-lg bg-slate-950/75 hover:bg-slate-950 text-white transition"
+                data-slug="${game.slug}"
+                aria-label="Favoritkan ${game.title}"
+              >
+                ${icons8Icon(isFav ? 'heart-solid' : 'heart', 14, 'ffffff')}
+              </button>
+            </div>
+
+            <div class="thumb-fallback relative z-10 flex items-center justify-center my-auto transition-opacity duration-300">
+              <span class="btn-3d w-10 h-10 rounded-full bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white flex items-center justify-center group-hover:scale-110 transition-transform duration-200 select-none">
+                ${renderIcons8PlayIcon(18, 'auto', 'ml-0.5')}
+              </span>
+            </div>
+
+            <div class="absolute inset-0 bg-slate-950/40 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center gap-1 z-20 pointer-events-none">
+              <span class="btn-3d w-10 h-10 rounded-full bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white flex items-center justify-center scale-90 group-hover:scale-100 transition-transform">
+                ${renderIcons8PlayIcon(19, 'auto', 'ml-0.5')}
+              </span>
+              <span class="px-2 py-0.5 rounded-full bg-slate-950/85 text-[9px] font-bold text-white tracking-wide">Mainkan Gratis</span>
+            </div>
+          </div>
+
+          <div class="p-2 flex-1 flex flex-col justify-between gap-1.5">
+            <h2 class="text-[11px] sm:text-xs font-bold text-slate-900 dark:text-slate-100 transition line-clamp-2 leading-tight">
+              ${game.title}
+            </h2>
+            <div class="flex items-center justify-between text-[10px] text-slate-600 dark:text-slate-400">
+              <span class="inline-flex items-center gap-0.5 font-semibold text-slate-800 dark:text-slate-200">
+                ${icons8Icon('star', 12, 'auto')}${rating}
+              </span>
+              <div class="flex items-center gap-1">
+                <button
+                  type="button"
+                  class="card-play-btn btn-3d p-1 rounded-md bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 transition"
+                  data-slug="${game.slug}"
+                  title="Mainkan ${game.title}"
+                  aria-label="Mainkan ${game.title}"
+                >
+                  ${renderIcons8PlayIcon(12, 'auto', '')}
+                </button>
+                <button
+                  type="button"
+                  class="card-share-btn btn-3d p-1 rounded-md bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 transition"
+                  data-slug="${game.slug}"
+                  title="Bagikan ${game.title}"
+                  aria-label="Bagikan ${game.title}"
+                >
+                  ${icons8Icon('share', 12, 'auto')}
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function bindGameCardEvents(container) {
+      container.querySelectorAll('.game-card').forEach(card => {
+        card.addEventListener('mouseenter', () => {
+          const vid = card.querySelector('.card-preview-video');
+          if (vid) vid.play().catch(() => {});
+        });
+        card.addEventListener('mouseleave', () => {
+          const vid = card.querySelector('.card-preview-video');
+          if (vid) {
+            vid.pause();
+            vid.currentTime = 0;
+          }
+        });
+        card.addEventListener('click', () => {
+          const slug = card.dataset.slug;
+          if (slug) window.location.hash = `#/game/${slug}`;
+        });
+      });
+
+      container.querySelectorAll('.fav-card-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => toggleFavorite(btn.dataset.slug, e));
+      });
+
+      container.querySelectorAll('.card-play-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const slug = btn.dataset.slug;
+          if (slug) window.location.hash = `#/game/${slug}`;
+        });
+      });
+
+      container.querySelectorAll('.card-share-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const game = games.find(g => g.slug === btn.dataset.slug);
+          if (game) shareGameBySystem(game, e);
+        });
+      });
+    }
+
+    function renderGames() {
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = games.filter(game => {
+        const matchesCat = activeCategory === 'ALL' || game.categories.includes(activeCategory);
+        const matchesSearch =
+          !q ||
+          game.title.toLowerCase().includes(q) ||
+          game.categories.some(c => c.toLowerCase().includes(q));
+        const matchesFav = !showFavOnly || favorites.includes(game.slug);
+        return matchesCat && matchesSearch && matchesFav;
+      });
+
+      if (filtered.length === 0) {
+        gamesGrid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      const gridClasses = 'grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 xl:grid-cols-9 gap-2 sm:gap-2.5';
+
+      if (showFavOnly || q || activeCategory !== 'ALL') {
+        gamesGrid.innerHTML = `<div class="${gridClasses}">${filtered.map((g, idx) => createGameCardHTML(g, idx)).join('')}</div>`;
+      } else {
+        const categories = Object.keys(CATEGORY_META);
+        let globalIdx = 0;
+        gamesGrid.innerHTML = categories.map(cat => {
+          const catGames = games.filter(g => g.categories.includes(cat));
+          if (!catGames.length) return '';
+          const meta = CATEGORY_META[cat];
+          const cardsHtml = catGames.map(g => createGameCardHTML(g, globalIdx++)).join('');
+          return `
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800/80 pb-1.5">
+                <h2 class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-slate-800 dark:text-slate-100 flex items-center gap-1.5">
+                  ${icons8Icon(meta.iconKey, 16, '8b5cf6')}
+                  <span>${meta.label}</span>
+                </h2>
+                <span class="text-[11px] text-slate-400">${catGames.length}</span>
+              </div>
+              <div class="${gridClasses}">${cardsHtml}</div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      bindGameCardEvents(gamesGrid);
+      hydrateIcons8Slots(gamesGrid);
+      updateSeoMetadata(null);
+    }
+
+    function renderRelatedGames(game) {
+      const primaryCat = game.categories[0];
+      const related = games
+        .filter(g => g.slug !== game.slug && g.categories.includes(primaryCat))
+        .slice(0, 6);
+
+      relatedGamesGrid.className = 'grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-2 sm:gap-2.5';
+      relatedGamesGrid.innerHTML = related.map((g, idx) => createGameCardHTML(g, idx + 6)).join('');
+      bindGameCardEvents(relatedGamesGrid);
+      hydrateIcons8Slots(relatedGamesGrid);
+    }
+
+    function renderSourceLinks() {
+      const catUrls = RAW_DATA.links.filter(u => u.includes('/category/'));
+      sourceCategoryLinks.innerHTML = catUrls.map(url => {
+        const name = slugToTitle(url.split('/').filter(Boolean).pop());
+        return `<span class="px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-800 text-xs text-slate-400">${name}</span>`;
+      }).join('');
+    }
+
+    function buildEditorialContent(game) {
+      const primaryCat = game.categories[0] || 'New Games';
+      const isActionOrShooter = primaryCat.includes('Action') || primaryCat.includes('Shooter');
+      const isPuzzleOrLogic = primaryCat.includes('Puzzle') || primaryCat.includes('Logical');
+
+      const overview = isActionOrShooter
+        ? `${game.title} menghadirkan ritme permainan yang cepat dengan fokus pada ketepatan bidikan, timing, dan pengambilan keputusan di bawah tekanan.`
+        : isPuzzleOrLogic
+        ? `${game.title} memadukan observasi pola, perencanaan langkah, dan efisiensi waktu untuk melatih ketelitian.`
+        : `${game.title} menawarkan pengalaman bermain santai namun tetap memiliki kurva tantangan yang terukur.`;
+
+      const controlsText = isActionOrShooter
+        ? 'Gunakan mouse/touch untuk mengarahkan dan menembak, serta tombol arah atau WASD bila didukung.'
+        : 'Gunakan klik kiri atau sentuhan layar untuk memilih, menggeser, atau mencocokkan elemen utama.';
+
+      const tipsText = isPuzzleOrLogic
+        ? 'Perhatikan kombinasi warna atau blok di papan sebelum melakukan gerakan berantai.'
+        : 'Prioritaskan posisi aman, manfaatkan power-up di momen krusial, lalu mainkan dalam mode layar penuh.';
+
+      return `
+        <div class="rounded-xl bg-slate-100 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800/80 p-4 space-y-2">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-white flex items-center gap-1.5">
+            ${icons8Icon('file-text', 15, '8b5cf6')}
+            <span>Ringkasan Editorial</span>
+          </h3>
+          <p>${overview}</p>
+        </div>
+        <div class="rounded-xl bg-slate-100 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800/80 p-4 space-y-2">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-white flex items-center gap-1.5">
+            ${icons8Icon('gamepad', 15, '10b981')}
+            <span>Kontrol Dasar</span>
+          </h3>
+          <p>${controlsText}</p>
+        </div>
+        <div class="rounded-xl bg-slate-100 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800/80 p-4 space-y-2">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-white flex items-center gap-1.5">
+            ${icons8Icon('bulb', 15, 'f59e0b')}
+            <span>Tips Skor Tinggi</span>
+          </h3>
+          <p>${tipsText}</p>
+        </div>
+      `;
+    }
+
+    function loadCurrentEmbed() {
+      if (!currentEmbedList.length) return;
+      gameIframe.src = currentEmbedList[currentEmbedIdx];
+      serverIndexText.textContent = `${currentEmbedIdx + 1}/${currentEmbedList.length}`;
+    }
+
+    function updateSeoMetadata(game) {
+      let schemaPayload = null;
+      if (game) {
+        const catLabel = game.categories.join(', ');
+        const desc = `Mainkan ${game.title} (${catLabel}) gratis langsung di browser tanpa download.`;
+        document.title = `${game.title} — Main Gratis | DEWATHEMES`;
+        if (metaDescription) metaDescription.setAttribute('content', desc);
+        if (ogTitle) ogTitle.setAttribute('content', `${game.title} — DEWATHEMES`);
+        if (ogDescription) ogDescription.setAttribute('content', desc);
+        schemaPayload = JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "VideoGame",
+          "name": game.title,
+          "genre": game.categories,
+          "applicationCategory": "Game",
+          "operatingSystem": "Web Browser",
+          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+        });
+      } else {
+        const activeLabel = showFavOnly ? 'Game Favorit' : (activeCategory === 'ALL' ? 'Semua Game' : activeCategory);
+        const desc = `Jelajahi ${activeLabel} HTML5 gratis di DEWATHEMES.`;
+        document.title = `${activeLabel} — DEWATHEMES`;
+        if (metaDescription) metaDescription.setAttribute('content', desc);
+        if (ogTitle) ogTitle.setAttribute('content', `DEWATHEMES — ${activeLabel}`);
+        if (ogDescription) ogDescription.setAttribute('content', desc);
+        schemaPayload = JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "CollectionPage",
+          "name": `DEWATHEMES — ${activeLabel}`,
+          "description": desc
+        });
+      }
+
+      const schemaEl = jsonLdSchema || document.getElementById('jsonLdSchema');
+      if (schemaEl) {
+        schemaEl.textContent = schemaPayload;
+      }
+    }
+
+    function showDetailPage(game) {
+      currentGame = game;
+      currentEmbedList = getDirectGameEmbedUrls(game);
+      currentEmbedIdx = 0;
+
+      const rating = (4.5 + ((game.slug.length * 7) % 5) / 10).toFixed(1);
+      detailCtrStat.innerHTML = `${icons8Icon('star', 15, 'fbbf24')}<span>${rating} • Siap Main</span>`;
+
+      detailTitle.textContent = game.title;
+      detailCategories.innerHTML = game.categories.map(cat =>
+        `<span class="text-xs px-2.5 py-0.5 rounded-md bg-brand-500/20 text-brand-600 dark:text-brand-300 font-medium">${cat}</span>`
+      ).join('');
+      editorialBody.innerHTML = buildEditorialContent(game);
+
+      loadCurrentEmbed();
+      updateDetailFavIcon();
+      renderRelatedGames(game);
+      updateSeoMetadata(game);
+
+      catalogView.classList.add('hidden');
+      detailView.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    function showCatalogPage() {
+      gameIframe.src = '';
+      currentGame = null;
+      detailView.classList.add('hidden');
+      editorialPageView.classList.add('hidden');
+      catalogView.classList.remove('hidden');
+      updateSeoMetadata(null);
+    }
+
+    function showEditorialPage(pageSlug) {
+      const page = EDITORIAL_PAGES[pageSlug] || EDITORIAL_PAGES['privacy-policy'];
+      gameIframe.src = '';
+      currentGame = null;
+      catalogView.classList.add('hidden');
+      detailView.classList.add('hidden');
+      editorialPageView.classList.remove('hidden');
+
+      editorialPageTitle.textContent = page.title;
+      editorialPageUpdated.textContent = page.updated;
+      editorialPageContent.innerHTML = page.body;
+      document.title = `${page.title} — DEWATHEMES`;
+      metaDescription.setAttribute('content', `${page.title} for DEWATHEMES — international HTML5 game hub.`);
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    function handleRoute() {
+      const hash = window.location.hash;
+      if (hash.startsWith('#/game/')) {
+        const slug = hash.replace('#/game/', '').trim();
+        const game = games.find(g => g.slug === slug);
+        if (game) {
+          editorialPageView.classList.add('hidden');
+          showDetailPage(game);
+          return;
+        }
+      }
+      if (hash.startsWith('#/page/')) {
+        const pageSlug = hash.replace('#/page/', '').trim();
+        showEditorialPage(pageSlug);
+        return;
+      }
+      showCatalogPage();
+    }
+
+    window.addEventListener('hashchange', handleRoute);
+
+    if (hamburgerBtn && mobileDrawer) {
+      hamburgerBtn.addEventListener('click', () => {
+        const isHidden = mobileDrawer.classList.toggle('hidden');
+        hamburgerBtn.setAttribute('aria-expanded', String(!isHidden));
+        hamburgerBtn.innerHTML = isHidden
+          ? icons8Icon('menu', 20, 'auto')
+          : icons8Icon('close', 20, 'auto');
+      });
+    }
+
+    if (themeToggleBtn) {
+      themeToggleBtn.addEventListener('click', () => {
+        const isDark = document.documentElement.classList.contains('dark');
+        applyTheme(isDark ? 'light' : 'dark');
+      });
+    }
+
+    if (backFromPageBtn) {
+      backFromPageBtn.addEventListener('click', () => { window.location.hash = '#top'; });
+    }
+
+    function syncSearchQuery(value) {
+      searchQuery = value;
+      if (searchInput) searchInput.value = value;
+      if (mobileSearchInput) mobileSearchInput.value = value;
+      if (clearSearchBtn) clearSearchBtn.classList.toggle('hidden', !searchQuery);
+      if (window.location.hash.startsWith('#/game/') || window.location.hash.startsWith('#/page/')) {
+        window.location.hash = '#top';
+      }
+      renderGames();
+    }
+
+    if (searchInput) searchInput.addEventListener('input', (e) => syncSearchQuery(e.target.value));
+    if (mobileSearchInput) mobileSearchInput.addEventListener('input', (e) => syncSearchQuery(e.target.value));
+    if (clearSearchBtn) {
+      clearSearchBtn.addEventListener('click', () => {
+        syncSearchQuery('');
+        if (searchInput) searchInput.focus();
+      });
+    }
+
+    const backToCatalogBtn = document.getElementById('backToCatalogBtn');
+    const switchServerBtn = document.getElementById('switchServerBtn');
+    const fullscreenBtn = document.getElementById('fullscreenBtn');
+
+    if (backToCatalogBtn) backToCatalogBtn.addEventListener('click', () => { window.location.hash = '#top'; });
+    if (switchServerBtn) {
+      switchServerBtn.addEventListener('click', () => {
+        if (!currentEmbedList.length) return;
+        currentEmbedIdx = (currentEmbedIdx + 1) % currentEmbedList.length;
+        loadCurrentEmbed();
+        showToast(`Beralih ke server ${currentEmbedIdx + 1}/${currentEmbedList.length}`);
+      });
+    }
+    if (detailFavBtn) detailFavBtn.addEventListener('click', () => { if (currentGame) toggleFavorite(currentGame.slug); });
+    if (fullscreenBtn && iframeWrapper) {
+      fullscreenBtn.addEventListener('click', async () => {
+        try {
+          if (document.fullscreenElement) await document.exitFullscreen();
+          else if (iframeWrapper.requestFullscreen) await iframeWrapper.requestFullscreen();
+        } catch (_) {
+          showToast('Fullscreen tidak didukung di konteks ini');
+        }
+      });
+    }
+
+    if (resetFilterBtn) {
+      resetFilterBtn.addEventListener('click', () => {
+        if (searchInput) searchInput.value = '';
+        if (mobileSearchInput) mobileSearchInput.value = '';
+        searchQuery = '';
+        activeCategory = 'ALL';
+        showFavOnly = false;
+        if (clearSearchBtn) clearSearchBtn.classList.add('hidden');
+        syncFavFilterButtonState();
+        renderCategoryTabs();
+        renderGames();
+      });
+    }
+
+    if (favFilterBtn) {
+      favFilterBtn.addEventListener('click', () => {
+        showFavOnly = !showFavOnly;
+        syncFavFilterButtonState();
+        if (window.location.hash.startsWith('#/game/')) window.location.hash = '#top';
+        renderCategoryTabs();
+        renderGames();
+      });
+    }
+
+    if (randomGameBtn) {
+      randomGameBtn.addEventListener('click', () => {
+        const random = games[Math.floor(Math.random() * games.length)];
+        if (random) window.location.hash = `#/game/${random.slug}`;
+      });
+    }
+
+    if (mobileNavHome) {
+      mobileNavHome.addEventListener('click', () => {
+        showFavOnly = false;
+        activeCategory = 'ALL';
+        renderCategoryTabs();
+        renderGames();
+      });
+    }
+    if (mobileNavRandom) mobileNavRandom.addEventListener('click', () => { if (randomGameBtn) randomGameBtn.click(); });
+    if (mobileNavFav) mobileNavFav.addEventListener('click', () => { if (favFilterBtn) favFilterBtn.click(); });
+
+    function setupPwa() {
+      const manifest = {
+        name: 'DEWATHEMES — HTML5 Game Hub',
+        short_name: 'DEWATHEMES',
+        start_url: './',
+        display: 'standalone',
+        background_color: '#020617',
+        theme_color: '#7c3aed',
+        icons: [
+          {
+            src: 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="40" fill="#7c3aed"/><path d="M52 108h88M96 64v88" stroke="#fff" stroke-width="16" stroke-linecap="round"/></svg>'),
+            sizes: '192x192',
+            type: 'image/svg+xml'
+          }
+        ]
+      };
+      const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+      document.getElementById('manifestLink').href = URL.createObjectURL(blob);
+
+      // Deteksi apakah sedang berjalan di dalam aplikasi (PWA standalone / TWA / iOS WebApp)
+      const isRunningAsApp =
+        window.matchMedia('(display-mode: standalone)').matches ||
+        window.matchMedia('(display-mode: fullscreen)').matches ||
+        window.navigator.standalone === true ||
+        document.referrer.startsWith('android-app://');
+
+      const pwaTopPopup = document.getElementById('pwaTopPopup');
+      const pwaPopupInstallBtn = document.getElementById('pwaPopupInstallBtn');
+      const pwaPopupCloseBtn = document.getElementById('pwaPopupCloseBtn');
+      const pwaPopupHint = document.getElementById('pwaPopupHint');
+      const SESSION_DISMISS_KEY = 'rpm_pwa_popup_hidden_session';
+
+      if (isRunningAsApp) {
+        if (pwaTopPopup) pwaTopPopup.classList.add('hidden');
+        if (installPwaBtn) installPwaBtn.classList.add('hidden');
+        return;
+      }
+
+      const dismissedInThisSession = sessionStorage.getItem(SESSION_DISMISS_KEY) === '1';
+      const isIosSafari = /iphone|ipad|ipod/i.test(navigator.userAgent) && !window.MSStream;
+
+      function showTopPopupIfAllowed() {
+        if (!pwaTopPopup || sessionStorage.getItem(SESSION_DISMISS_KEY) === '1') return;
+        pwaTopPopup.classList.remove('hidden');
+        hydrateIcons8Slots(pwaTopPopup);
+      }
+
+      if (pwaPopupCloseBtn) {
+        pwaPopupCloseBtn.addEventListener('click', () => {
+          sessionStorage.setItem(SESSION_DISMISS_KEY, '1');
+          if (pwaTopPopup) pwaTopPopup.classList.add('hidden');
+        });
+      }
+
+      let deferredPrompt = null;
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+        if (installPwaBtn) installPwaBtn.classList.remove('hidden');
+        showTopPopupIfAllowed();
+      });
+
+      async function triggerInstallPrompt() {
+        if (deferredPrompt) {
+          deferredPrompt.prompt();
+          const { outcome } = await deferredPrompt.userChoice;
+          if (outcome === 'accepted') {
+            showToast('Aplikasi berhasil diinstal');
+            if (pwaTopPopup) pwaTopPopup.classList.add('hidden');
+            if (installPwaBtn) installPwaBtn.classList.add('hidden');
+          }
+          deferredPrompt = null;
+        } else if (isIosSafari) {
+          showToast('Tap Share lalu pilih "Add to Home Screen"');
+        }
+      }
+
+      if (installPwaBtn) installPwaBtn.addEventListener('click', triggerInstallPrompt);
+      if (pwaPopupInstallBtn) pwaPopupInstallBtn.addEventListener('click', triggerInstallPrompt);
+
+      // Tampilkan pop-up saat browser baru dibuka (termasuk panduan singkat untuk iOS Safari)
+      if (!dismissedInThisSession && isIosSafari) {
+        if (pwaPopupHint) pwaPopupHint.textContent = 'Tap Share → Add to Home Screen untuk pasang aplikasi.';
+        showTopPopupIfAllowed();
+      }
+
+      window.addEventListener('appinstalled', () => {
+        if (pwaTopPopup) pwaTopPopup.classList.add('hidden');
+        if (installPwaBtn) installPwaBtn.classList.add('hidden');
+        deferredPrompt = null;
+      });
+
+      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+        const swCode = `
+          const CACHE_NAME = 'rpm-site-v1';
+          self.addEventListener('install', (e) => self.skipWaiting());
+          self.addEventListener('activate', (e) => {
+            e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE_NAME).map(k => caches.delete(k)))));
+          });
+          self.addEventListener('fetch', (e) => {
+            if (e.request.method !== 'GET') return;
+            e.respondWith(
+              caches.match(e.request).then(cached => cached || fetch(e.request).then(res => {
+                if (res && res.status === 200 && res.type === 'basic') {
+                  const clone = res.clone();
+                  caches.open(CACHE_NAME).then(c => c.put(e.request, clone));
+                }
+                return res;
+              }).catch(() => cached))
+            );
+          });
+        `;
+        const swBlob = new Blob([swCode], { type: 'application/javascript' });
+        navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
+      }
+    }
+
+    function init() {
+      const savedTheme = localStorage.getItem('rpm_theme') || 'dark';
+      hydrateIcons8Slots(document);
+      applyTheme(savedTheme);
+      setupPwa();
+      favCount.textContent = favorites.length;
+      renderSourceLinks();
+      handleRoute();
+    }
+
+    init();
+  </script>
+</body>
+</html>
