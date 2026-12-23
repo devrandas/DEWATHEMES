@@ -2737,7 +2737,7 @@ html.dark #categoryTabs .cat-tab.bg-slate-900 i,.dark .dt-category-tab.is-active
 (function(){
  const root=document.querySelector('.dt-static-catalog'),grid=document.getElementById('gamesGrid');if(!root)return;
  const mainHandlersBound=window.__dtMainHandlersBound===true;
- if(grid?.querySelector('.game-card')){root.hidden=true;return;}root.hidden=false;
+ if(root.hidden||grid?.querySelector('.game-card'))return;root.hidden=false;
  const cards=[...root.querySelectorAll('.dt-static-game')],tabs=document.getElementById('categoryTabs'),favButton=document.getElementById('favFilterBtn'),favCount=document.getElementById('favCount'),searchFields=['searchInput','mobileSearchInput'].map(id=>document.getElementById(id)).filter(Boolean),clearButton=document.getElementById('clearSearchBtn'),mobileRandom=document.getElementById('mobileNavRandom'),themeButton=document.getElementById('themeToggleBtn'),hamburger=document.getElementById('hamburgerBtn'),drawer=document.getElementById('mobileDrawer');
  const cats=['ALL','New Games','Adventure Games','Action Games','Casual Games','Logical Games','Puzzle Games','Shooter Games'],icons=['fa-layer-group','fa-wand-magic-sparkles','fa-compass','fa-bolt','fa-face-smile','fa-brain','fa-puzzle-piece','fa-crosshairs'],safe=v=>String(v).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
  let active='ALL',query='',favoriteOnly=false,favorites=[];try{const v=JSON.parse(localStorage.getItem('dewathemes_favorites')||'[]');favorites=Array.isArray(v)?v:[];}catch(_){}
