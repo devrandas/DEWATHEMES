@@ -1077,13 +1077,13 @@ html.dark #categoryTabs .cat-tab.bg-slate-900 i,.dark .dt-category-tab.is-active
 
       <section id="gameComments" class="dt-comments" aria-label="Komentar game">
         <button id="commentsToggle" class="dt-comments-toggle" type="button" aria-expanded="false">
-          <span aria-hidden="true">💬</span><span>Komentar</span><span id="commentsCount" class="dt-comments-count">0</span>
+          <i class="uil uil-comment-dots" aria-hidden="true"></i><span>Komentar</span><span id="commentsCount" class="dt-comments-count">0</span>
         </button>
         <div id="commentsPanel" class="dt-comments-panel" hidden>
           <div class="dt-comments-heading"><strong>Diskusi pemain</strong><span>Bagikan pendapatmu tentang game ini</span></div>
           <form id="commentForm" class="dt-comment-form">
             <input id="commentInput" maxlength="600" autocomplete="off" placeholder="Tulis komentar... gunakan @ untuk mention" aria-label="Tulis komentar">
-            <button type="button" id="emojiToggle" class="dt-emoji-toggle" aria-label="Pilih emoji">😊</button>
+            <button type="button" id="emojiToggle" class="dt-emoji-toggle" aria-label="Pilih emoji"><i class="uil uil-smile" aria-hidden="true"></i></button>
             <button type="submit" class="dt-comment-send">Kirim</button>
           </form>
           <div id="emojiPicker" class="dt-emoji-picker" hidden>
@@ -1116,9 +1116,10 @@ html.dark #categoryTabs .cat-tab.bg-slate-900 i,.dark .dt-category-tab.is-active
           </div>
           <div class="flex flex-wrap items-center gap-2 self-start sm:self-center">
             <span id="detailCtrStat" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-xs font-bold text-emerald-600 dark:text-emerald-300">
-              <span data-icon-slot="star" data-icon-size="15" data-icon-color="fbbf24"><i class="uil uil-star" aria-hidden="true"></i></span>
-              <span>4.8 • Populer</span>
+              <span data-icon-slot="gamepad" data-icon-size="15" data-icon-color="10b981"><i class="uil uil-game-structure" aria-hidden="true"></i></span>
+              <span>Game HTML5</span>
             </span>
+            <div id="detailRatingWidget" class="dt-detail-rating-shell" aria-label="Game rating"></div>
 </div>
         </div>
 
@@ -1416,15 +1417,15 @@ html.dark #categoryTabs .cat-tab.bg-slate-900 i,.dark .dt-category-tab.is-active
 
     function hydrateIconSlots(root = document) {
       root.querySelectorAll('[data-icon-slot]').forEach(el => {
-        const key = el.dataset.i8Slot;
-        const size = parseInt(el.dataset.i8Size || '18', 10);
-        const color = el.dataset.i8Color || 'auto';
-        const extraClass = el.dataset.i8Class || '';
+        const key = el.dataset.iconSlot;
+        const size = parseInt(el.dataset.iconSize || '18', 10);
+        const color = el.dataset.iconColor || 'auto';
+        const extraClass = el.dataset.iconClass || '';
         el.innerHTML = iconScoutIcon(key, size, color, extraClass);
       });
     }
 
-    // Komponen ikon Play berbasis Icons8
+    // Komponen ikon Play berbasis IconScout
     function renderPlayIcon(size = 16, color = 'ffffff', extraClass = 'ml-0.5') {
       return iconScoutIcon('play', size, color, extraClass);
     }
@@ -1863,6 +1864,48 @@ html.dark #categoryTabs .cat-tab.bg-slate-900 i,.dark .dt-category-tab.is-active
       if (currentGame) renderRelatedGames(currentGame);
     }
 
+    const GAME_RATINGS_KEY = 'dewathemes_ratings_v1';
+    let userGameRatings = {};
+    try {
+      const storedRatings = JSON.parse(localStorage.getItem(GAME_RATINGS_KEY) || '{}');
+      if (storedRatings && typeof storedRatings === 'object' && !Array.isArray(storedRatings)) userGameRatings = storedRatings;
+    } catch (_) { userGameRatings = {}; }
+
+    function getUserGameRating(slug) {
+      const score = Number(userGameRatings[slug]);
+      return Number.isInteger(score) && score >= 1 && score <= 5 ? score : 0;
+    }
+    function saveUserGameRating(slug, score) {
+      const value = Number(score);
+      if (!slug || !Number.isInteger(value) || value < 1 || value > 5) return false;
+      userGameRatings[slug] = value;
+      try { localStorage.setItem(GAME_RATINGS_KEY, JSON.stringify(userGameRatings)); return true; }
+      catch (_) { showToast('Rating tidak dapat disimpan di browser ini.'); return false; }
+    }
+    function renderCardRating(game) {
+      const score = getUserGameRating(game.slug);
+      return `<div class="dt-card-rating">
+        <button type="button" class="dt-rating-trigger" data-rate-open="${game.slug}" aria-expanded="false" aria-label="Beri rating ${game.title}">
+          ${iconScoutIcon('star',14,'f59e0b')}<span>${score ? score+'/5' : 'Rate'}</span>
+        </button>
+        <div class="dt-rating-popover" data-rate-panel="${game.slug}" hidden>
+          <span class="dt-rating-hint">Your rating</span>
+          <div class="dt-rating-choices">${[1,2,3,4,5].map(v=>`<button type="button" data-rate-value="${v}" data-rate-slug="${game.slug}" aria-label="Rate ${v} out of 5" class="${score>=v?'is-selected':''}">${iconScoutIcon('star',16,score>=v?'f59e0b':'94a3b8')}</button>`).join('')}</div>
+          <small>Saved on this device</small>
+        </div>
+      </div>`;
+    }
+    function renderDetailRating(game) {
+      const widget=document.getElementById('detailRatingWidget');
+      if(!widget||!game)return;
+      const score=getUserGameRating(game.slug);
+      widget.innerHTML=`<div class="dt-detail-rating">
+        <span class="dt-detail-rating-label">${iconScoutIcon('star',15,'f59e0b')} My rating</span>
+        <div class="dt-detail-rating-stars">${[1,2,3,4,5].map(v=>`<button type="button" data-detail-rate="${v}" aria-label="Rate ${v} out of 5" class="${score>=v?'is-selected':''}">${iconScoutIcon('star',18,score>=v?'f59e0b':'94a3b8')}</button>`).join('')}</div>
+        <small>${score?'You rated '+score+'/5':'Tap a star to rate'} · This device only</small>
+      </div>`;
+    }
+
     function handleVideoError(video) {
       try {
         const candidates = JSON.parse(video.dataset.candidates || '[]');
@@ -1884,8 +1927,8 @@ html.dark #categoryTabs .cat-tab.bg-slate-900 i,.dark .dt-category-tab.is-active
       document.documentElement.classList.toggle('dark', isDark);
       localStorage.setItem('dewathemes_theme', mode);
       if (themeIcon) {
-        themeIcon.dataset.i8Slot = isDark ? 'sun' : 'moon';
-        themeIcon.dataset.i8Color = 'auto';
+        themeIcon.dataset.iconSlot = isDark ? 'sun' : 'moon';
+        themeIcon.dataset.iconColor = 'auto';
       }
       syncFavFilterButtonState();
       hydrateIconSlots(document);
@@ -1997,37 +2040,17 @@ html.dark #categoryTabs .cat-tab.bg-slate-900 i,.dark .dt-category-tab.is-active
             </div>
           </div>
 
-          <div class="p-2 flex-1 flex flex-col justify-between gap-1.5">
-            <h2 class="text-[11px] sm:text-xs font-bold text-slate-900 dark:text-slate-100 transition line-clamp-2 leading-tight">
-              ${game.title}
-            </h2>
-            <div class="flex items-center justify-between text-[10px] text-slate-600 dark:text-slate-400">
-              <span class="inline-flex items-center gap-1 font-medium text-slate-500 dark:text-slate-400">
-                ${iconScoutIcon('gamepad', 12, 'auto')}HTML5
-              </span>
-              <div class="flex items-center gap-1">
-                <button
-                  type="button"
-                  class="card-play-btn btn-3d p-1 rounded-md bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 transition"
-                  data-slug="${game.slug}"
-                  title="Mainkan ${game.title}"
-                  aria-label="Mainkan ${game.title}"
-                >
-                  ${renderPlayIcon(12, 'auto', '')}
-                </button>
-                <button
-                  type="button"
-                  class="card-share-btn btn-3d p-1 rounded-md bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 transition"
-                  data-slug="${game.slug}"
-                  title="Bagikan ${game.title}"
-                  aria-label="Bagikan ${game.title}"
-                >
-                  ${iconScoutIcon('share', 12, 'auto')}
-                </button>
+          <div class="dt-game-card-body p-3 flex-1 flex flex-col gap-2.5">
+            <h2 class="text-[11px] sm:text-xs font-bold text-slate-900 dark:text-slate-100 transition line-clamp-2 leading-tight">${game.title}</h2>
+            <div class="dt-game-card-meta">
+              <span class="dt-html5-label">${iconScoutIcon('gamepad',13,'2563eb')}<b>HTML5</b></span>
+              ${renderCardRating(game)}
+              <div class="dt-game-card-actions">
+                <button type="button" class="card-play-btn" data-slug="${game.slug}" title="Play ${game.title}" aria-label="Play ${game.title}">${iconScoutIcon('play',15,'ffffff')}</button>
+                <button type="button" class="card-share-btn" data-slug="${game.slug}" title="Share ${game.title}" aria-label="Share ${game.title}">${iconScoutIcon('share',15,'64748b')}</button>
               </div>
             </div>
-          </div>
-        </article>
+          </div>       </article>
       `;
     }
 
@@ -2064,8 +2087,30 @@ html.dark #categoryTabs .cat-tab.bg-slate-900 i,.dark .dt-category-tab.is-active
 
       container.querySelectorAll('.card-share-btn').forEach(btn => {
         btn.addEventListener('click', (e) => {
+          e.stopPropagation();
           const game = games.find(g => g.slug === btn.dataset.slug);
           if (game) shareGameBySystem(game, e);
+        });
+      });
+      container.querySelectorAll('.dt-rating-trigger').forEach(btn => {
+        btn.addEventListener('click', e => {
+          e.preventDefault(); e.stopPropagation();
+          const panel=btn.closest('.dt-card-rating')?.querySelector('.dt-rating-popover');
+          if(!panel)return;
+          const opening=panel.hidden;
+          container.querySelectorAll('.dt-rating-popover').forEach(p=>p.hidden=true);
+          container.querySelectorAll('.dt-rating-trigger').forEach(b=>b.setAttribute('aria-expanded','false'));
+          panel.hidden=!opening; btn.setAttribute('aria-expanded',String(opening));
+        });
+      });
+      container.querySelectorAll('[data-rate-value]').forEach(btn => {
+        btn.addEventListener('click', e => {
+          e.preventDefault(); e.stopPropagation();
+          const slug=btn.dataset.rateSlug;
+          if(!saveUserGameRating(slug,btn.dataset.rateValue))return;
+          showToast('Rating tersimpan di perangkat ini');
+          renderGames();
+          if(currentGame?.slug===slug)renderDetailRating(currentGame);
         });
       });
     }
@@ -2280,6 +2325,9 @@ html.dark #categoryTabs .cat-tab.bg-slate-900 i,.dark .dt-category-tab.is-active
     let giphyRequestToken = 0;
     let giphyDebounce = null;
     const giphyPanelEl = document.getElementById('giphyPanel');
+    const emojiPickerEl = document.getElementById('emojiPicker');
+    const emojiGridEl = document.getElementById('emojiGrid');
+    const emojiSearchEl = document.getElementById('emojiSearch');
     const pickerTabs = [...document.querySelectorAll('[data-picker-tab]')];
     function setPickerTab(tab) {
       pickerTabs.forEach(button => button.classList.toggle('active', button.dataset.pickerTab === tab));
@@ -2355,9 +2403,9 @@ html.dark #categoryTabs .cat-tab.bg-slate-900 i,.dark .dt-category-tab.is-active
       const list = document.getElementById('commentsList');
       const count = document.getElementById('commentsCount');
       if (!list || !count) return;
-      const items = getGameComments(); count.textContent = items.length;
+      const items = getGameComments(); count.textContent = items.reduce((sum,item)=>sum+1+(Array.isArray(item.replies)?item.replies.length:0),0);
       if (!items.length) { list.innerHTML = '<div class="dt-comment-empty">Belum ada komentar. Jadilah yang pertama!</div>'; return; }
-      const renderOne = (item, isReply=false) => `<div class="dt-comment" data-comment-id="${escapeComment(item.id)}"><div class="dt-comment-avatar">👤</div><div class="dt-comment-content"><strong>${escapeComment(item.user || 'Player')}</strong><p>${renderCommentText(item.text || '')}</p>${item.media?.url ? '<img class="dt-comment-media" loading="lazy" src="'+escapeComment(item.media.url)+'" alt="'+escapeComment(item.media.title || 'GIF komentar')+'">' : ''}<div class="dt-comment-actions"><button type="button" data-comment-action="like" class="${item.liked?'liked':''}">♥ ${item.likes||0}</button><button type="button" data-comment-action="reply">Balas</button><span>${new Date(item.createdAt||Date.now()).toLocaleDateString()}</span></div>${!isReply && item.replies?.length ? '<div class="dt-comment-replies">'+item.replies.map(reply=>renderOne(reply,true)).join('')+'</div>':''}</div></div>`;
+      const renderOne = (item, isReply=false) => `<div class="dt-comment" data-comment-id="${escapeComment(item.id)}"><div class="dt-comment-avatar"><i class="uil uil-user-circle" aria-hidden="true"></i></div><div class="dt-comment-content"><strong>${escapeComment(item.user || 'Player')}</strong><p>${renderCommentText(item.text || '')}</p>${item.media?.url ? '<img class="dt-comment-media" loading="lazy" src="'+escapeComment(item.media.url)+'" alt="'+escapeComment(item.media.title || 'GIF komentar')+'">' : ''}<div class="dt-comment-actions"><button type="button" data-comment-action="like" class="${item.liked?'liked':''}"><i class="uil uil-heart" aria-hidden="true"></i> ${item.likes||0}</button><button type="button" data-comment-action="reply"><i class="uil uil-comment-alt" aria-hidden="true"></i> Balas</button><span>${new Date(item.createdAt||Date.now()).toLocaleDateString()}</span></div>${!isReply && item.replies?.length ? '<div class="dt-comment-replies">'+item.replies.map(reply=>renderOne(reply,true)).join('')+'</div>':''}</div></div>`;
       list.innerHTML = items.map(item=>renderOne(item)).join('');
     }
     function addGameComment(text, parentId=null) {
@@ -2368,13 +2416,22 @@ html.dark #categoryTabs .cat-tab.bg-slate-900 i,.dark .dt-category-tab.is-active
       if (parentId) { const parent=items.find(x=>x.id===parentId); if(parent){parent.replies=parent.replies||[];parent.replies.push(entry);} }
       else items.unshift(entry);
       saveGameComments(items); renderComments();
+      return true;
     }
     const commentsToggle = document.getElementById('commentsToggle');
-    commentsToggle?.addEventListener('click', () => { const panel=document.getElementById('commentsPanel'); const open=panel.hidden; panel.hidden=!open; commentsToggle.setAttribute('aria-expanded',String(open)); if(open) document.getElementById('commentInput')?.focus(); });
-    document.getElementById('commentForm')?.addEventListener('submit', event => { event.preventDefault(); const input=document.getElementById('commentInput'); addGameComment(input.value, event.currentTarget.dataset.replyTo || null); input.value=''; input.placeholder='Tulis komentar...'; event.currentTarget.dataset.replyTo=''; });
-    const emojiPickerEl=document.getElementById('emojiPicker');
-    const emojiGridEl=document.getElementById('emojiGrid');
-    const emojiSearchEl=document.getElementById('emojiSearch');
+    commentsToggle?.addEventListener('click', () => {
+      const panel=document.getElementById('commentsPanel'),open=panel.hidden;
+      panel.hidden=!open;commentsToggle.setAttribute('aria-expanded',String(open));
+      if(open){renderComments();document.getElementById('commentInput')?.focus();}
+    });
+    document.getElementById('commentForm')?.addEventListener('submit', event => {
+      event.preventDefault();
+      const input=document.getElementById('commentInput'),form=event.currentTarget;
+      if(!currentGame){showToast('Pilih game terlebih dahulu untuk berkomentar.');return;}
+      const posted=addGameComment(input.value,form.dataset.replyTo||null);
+      if(posted){input.value='';input.placeholder='Tulis komentar...';form.dataset.replyTo='';input.focus();}
+    });
+
     function renderEmojiPicker(filter='') {
       const cats=Object.keys(COMMENT_EMOJI_GROUPS);
       document.getElementById('emojiCategories').innerHTML=cats.map((cat,i)=>'<button type="button" data-emoji-category="'+cat+'" class="'+(activeEmojiGroup===cat?'active':'')+'" title="'+cat+'">'+['🕘','😀','👋','❤️','👨‍👩‍👧','🐶','🍔','⚽','🚗','💡','✨'][i]+'</button>').join('');
@@ -2400,12 +2457,21 @@ html.dark #categoryTabs .cat-tab.bg-slate-900 i,.dark .dt-category-tab.is-active
       if(button.dataset.commentAction==='reply'){const input=document.getElementById('commentInput');input.value='@'+(item.user||'Player')+' ';input.focus();document.getElementById('commentForm').dataset.replyTo=id;}
     });
 
+    const detailRatingWidget=document.getElementById('detailRatingWidget');
+    detailRatingWidget?.addEventListener('click',e=>{
+      const btn=e.target.closest('[data-detail-rate]');
+      if(!btn||!currentGame)return;
+      if(!saveUserGameRating(currentGame.slug,btn.dataset.detailRate))return;
+      renderDetailRating(currentGame);renderGames();showToast('Rating tersimpan di perangkat ini');
+    });
+
     function showDetailPage(game) {
       currentGame = game;
       currentEmbedList = getDirectGameEmbedUrls(game);
       currentEmbedIdx = 0;
 
       detailCtrStat.innerHTML = `${iconScoutIcon('gamepad', 15, '10b981')}<span>Game HTML5</span>`;
+      renderDetailRating(game);
 
       detailTitle.textContent = game.title;
       document.getElementById("commentsPanel").hidden = true;
