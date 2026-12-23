@@ -7,7 +7,9 @@
   <meta id="metaDescription" name="description" content="Mainkan ratusan game HTML5 gratis tanpa instalasi di HP maupun desktop. Aksi, petualangan, puzzle, dan shooter instan dengan mode PWA super cepat." />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="theme-color" content="#7c3aed" />
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="icon" type="image/webp" href="./assets/dewathemes-games-logo.webp" />
+  <link rel="apple-touch-icon" href="./assets/dewathemes-games-logo.webp" />
+  <meta property="og:image" content="https://dewathemes.it.com/assets/dewathemes-games-splash.webp" />
   <link rel="canonical" href="https://dewathemes.it.com/" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -124,11 +126,11 @@
   .shadow-brand-600\\/25 { --tw-shadow-color:rgba(255,201,40,.25) !important; }
   header { background:rgba(4,22,61,.96) !important; border-color:rgba(255,201,40,.45) !important; }
   .dt-brand { display:flex;align-items:center;gap:10px; }
-  .dt-mark { width:42px;height:42px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(145deg,#ffd84a,#e99a08);color:#08265d;font-size:25px;font-weight:1000;box-shadow:0 4px 0 #8b5200,0 8px 18px #0005; }
+  .dt-mark { width:46px;height:46px;display:block;object-fit:contain;border-radius:50%;border:1px solid rgba(255,211,79,.7);background:#0756c9;box-shadow:0 0 14px #168bff88; }
   .dt-wordmark { font-weight:1000;letter-spacing:.04em;line-height:1.05;color:#fff;text-shadow:0 2px 0 #00143b; }
   .dt-wordmark small { display:block;color:#ffd34f;font-size:10px;letter-spacing:.22em;margin-top:3px; }
   .dt-hero { position:relative;isolation:isolate;overflow:hidden;border:1px solid rgba(255,210,70,.5);border-radius:26px;min-height:300px;padding:clamp(24px,5vw,54px);display:flex;align-items:center;background:radial-gradient(circle at 76% 25%,#1679e9 0%,transparent 35%),linear-gradient(115deg,#03143d 0%,#0648a8 56%,#0a2b69 100%);box-shadow:0 16px 40px #0005; }
-  .dt-hero:before { content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,rgba(3,17,51,.96) 0%,rgba(3,32,87,.78) 48%,rgba(3,32,87,.12) 100%),url('./assets/splash-temple.svg') right 38%/auto 150% no-repeat;opacity:.95; }
+  .dt-hero:before { content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,rgba(3,17,51,.96) 0%,rgba(3,32,87,.78) 48%,rgba(3,32,87,.12) 100%),url('./assets/dewathemes-games-splash.webp') right 38%/auto 150% no-repeat;opacity:.95; }
   .dt-hero:after { content:"ϟ";position:absolute;right:7%;top:-38px;font-size:clamp(180px,30vw,360px);line-height:1;color:#ffcf37;opacity:.16;transform:rotate(12deg);text-shadow:0 0 35px #fff;z-index:-1; }
   .dt-hero-copy { max-width:560px; }
   .dt-eyebrow { color:#ffda62;font-size:12px;font-weight:900;letter-spacing:.2em;text-transform:uppercase; }
@@ -150,8 +152,8 @@
   .dt-feature b { display:block;color:#ffd34f;font-size:20px;margin-bottom:5px; }
   .dt-splash { position:fixed;inset:0;z-index:1000;background:#04163d;display:grid;place-items:center;padding:18px;transition:opacity .45s ease,visibility .45s ease; }
   .dt-splash.is-hidden { opacity:0;visibility:hidden;pointer-events:none; }
-  .dt-splash-art { position:relative;width:min( min(100%,420px), calc((100svh - 36px)*.5625));aspect-ratio:9/16;overflow:hidden;border-radius:24px;border:1px solid rgba(255,211,79,.7);box-shadow:0 25px 80px #0009;background:#0756c9 url('./assets/splash-temple.svg') center/cover no-repeat; }
-  .dt-splash-art:after { content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(1,20,57,.05),rgba(1,20,57,.15) 55%,rgba(1,20,57,.8)); }
+  .dt-splash-art { position:relative;width:min( min(100%,420px), calc((100svh - 36px)*.5625));aspect-ratio:9/16;overflow:hidden;border-radius:24px;border:1px solid rgba(255,211,79,.7);box-shadow:0 25px 80px #0009;background:#0756c9 url('./assets/dewathemes-games-splash.webp') center/cover no-repeat; }
+  .dt-splash-art:after { content:none; }
   .dt-splash-brand { position:absolute;z-index:2;left:0;right:0;bottom:12%;text-align:center;color:#fff;font-weight:1000;font-size:26px;text-shadow:0 3px 10px #00143b; }
   .dt-splash-brand span { display:block;color:#ffd34f;font-size:11px;letter-spacing:.32em;margin-top:5px; }
   .dt-splash-loader { position:absolute;z-index:2;left:18%;right:18%;bottom:8%;height:5px;border-radius:9px;background:#ffffff55;overflow:hidden; }
@@ -206,8 +208,7 @@
 <body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen flex flex-col antialiased pb-16 sm:pb-0 transition-colors duration-200 font-sans">
   <div id="dtSplash" class="dt-splash" aria-label="DEWATHEMES loading screen">
     <div class="dt-splash-art" role="img" aria-label="Olympus temple with blue lightning">
-      <div class="dt-splash-brand"><img src="./assets/zeus-mark.svg" alt="DEWATHEMES logo" style="display:block;width:82px;height:82px;margin:0 auto 10px;filter:drop-shadow(0 4px 12px #00143b)"><span style="font-size:25px;letter-spacing:.03em;color:#fff">DEWATHEMES</span><span>★ GAMES ★</span></div>
-      <div class="dt-splash-loader"></div>
+      
     </div>
   </div>
   <!-- PWA Install Pop-up Banner (Hanya di browser baru dibuka, tidak di aplikasi, bisa di-hide) -->
@@ -237,7 +238,7 @@
       <!-- Brand Logo -->
       <div class="flex items-center gap-5 shrink-0">
         <a href="#top" id="brandHomeLink" class="flex items-center gap-2.5 group">
-          <div class="dt-brand"><img class="dt-mark" src="./assets/zeus-mark.svg" alt="DEWATHEMES Zeus logo"><span class="dt-wordmark">DEWATHEMES<small>★ GAMES ★</small></span></div>
+          <div class="dt-brand"><img class="dt-mark" src="./assets/dewathemes-games-logo.webp" alt="DEWATHEMES Zeus logo"><span class="dt-wordmark">DEWATHEMES<small>★ GAMES ★</small></span></div>
         </a>
 
         <!-- Desktop Navigation (AdSense / International Standard) -->
