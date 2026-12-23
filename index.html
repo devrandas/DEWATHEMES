@@ -839,8 +839,135 @@
       return names;
     }
 
-    // Guaranteed local artwork; avoids broken guesses against third-party CDN paths.
-    function getThumbnailCandidates(game) { return []; }
+    // URL thumbnail diambil langsung dari katalog resmi Gamelauncher (assets/gamelauncher.json).
+    const THUMBNAIL_BY_SLUG = {
+  "alien-deadzone": "https://webglfeed.gamelauncher.net/Alien%20Deadzone/thumb.png",
+  "tribal-match": "https://feed.gamelauncher.net/Tribal%20Match/thumb.png",
+  "brainrots-and-pets": "https://webglfeed.gamelauncher.net/Brainrots%20and%20Pets/thumb.png",
+  "super-archer": "https://feed.gamelauncher.net/Super%20Archer/thumb.png",
+  "trigger-master": "https://feed.gamelauncher.net/Trigger%20Master/thumb.png",
+  "timeless-trimble": "https://feed.gamelauncher.net/Timeless%20Tumble/thumb.png",
+  "tiles-puzzle": "https://feed.gamelauncher.net/Tiles%20Puzzle/thumb.png",
+  "stickman-escape": "https://feed.gamelauncher.net/Stickman%20Escape/thumb.png",
+  "super-hexer": "https://feed.gamelauncher.net/Super%20Hexar/thumb.png",
+  "tap-fun": "https://feed.gamelauncher.net/Tap%20Fun/thumb.png",
+  "the-memory-matrix": "https://feed.gamelauncher.net/The%20Memory%20Matrix/thumb.png",
+  "tile-merge": "https://feed.gamelauncher.net/Tile%20Merge/thumb.png",
+  "triangle-merge": "https://feed.gamelauncher.net/Triangle%20Merge/thumb.png",
+  "tiny-racers": "https://feed.gamelauncher.net/Tiny%20Racers/thumb.png",
+  "tribal-twist": "https://feed.gamelauncher.net/Tribal%20Twist/thumb.png",
+  "kabeer-born-to-fight": "https://feed.gamelauncher.net/Kabeer%20-%20Born%20to%20Fight/thumb.png",
+  "stickman-bow-master": "https://feed.gamelauncher.net/Stickman%20Bow%20Master/thumb.png",
+  "street-skater": "https://feed.gamelauncher.net/Street%20Skater/thumb.png",
+  "gonist-adventure": "https://feed.gamelauncher.net/Gonist%20Adventure/thumb.png",
+  "red-ball-breakout": "https://feed.gamelauncher.net/Red%20Ball%20Breakout/thumb.png",
+  "candy-boy": "https://feed.gamelauncher.net/Candy%20boy/thumb.png",
+  "snowland-adventure": "https://feed.gamelauncher.net/Snowland%20Adventure/thumb.png",
+  "heroes-rush-adventure": "https://feed.gamelauncher.net/Heroes%20Rush%20Adventure/thumb.png",
+  "shaolins-path": "https://feed.gamelauncher.net/Shaolins%20Path/thumb.png",
+  "adventure-of-tommy": "https://feed.gamelauncher.net/Advanture%20Of%20Tommy/thumb.png",
+  "moo-harbor": "https://feed.gamelauncher.net/Moo%20Harbor/thumb.png",
+  "lily-adventure": "https://feed.gamelauncher.net/Lily%20Adventure/thumb.png",
+  "shadow-quest": "https://feed.gamelauncher.net/Shadow%20Quest/thumb.png",
+  "buddy-rescue": "https://feed.gamelauncher.net/Buddy%20Rescue/thumb.png",
+  "skyward-princess": "https://feed.gamelauncher.net/Skyward%20Princess/thumb.png",
+  "lukas-adventure": "https://feed.gamelauncher.net/Lukas%20Adventure/thumb.png",
+  "hidden-treasures": "https://feed.gamelauncher.net/Hidden%20Treasures/thumb.png",
+  "runner-boy-henry": "https://feed.gamelauncher.net/Runner%20Boy%20Henry/thumb.png",
+  "majestic-dash": "https://feed.gamelauncher.net/Majestic%20Dash/thumb.png",
+  "wizard-adventure": "https://feed.gamelauncher.net/Wizard%20Adventure/thumb.png",
+  "metal-warfare-elite": "https://webglfeed.gamelauncher.net/Metal%20Warfare%20Elite/thumb.png",
+  "fire-arc-dragon": "https://feed.gamelauncher.net/Fire%20Arc%20Dragon/thumb.png",
+  "tower-defender": "https://feed.gamelauncher.net/Tower%20Defender/thumb.png",
+  "face-breaker": "https://feed.gamelauncher.net/Face%20Breaker/thumb.png",
+  "stickman-payback": "https://feed.gamelauncher.net/Stickman%20Payback/thumb.png",
+  "sand-reaper": "https://feed.gamelauncher.net/Sand%20Reaper/thumb.png",
+  "zombie-slayer": "https://feed.gamelauncher.net/Zombie%20Slayer/thumb.png",
+  "hit-clash": "https://feed.gamelauncher.net/Hit%20Clash/thumb.png",
+  "stick-clash": "https://feed.gamelauncher.net/Stick%20Clash%20%281%29/thumb.png",
+  "urban-protector": "https://feed.gamelauncher.net/Urban%20Protector/thumb.png",
+  "car-fighter": "https://feed.gamelauncher.net/Car%20Fighter%20%281%29/thumb.png",
+  "urban-defence": "https://feed.gamelauncher.net/Urban%20Defense/thumb.png",
+  "zombie-breaker": "https://feed.gamelauncher.net/Zombie%20Breaker/thumb.png",
+  "bullet-man": "https://feed.gamelauncher.net/Bullet%20Man/thumb.png",
+  "ninja-phantom": "https://feed.gamelauncher.net/Ninja%20Phantom/thumb.png",
+  "zombie-redemption": "https://feed.gamelauncher.net/Zombie%20Redemption/thumb.png",
+  "stickman-dash": "https://feed.gamelauncher.net/Stickman%20Dash/thumb.png",
+  "block-blaster": "https://webglfeed.gamelauncher.net/Block%20Blaster/thumb.png",
+  "art-solve-master": "https://webglfeed.gamelauncher.net/Art%20Solve%20Master/thumb.png",
+  "battle-tower-quest": "https://webglfeed.gamelauncher.net/Battle%20Tower%20Quest/thumb.png",
+  "wave-rider": "https://feed.gamelauncher.net/Wave%20Rider/thumb.png",
+  "monster-smash": "https://webglfeed.gamelauncher.net/Monster%20Smash/thumb.png",
+  "watermelon-fun": "https://feed.gamelauncher.net/Watermelon%20Fun/thumb.png",
+  "snake-climb-rush": "https://webglfeed.gamelauncher.net/Snake%20Climb%20Rush/thumb.png",
+  "tetra-challenge": "https://feed.gamelauncher.net/Tetra%20Challenge/thumb.png",
+  "hexa-puzzle-jam": "https://webglfeed.gamelauncher.net/Hexa%20Sort/thumb.png",
+  "honey-catcher": "https://feed.gamelauncher.net/Honey%20Catcher/thumb.png",
+  "ultimate-boat": "https://feed.gamelauncher.net/Ultimate%20Boat/thumb.png",
+  "satisly": "https://webglfeed.gamelauncher.net/Satisly/thumb.png",
+  "wash-master-garage": "https://webglfeed.gamelauncher.net/Wash%20Master%20Garage/thumb.png",
+  "solo-wheel-master": "https://webglfeed.gamelauncher.net/Solo%20Wheel%20Master/thumb.png",
+  "ludo-roll-royale": "https://webglfeed.gamelauncher.net/Ludo%20Roll%20Royale/thumb.png",
+  "kitty-shuffle": "https://webglfeed.gamelauncher.net/Kitty%20Shuffle/thumb.png",
+  "magic-line-draw": "https://webglfeed.gamelauncher.net/Magic%20Line%20Draw/thumb.png",
+  "bubble-burst-tower": "https://webglfeed.gamelauncher.net/Bubble%20Burst%20Tower/thumb.png",
+  "card-master": "https://feed.gamelauncher.net/Card%20Master/thumb.png",
+  "color-fun": "https://feed.gamelauncher.net/Color%20Fun/thumb.png",
+  "number-linker": "https://feed.gamelauncher.net/Number%20Linker/thumb.png",
+  "magnet-fun": "https://feed.gamelauncher.net/Magnet%20Fun/thumb.png",
+  "light-stream": "https://feed.gamelauncher.net/Light%20Stream/thumb.png",
+  "mystic-stones": "https://feed.gamelauncher.net/Mystic%20Stones/thumb.png",
+  "pin-puzzle-escape": "https://feed.gamelauncher.net/Pin%20Puzzle%20Escape/thumb.png",
+  "mythical-merge": "https://feed.gamelauncher.net/Mythical%20Merge/thumb.png",
+  "zenith-rescue": "https://feed.gamelauncher.net/Zenith%20Rescue/thumb.png",
+  "detective-and-thief": "https://feed.gamelauncher.net/Detective%20%26%20the%20thief/thumb.png",
+  "twisted-rummy": "https://feed.gamelauncher.net/Twisted%20Rummy/thumb.png",
+  "line-merge": "https://feed.gamelauncher.net/Line%20Merge/thumb.png",
+  "cat-challenge": "https://feed.gamelauncher.net/Cat%20Challenge/thumb.png",
+  "number-merger": "https://feed.gamelauncher.net/Number%20merger/thumb.png",
+  "magical-water": "https://feed.gamelauncher.net/Magical%20Water/thumb.png",
+  "tap-puzzle": "https://feed.gamelauncher.net/Tap%20Puzzle/thumb.png",
+  "paper-merge": "https://feed.gamelauncher.net/Paper%20Merge/thumb.png",
+  "space-quest": "https://feed.gamelauncher.net/Space%20Quest/thumb.png",
+  "nut-bolt-saga": "https://feed.gamelauncher.net/Nut%20%26%20Bolt%20Saga/thumb.png",
+  "puzzle-slide": "https://feed.gamelauncher.net/Puzzle%20Slide/thumb.png",
+  "outer-space": "https://feed.gamelauncher.net/Outer%20Space/thumb.png",
+  "brush-paint-play": "https://feed.gamelauncher.net/Brush%20%26%20Paint%20Play/thumb.png",
+  "burst-hue": "https://feed.gamelauncher.net/Burst%20Hue/thumb.png",
+  "unscrew-wood": "https://feed.gamelauncher.net/Unscrew%20Wood/thumb.png",
+  "kitty-maze": "https://feed.gamelauncher.net/Kitty%20Maze/thumb.png",
+  "numerix-merge": "https://feed.gamelauncher.net/Numerix%20Merge/thumb.png",
+  "can-you-find-it": "https://feed.gamelauncher.net/Can%20You%20Find%20It/thumb.png",
+  "sugar-loop": "https://feed.gamelauncher.net/Sugar%20Loop/thumb.png",
+  "neon-booster": "https://feed.gamelauncher.net/Neon%20Booster/thumb.png",
+  "nature-night": "https://feed.gamelauncher.net/Nature%20Knight/thumb.png",
+  "sugar-splash": "https://feed.gamelauncher.net/Sugar%20Splash/thumb.png",
+  "target-blocks": "https://feed.gamelauncher.net/Target%20Blocks/thumb.png",
+  "king-of-ball": "https://feed.gamelauncher.net/King%20of%20Ball/thumb.png",
+  "lost-mine-explorer": "https://feed.gamelauncher.net/Lost%20Mine%20Explorer/thumb.png",
+  "impostor-battle": "https://feed.gamelauncher.net/Impostor%20Battle/thumb.png",
+  "poison-shooter": "https://feed.gamelauncher.net/Poison%20Shooter/thumb.png",
+  "astro-blaster": "https://feed.gamelauncher.net/Astro%20Blaster/thumb.png",
+  "shoot-battle": "https://feed.gamelauncher.net/Shoot%20Battle/thumb.png",
+  "missile-destroyer": "https://feed.gamelauncher.net/Missile%20Destroyer/thumb.png",
+  "wave-blaster": "https://feed.gamelauncher.net/Wave%20Blaster/thumb.png",
+  "dead-walk-night": "https://feed.gamelauncher.net/Dead%20Walk%20Night/thumb.png",
+  "arrow-clash": "https://feed.gamelauncher.net/Arrow%20Clash/thumb.png",
+  "charlie-and-kittens": "https://feed.gamelauncher.net/Charlie%20and%20Kittens/thumb.png",
+  "gun-iq": "https://feed.gamelauncher.net/Gun%20IQ/thumb.png",
+  "boss-blaze": "https://feed.gamelauncher.net/Boss%20Blaze/thumb.png",
+  "cannon-buddy": "https://feed.gamelauncher.net/Cannon%20Buddy/thumb.png",
+  "stickman-archary": "https://feed.gamelauncher.net/Stickman%20Archary/thumb.png",
+  "glow-sphere": "https://feed.gamelauncher.net/Glow%20Sphere/thumb.png",
+  "stickman-firefight": "https://feed.gamelauncher.net/Stickman%20Firefight/thumb.png",
+  "force-of-order": "https://feed.gamelauncher.net/Force%20of%20Order/thumb.png",
+  "kick-destroy": "https://feed.gamelauncher.net/Kick%20%26%20Destroy/thumb.png"
+};
+
+    function getThumbnailCandidates(game) {
+      const url = THUMBNAIL_BY_SLUG[game.slug];
+      return url ? [url] : [];
+    }
     function createGameArtwork(game) {
       const clean = value => String(value || '').replace(/[&<>\"]/g, '').slice(0, 32);
       const title = clean(game.title || 'HTML5 GAME');
@@ -852,30 +979,15 @@
     }
 
     function getVideoPreviewCandidates(game) {
-      const hosts = ['https://feed.gamelauncher.net', 'https://webglfeed.gamelauncher.net'];
-      const folders = getCdnFolderNames(game);
-      const urls = [];
-      for (const host of hosts) {
-        for (const folder of folders) {
-          const encoded = encodeURIComponent(folder).replace(/%20/g, '%20');
-          urls.push(`${host}/${encoded}/preview.mp4`);
-        }
-      }
-      return urls;
+      const thumb = THUMBNAIL_BY_SLUG[game.slug];
+      return thumb ? [thumb.replace(/\/thumb\.png$/i, '/preview.mp4')] : [];
     }
 
     function getDirectGameEmbedUrls(game) {
-      const hosts = ['https://feed.gamelauncher.net', 'https://webglfeed.gamelauncher.net'];
-      const folders = getCdnFolderNames(game);
-      const urls = [];
-      for (const host of hosts) {
-        for (const folder of folders) {
-          const encoded = encodeURIComponent(folder).replace(/%20/g, '%20');
-          urls.push(`${host}/${encoded}/index.html`);
-        }
-      }
-      urls.push(game.url);
-      return urls;
+      const thumb = THUMBNAIL_BY_SLUG[game.slug];
+      // Jangan gunakan halaman katalog /game/... sebagai iframe game.
+      // Gunakan hanya folder CDN yang sama persis dengan URL thumbnail resmi.
+      return thumb ? [thumb.replace(/\/thumb\.png$/i, '/index.html')] : [];
     }
 
     function handleThumbLoad(img) {
@@ -1204,7 +1316,7 @@
         >
           <div class="relative aspect-square bg-slate-200 dark:bg-slate-800 p-3 flex flex-col justify-between overflow-hidden">
             <img
-              src="${createGameArtwork(game)}"
+              src="${thumbCandidates[0] || createGameArtwork(game)}"
               alt="${game.title} — Mainkan Game ${meta.label} HTML5 Gratis"
               loading="${isPriority ? 'eager' : 'lazy'}"
               fetchpriority="${isPriority ? 'high' : 'auto'}"
