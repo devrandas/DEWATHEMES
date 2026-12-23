@@ -661,6 +661,17 @@
         </div>
       </div>
 
+      <div id="iframeWrapper" class="relative w-full aspect-video min-h-[360px] lg:min-h-[540px] rounded-2xl overflow-hidden bg-black border border-slate-800 shadow-2xl">
+        <iframe
+          id="gameIframe"
+          src=""
+          class="w-full h-full border-0"
+          allow="fullscreen; autoplay; gamepad"
+          sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
+          loading="eager"
+        ></iframe>
+      </div>
+
       <section id="gameComments" class="dt-comments" aria-label="Komentar game">
         <button id="commentsToggle" class="dt-comments-toggle" type="button" aria-expanded="false">
           <span aria-hidden="true">💬</span><span>Komentar</span><span id="commentsCount" class="dt-comments-count">0</span>
@@ -677,16 +688,6 @@
           <p class="dt-comments-note">Komentar tersimpan di browser perangkat ini.</p>
         </div>
       </section>
-      <div id="iframeWrapper" class="relative w-full aspect-video min-h-[360px] lg:min-h-[540px] rounded-2xl overflow-hidden bg-black border border-slate-800 shadow-2xl">
-        <iframe
-          id="gameIframe"
-          src=""
-          class="w-full h-full border-0"
-          allow="fullscreen; autoplay; gamepad"
-          sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
-          loading="eager"
-        ></iframe>
-      </div>
 
       <article class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 sm:p-7 space-y-6">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 dark:border-slate-800/80 pb-5">
