@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1280" role="img" aria-label="Olympus temple and lightning">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#06184f"/><stop offset=".48" stop-color="#0877df"/><stop offset="1" stop-color="#c3eaff"/></linearGradient>
+ <linearGradient id="marble" x2="0" y2="1"><stop stop-color="#fff9df"/><stop offset="1" stop-color="#8ca9cf"/></linearGradient>
+ <linearGradient id="gold" x2="0" y2="1"><stop stop-color="#fff4a8"/><stop offset=".5" stop-color="#ffc62d"/><stop offset="1" stop-color="#a86608"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#fff9cf" stop-opacity=".95"/><stop offset="1" stop-color="#64c5ff" stop-opacity="0"/></radialGradient>
+ <filter id="blur"><feGaussianBlur stdDeviation="28"/></filter>
+</defs>
+<rect width="720" height="1280" fill="url(#sky)"/>
+<circle cx="360" cy="450" r="300" fill="url(#glow)"/>
+<g fill="none" stroke="#d8f5ff" stroke-width="13" stroke-linejoin="round" opacity=".95">
+ <path d="M110 20 180 180 125 250 225 380 175 470 260 570"/>
+ <path d="M610 0 535 150 600 245 490 365 545 465 450 580"/>
+</g>
+<g fill="none" stroke="#fff" stroke-width="4" opacity=".7"><path d="M110 20 180 180 125 250 225 380 175 470 260 570"/><path d="M610 0 535 150 600 245 490 365 545 465 450 580"/></g>
+<g fill="#f4fbff" opacity=".42" filter="url(#blur)"><ellipse cx="140" cy="700" rx="220" ry="95"/><ellipse cx="590" cy="720" rx="240" ry="120"/><ellipse cx="350" cy="930" rx="380" ry="110"/></g>
+<g transform="translate(110 300)">
+ <path d="M40 260 250 65 460 260Z" fill="url(#marble)" stroke="#e8f6ff" stroke-width="10"/>
+ <path d="M70 250H430V285H70Z" fill="url(#gold)"/>
+ <g fill="url(#marble)" stroke="#6e94c5" stroke-width="5">
+  <path d="M90 290h55v280H90zM175 290h55v280h-55zM270 290h55v280h-55zM355 290h55v280h-55z"/>
+  <path d="M75 275h385v28H75zM55 570h425v36H55z"/>
+ </g>
+ <path d="M240 160h20v-75h-20z" fill="#fff3bc"/><path d="M225 180h50l-25-40z" fill="url(#gold)"/>
+ <rect x="205" y="385" width="90" height="185" rx="45" fill="#143c79" opacity=".8"/>
+ <path d="M205 570v-120q45-85 90 0v120z" fill="#ffd46a" opacity=".75"/>
+</g>
+<g fill="url(#marble)" opacity=".92"><path d="M0 790q100-110 210 0 95-100 205 0 120-115 305 0v220H0z"/><path d="M0 950q160-90 290 0 140-100 260 0 90-70 170 0v330H0z"/></g>
+<g transform="translate(0 970)">
+ <path d="M360 0 90 310h540z" fill="#b8d1ec" opacity=".5"/>
+ <path d="M360 30 130 310h460z" fill="#f9f5df" opacity=".55"/>
+ <path d="M360 55 170 310h380z" fill="url(#gold)" opacity=".65"/>
+ <path d="M360 60 220 310h280z" fill="#fff4bd" opacity=".5"/>
+ <path d="M0 280q180-100 360 0 180-100 360 0v310H0z" fill="#dff3ff" opacity=".7"/>
+</g>
+<g fill="#fff" opacity=".6"><circle cx="90" cy="210" r="4"/><circle cx="620" cy="300" r="5"/><circle cx="520" cy="130" r="3"/><circle cx="190" cy="520" r="4"/><circle cx="440" cy="650" r="3"/></g>
+</svg>
