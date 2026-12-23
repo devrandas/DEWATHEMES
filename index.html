@@ -209,7 +209,14 @@
     .dt-hero-copy{max-width:78%!important}
   }
 
-  </style>
+  
+    /* DEWATHEMES: hilangkan efek bayangan agar teks dan gambar tampil lebih tajam */
+    *, *::before, *::after {
+      text-shadow: none !important;
+      box-shadow: none !important;
+    }
+    .dt-hero-logo { filter: none !important; }
+</style>
   <script id="jsonLdSchema" type="application/ld+json">
     {
       "@context": "https://schema.org",
