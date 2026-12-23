@@ -1258,6 +1258,71 @@ html:not(.dark) footer a:hover{color:#174a9e!important}
 }
 </style>
 
+
+<style id="dt-full-width-category-rail">
+/* Full-bleed category band: edge-to-edge on desktop and mobile. */
+#catalogView>.dt-category-section{
+  position:relative!important;
+  width:100vw!important;max-width:100vw!important;
+  margin-left:calc(50% - 50vw)!important;margin-right:0!important;
+  box-sizing:border-box!important;
+  padding:12px clamp(14px,2.8vw,42px)!important;
+  background:linear-gradient(100deg,#030b24 0%,#051540 48%,#0d3188 100%)!important;
+  border-top:1px solid rgba(255,215,0,.36)!important;
+  border-bottom:1px solid rgba(255,215,0,.28)!important;
+  overflow:hidden!important;
+}
+#catalogView>.dt-category-section>#categoryTabs{
+  width:100%!important;max-width:none!important;min-width:0!important;
+  box-sizing:border-box!important;
+  display:grid!important;grid-template-columns:repeat(8,minmax(0,1fr))!important;
+  align-items:stretch!important;gap:9px!important;
+  padding:0!important;margin:0!important;
+  border:0!important;border-radius:0!important;
+  background:transparent!important;box-shadow:none!important;
+  overflow:visible!important;
+}
+#catalogView>.dt-category-section>#categoryTabs .cat-tab{
+  width:100%!important;min-width:0!important;min-height:44px!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  gap:6px!important;padding:8px 7px!important;border-radius:12px!important;
+  white-space:nowrap!important;
+}
+#catalogView>.dt-category-section>#categoryTabs .cat-tab .dt-category-label,
+#catalogView>.dt-category-section>#categoryTabs .dt-category-tab span{
+  min-width:0!important;overflow:hidden!important;text-overflow:ellipsis!important;
+}
+@media(min-width:768px) and (max-width:1099px){
+  #catalogView>.dt-category-section>#categoryTabs{
+    grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  }
+}
+@media(max-width:767px){
+  #catalogView>.dt-category-section{
+    padding:9px 0!important;
+    margin-left:calc(50% - 50vw)!important;margin-right:0!important;
+  }
+  #catalogView>.dt-category-section>#categoryTabs{
+    display:flex!important;flex-wrap:nowrap!important;
+    width:100%!important;max-width:100%!important;
+    gap:8px!important;padding:0 13px!important;
+    overflow-x:auto!important;overflow-y:hidden!important;
+    scroll-snap-type:x proximity!important;
+    -webkit-overflow-scrolling:touch!important;
+    scrollbar-width:none!important;
+  }
+  #catalogView>.dt-category-section>#categoryTabs::-webkit-scrollbar{display:none!important}
+  #catalogView>.dt-category-section>#categoryTabs .cat-tab{
+    flex:0 0 auto!important;width:auto!important;min-width:max-content!important;
+    min-height:40px!important;padding:8px 12px!important;
+    scroll-snap-align:start!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  #catalogView>.dt-category-section>#categoryTabs .cat-tab{scroll-behavior:auto!important}
+}
+</style>
+
 </head>
 <body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen flex flex-col antialiased pb-16 sm:pb-0 transition-colors duration-200 font-sans">
   <div id="dtSplash" class="dt-splash" aria-label="DEWATHEMES loading screen">
@@ -1400,7 +1465,7 @@ html:not(.dark) footer a:hover{color:#174a9e!important}
       </section>
       <div id="games-start"></div>
       <!-- Bar Filter Kategori (Langsung di bawah header, tanpa judul/counter) -->
-      <section aria-label="Game categories"><div id="categoryTabs" class="dt-category-rail" role="group" aria-label="Filter games"><button type="button" class="cat-tab dt-category-tab is-active" data-static-cat="ALL" aria-pressed="true"><i class="uil uil-layer-group" aria-hidden="true"></i><span>All Games</span><b>122</b></button><button type="button" class="cat-tab dt-category-tab " data-static-cat="New Games" aria-pressed="false"><i class="uil uil-star" aria-hidden="true"></i><span>New</span><b>18</b></button><button type="button" class="cat-tab dt-category-tab " data-static-cat="Adventure Games" aria-pressed="false"><i class="uil uil-compass" aria-hidden="true"></i><span>Adventure</span><b>17</b></button><button type="button" class="cat-tab dt-category-tab " data-static-cat="Action Games" aria-pressed="false"><i class="uil uil-bolt" aria-hidden="true"></i><span>Action</span><b>18</b></button><button type="button" class="cat-tab dt-category-tab " data-static-cat="Casual Games" aria-pressed="false"><i class="uil uil-smile" aria-hidden="true"></i><span>Casual</span><b>18</b></button><button type="button" class="cat-tab dt-category-tab " data-static-cat="Logical Games" aria-pressed="false"><i class="uil uil-brain" aria-hidden="true"></i><span>Logical</span><b>16</b></button><button type="button" class="cat-tab dt-category-tab " data-static-cat="Puzzle Games" aria-pressed="false"><i class="uil uil-puzzle-piece" aria-hidden="true"></i><span>Puzzle</span><b>18</b></button><button type="button" class="cat-tab dt-category-tab " data-static-cat="Shooter Games" aria-pressed="false"><i class="uil uil-crosshairs" aria-hidden="true"></i><span>Shooter</span><b>17</b></button></div></section>
+      <section class="dt-category-section" aria-label="Game categories"><div id="categoryTabs" class="dt-category-rail" role="group" aria-label="Filter games"><button type="button" class="cat-tab dt-category-tab is-active" data-static-cat="ALL" aria-pressed="true"><i class="uil uil-layer-group" aria-hidden="true"></i><span>All Games</span><b>122</b></button><button type="button" class="cat-tab dt-category-tab " data-static-cat="New Games" aria-pressed="false"><i class="uil uil-star" aria-hidden="true"></i><span>New</span><b>18</b></button><button type="button" class="cat-tab dt-category-tab " data-static-cat="Adventure Games" aria-pressed="false"><i class="uil uil-compass" aria-hidden="true"></i><span>Adventure</span><b>17</b></button><button type="button" class="cat-tab dt-category-tab " data-static-cat="Action Games" aria-pressed="false"><i class="uil uil-bolt" aria-hidden="true"></i><span>Action</span><b>18</b></button><button type="button" class="cat-tab dt-category-tab " data-static-cat="Casual Games" aria-pressed="false"><i class="uil uil-smile" aria-hidden="true"></i><span>Casual</span><b>18</b></button><button type="button" class="cat-tab dt-category-tab " data-static-cat="Logical Games" aria-pressed="false"><i class="uil uil-brain" aria-hidden="true"></i><span>Logical</span><b>16</b></button><button type="button" class="cat-tab dt-category-tab " data-static-cat="Puzzle Games" aria-pressed="false"><i class="uil uil-puzzle-piece" aria-hidden="true"></i><span>Puzzle</span><b>18</b></button><button type="button" class="cat-tab dt-category-tab " data-static-cat="Shooter Games" aria-pressed="false"><i class="uil uil-crosshairs" aria-hidden="true"></i><span>Shooter</span><b>17</b></button></div></section>
 
       <!-- Grid Kartu Game (Padat & Tampil per Kategori) -->
       <section id="gamesGrid" class="catalog-section space-y-6">
