@@ -2581,6 +2581,9 @@
       setupPwa();
       favCount.textContent = favorites.length;
       renderSourceLinks();
+      // Populate the category navigation and game cards on the first page load.
+      renderCategoryTabs();
+      renderGames();
       handleRoute();
     }
 
