@@ -1317,7 +1317,6 @@
       }
       emptyState.classList.add('hidden');
       const gridClasses = 'grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 gap-3';
-      const gridClasses = 'grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 gap-3';
       if (showFavOnly || q || activeCategory !== 'ALL') {
         gamesGrid.innerHTML = `<div class="${gridClasses}">${filtered.map((g, idx) => createGameCardHTML(g, idx)).join('')}</div>`;
       } else {
