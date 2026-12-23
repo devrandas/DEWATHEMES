@@ -629,6 +629,123 @@
   .dt-comment-content img.dt-comment-media{display:block;max-width:min(260px,100%);max-height:220px;object-fit:contain;border-radius:12px;margin-top:8px}
   @media(max-width:480px){.dt-comments-panel{padding:11px!important;border-radius:13px}.dt-comment-form{grid-template-columns:minmax(0,1fr) 38px auto;gap:5px;padding:6px}.dt-comment-send{min-width:58px;padding:9px 11px}.dt-emoji-grid{grid-template-columns:repeat(7,minmax(0,1fr));max-height:190px}.dt-emoji-grid button{font-size:22px}.dt-picker-tabs button{padding:8px 11px}}
 
+
+  /* Premium category navigation + mobile layout refinement */
+  #categoryTabs{
+    align-items:center!important;
+    gap:8px!important;
+    padding:10px!important;
+    border:1px solid #dbe6f4!important;
+    border-radius:18px!important;
+    background:linear-gradient(135deg,#f8fbff 0%,#edf4ff 55%,#f5f3ff 100%)!important;
+    box-shadow:0 8px 24px rgba(30,64,175,.08),inset 0 1px 0 rgba(255,255,255,.9)!important;
+    scrollbar-width:none;
+    -webkit-overflow-scrolling:touch;
+  }
+  #categoryTabs::-webkit-scrollbar{display:none}
+  #categoryTabs .cat-tab{
+    min-height:42px!important;
+    padding:9px 13px!important;
+    gap:7px!important;
+    border-radius:13px!important;
+    border:1px solid #d7e2f1!important;
+    background:rgba(255,255,255,.88)!important;
+    color:#334155!important;
+    box-shadow:0 2px 5px rgba(15,23,42,.035)!important;
+    font-size:12px!important;
+    font-weight:750!important;
+    letter-spacing:.01em;
+    transition:transform .18s ease,box-shadow .18s ease,background .18s ease!important;
+  }
+  #categoryTabs .cat-tab:hover{transform:translateY(-1px);box-shadow:0 6px 14px rgba(30,64,175,.11)!important}
+  #categoryTabs .cat-tab.bg-slate-900,
+  #categoryTabs .cat-tab.dark\\:bg-slate-100{
+    background:linear-gradient(120deg,#1769e8,#6545d8)!important;
+    color:#fff!important;
+    border-color:transparent!important;
+    box-shadow:0 5px 14px rgba(37,99,235,.24)!important;
+  }
+  #categoryTabs .cat-tab>span:last-child{
+    min-width:21px;
+    text-align:center;
+    padding:3px 6px!important;
+    border-radius:7px!important;
+    background:rgba(100,116,139,.10)!important;
+    color:inherit!important;
+    font-size:10px!important;
+    font-weight:800!important;
+  }
+  #categoryTabs .cat-tab.bg-slate-900>span:last-child,
+  #categoryTabs .cat-tab.dark\\:bg-slate-100>span:last-child{background:rgba(255,255,255,.2)!important;color:#fff!important}
+  #giphyPanel[hidden]{display:none!important}
+  @media(max-width:767px){
+    html,body{max-width:100%;overflow-x:hidden}
+    #catalogView{width:100%;max-width:100%;padding-left:12px!important;padding-right:12px!important;row-gap:13px!important}
+    #catalogView>section:has(>#categoryTabs){
+      width:calc(100% + 24px)!important;
+      max-width:calc(100% + 24px)!important;
+      margin-left:-12px!important;
+      margin-right:-12px!important;
+      margin-top:-22px!important;
+      margin-bottom:0!important;
+      padding:0 10px!important;
+      overflow:hidden;
+    }
+    #categoryTabs{
+      width:100%!important;
+      min-height:0!important;
+      height:58px!important;
+      gap:7px!important;
+      padding:8px 9px!important;
+      border-radius:16px!important;
+      border:1px solid rgba(255,255,255,.75)!important;
+      background:linear-gradient(115deg,rgba(7,28,75,.97),rgba(19,67,139,.97) 58%,rgba(61,55,145,.97))!important;
+      box-shadow:0 9px 22px rgba(4,22,61,.22)!important;
+      scroll-snap-type:x mandatory;
+    }
+    #categoryTabs .cat-tab{
+      flex:0 0 auto!important;
+      min-height:39px!important;
+      padding:8px 11px!important;
+      border-radius:12px!important;
+      border:1px solid rgba(255,255,255,.22)!important;
+      background:rgba(255,255,255,.10)!important;
+      color:#eaf2ff!important;
+      font-size:11px!important;
+      gap:6px!important;
+      scroll-snap-align:start;
+      box-shadow:none!important;
+    }
+    #categoryTabs .cat-tab svg,#categoryTabs .cat-tab img{width:15px!important;height:15px!important}
+    #categoryTabs .cat-tab>span:last-child{
+      min-width:18px;
+      padding:2px 5px!important;
+      background:rgba(255,255,255,.15)!important;
+      color:#fff!important;
+      font-size:9px!important;
+    }
+    #categoryTabs .cat-tab.bg-slate-900,
+    #categoryTabs .cat-tab.dark\\:bg-slate-100{
+      background:linear-gradient(120deg,#3188ff,#7958f4)!important;
+      border-color:rgba(255,255,255,.65)!important;
+      color:#fff!important;
+      box-shadow:0 4px 12px rgba(0,0,0,.22)!important;
+    }
+    #categoryTabs .cat-tab.bg-slate-900>span:last-child,
+    #categoryTabs .cat-tab.dark\\:bg-slate-100>span:last-child{background:rgba(255,255,255,.22)!important}
+    #gamesGrid{margin-top:2px!important}
+    #gamesGrid.catalog-section{padding-top:0!important}
+    .dt-comment-form{grid-template-columns:minmax(0,1fr) 40px auto!important}
+    .dt-picker-tabs{display:flex;gap:6px;overflow-x:auto}
+    .dt-picker-tabs button{flex:1 0 auto;min-width:0}
+    .dt-giphy-panel{width:100%;min-width:0}
+  }
+  @media(max-width:380px){
+    #catalogView{padding-left:9px!important;padding-right:9px!important}
+    #categoryTabs{height:54px!important;gap:6px!important;padding:7px!important}
+    #categoryTabs .cat-tab{min-height:37px!important;padding:7px 9px!important;font-size:10px!important}
+  }
+
 </style>
   <script id="jsonLdSchema" type="application/ld+json">
     {
