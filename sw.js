@@ -1,5 +1,5 @@
-const CACHE_NAME = "dewathemes-shell-v2";
-const SHELL_URLS = ["/", "/index.html", "/manifest.webmanifest", "/favicon.svg", "/assets/zeus-mark.svg", "/assets/splash-temple.svg"];
+const CACHE_NAME = "dewathemes-shell-v3";
+const SHELL_URLS = ["/", "/index.html", "/manifest.webmanifest", "/favicon.svg", "/assets/dewathemes-games-logo.webp", "/assets/dewathemes-games-splash.webp"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
