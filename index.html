@@ -47,7 +47,7 @@
     /* Gunakan system font agar teks konsisten dan tidak bergantung pada font eksternal/lokal. */
     @font-face {
       font-family: 'FUNNY BLONDE';
-      src: url('./assets/funny-blonde.woff') format('woff');
+      src: url('./assets/FUNNY%20BLONDE.woff') format('woff');
       font-weight: 100 900;
       font-style: normal;
       font-display: swap;
@@ -1182,7 +1182,7 @@
               data-candidates="${candidatesAttr}"
               onload="handleThumbLoad(this)"
               onerror="handleThumbError(this)"
-              class="absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-300 group-hover:scale-105"
+              class="absolute inset-0 w-full h-full object-cover opacity-100 transition-transform duration-300 group-hover:scale-105"
             />
             <video
               src="${videoCandidates[0]}"
@@ -1317,6 +1317,7 @@
       }
       emptyState.classList.add('hidden');
       const gridClasses = 'grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 gap-3';
+      const gridClasses = 'grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 gap-3';
       if (showFavOnly || q || activeCategory !== 'ALL') {
         gamesGrid.innerHTML = `<div class="${gridClasses}">${filtered.map((g, idx) => createGameCardHTML(g, idx)).join('')}</div>`;
       } else {
@@ -1333,12 +1334,13 @@
             <span class="text-amber-300">›</span>
           </button>`;
         }).join('');
+        const allCards = games.map((g, idx) => createGameCardHTML(g, idx)).join('');
         gamesGrid.innerHTML = `
           <div class="dt-catalog-layout">
             <section class="dt-latest-panel space-y-4">
               <div class="flex items-center justify-between gap-3">
                 <h2 class="dt-section-title"><span class="dt-spark">⚡</span> Latest Games</h2>
-                <a class="dt-section-link" href="#games-start" id="latestViewAll">View All →</a>
+                <a class="dt-section-link" href="#all-games">View All →</a>
               </div>
               <div class="${gridClasses}">${latestCards}</div>
             </section>
@@ -1352,6 +1354,12 @@
             <div class="dt-feature"><b>🛡️</b>100% Free<small class="block opacity-70">Forever</small></div>
             <div class="dt-feature"><b>🚀</b>Optimized<small class="block opacity-70">All Devices</small></div>
             <div class="dt-feature"><b>♥</b>Your Favorite<small class="block opacity-70">Games</small></div>
+          </section>
+          <section id="all-games" class="mt-8 space-y-4">
+            <div class="flex items-center justify-between gap-3">
+              <h2 class="dt-section-title">All Games <span class="text-sm font-normal opacity-70">(${games.length})</span></h2>
+            </div>
+            <div class="${gridClasses}">${allCards}</div>
           </section>`;
         gamesGrid.querySelectorAll('[data-top-slug]').forEach(btn => {
           btn.addEventListener('click', () => { window.location.hash = `#/game/${btn.dataset.topSlug}`; });
