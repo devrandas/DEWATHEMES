@@ -530,6 +530,71 @@
     }
   }
 
+  
+  
+  /* Mobile category rail: edge-to-edge, floating across the hero edge */
+  @media (max-width:767px) {
+    #catalogView > section:has(> #categoryTabs) {
+      position:relative!important;
+      z-index:8!important;
+      width:100vw!important;
+      max-width:100vw!important;
+      margin-left:calc((min(100vw,1280px) - 100vw)/2)!important;
+      margin-right:calc((min(100vw,1280px) - 100vw)/2)!important;
+      margin-top:-30px!important;
+      margin-bottom:-26px!important;
+      padding:0 12px!important;
+    }
+    #categoryTabs {
+      display:flex!important;
+      flex-wrap:nowrap!important;
+      width:100%!important;
+      max-width:100%!important;
+      min-height:58px!important;
+      overflow-x:auto!important;
+      overflow-y:hidden!important;
+      gap:9px!important;
+      padding:9px 10px 12px!important;
+      border:0!important;
+      border-radius:0!important;
+      background:linear-gradient(90deg,rgba(3,23,66,.96),rgba(5,55,128,.96))!important;
+      scroll-snap-type:x proximity;
+      -webkit-overflow-scrolling:touch;
+    }
+    #categoryTabs button {
+      flex:0 0 auto!important;
+      min-height:38px!important;
+      padding:8px 13px!important;
+      border-radius:999px!important;
+      border:1px solid rgba(255,255,255,.28)!important;
+      background:#123b78!important;
+      color:#fff!important;
+      scroll-snap-align:start;
+      white-space:nowrap!important;
+    }
+    #categoryTabs button:nth-child(6n+1) { --cat-active:#087cf0; }
+    #categoryTabs button:nth-child(6n+2) { --cat-active:#7c3aed; }
+    #categoryTabs button:nth-child(6n+3) { --cat-active:#059669; }
+    #categoryTabs button:nth-child(6n+4) { --cat-active:#d97706; }
+    #categoryTabs button:nth-child(6n+5) { --cat-active:#db2777; }
+    #categoryTabs button:nth-child(6n) { --cat-active:#0891b2; }
+    #categoryTabs button.bg-slate-900,
+    #categoryTabs button.dark\\:bg-slate-100 {
+      background:var(--cat-active,#087cf0)!important;
+      color:#fff!important;
+      border-color:rgba(255,255,255,.65)!important;
+    }
+    #categoryTabs button > span:last-child {
+      background:rgba(255,255,255,.2)!important;
+      color:#fff!important;
+      border-radius:999px!important;
+    }
+    #gamesGrid { margin-top:0!important; }
+    #catalogView { row-gap:12px!important; }
+    #catalogView > #games-start { height:0!important; margin:0!important; padding:0!important; }
+    #gamesGrid.catalog-section { padding-top:0!important; }
+  }
+
   </style>
   <script id="jsonLdSchema" type="application/ld+json">
     {
