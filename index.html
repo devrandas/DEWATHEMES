@@ -243,6 +243,128 @@
       box-shadow: none !important;
     }
 
+
+  /* Responsive refinement: fixed header, compact cards, icon-only controls, true light/dark palettes */
+  :root { color-scheme: dark; }
+  html.dark { color-scheme: dark; }
+  html:not(.dark) { color-scheme: light; }
+  body { padding-top:64px!important; }
+  header.sticky {
+    position:fixed!important;top:0!important;left:0!important;right:0!important;
+    width:100%!important;z-index:100!important;
+    background:rgba(3,20,57,.97)!important;
+    -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  }
+  #pwaTopPopup { top:64px!important; z-index:90!important; }
+  header .max-w-7xl { height:60px!important; }
+  header .btn-3d {
+    background:transparent!important;border:0!important;border-radius:10px!important;
+    padding:9px!important;color:inherit!important;box-shadow:none!important;
+  }
+  header .btn-3d:hover { background:rgba(148,163,184,.14)!important; }
+  header #themeToggleBtn, header #favFilterBtn, header #hamburgerBtn { min-width:38px;min-height:38px;display:inline-flex;align-items:center;justify-content:center; }
+  header #favCount { margin-left:2px; }
+  header .dt-mark { width:38px;height:38px;border:0!important;background:transparent!important;border-radius:0!important; }
+  header .dt-wordmark { font-size:16px; }
+  header .dt-wordmark small { font-size:8px; }
+  .dt-hero { border-radius:18px!important; }
+  #categoryTabs { overflow-x:auto!important;scrollbar-width:none;padding:5px!important;gap:6px!important; }
+  #categoryTabs::-webkit-scrollbar { display:none; }
+  #categoryTabs button { min-height:38px!important;padding:8px 11px!important; }
+  .game-card { min-width:0!important;border-radius:12px!important; }
+  .game-card > .aspect-square { aspect-ratio: 4 / 3!important; }
+  .game-card > .aspect-square { padding:7px!important; }
+  .game-card > div:last-child { padding:8px!important;gap:6px!important; }
+  .game-card h2 { font-size:12px!important;line-height:1.25!important; }
+  .dt-latest-panel,.dt-top-panel { min-width:0; }
+  html:not(.dark) body { background:#f1f5fb!important;color:#172033!important; }
+  html:not(.dark) header.sticky { background:rgba(255,255,255,.96)!important;border-color:#d9e2ef!important; }
+  html:not(.dark) .dt-wordmark { color:#10264b!important;text-shadow:none!important; }
+  html:not(.dark) .dt-wordmark small { color:#1764c0!important; }
+  html:not(.dark) .dt-hero { border:1px solid #c6d8f2!important; }
+  html:not(.dark) .dt-latest-panel,
+  html:not(.dark) .dt-top-panel,
+  html:not(.dark) .dt-feature-strip {
+    background:#fff!important;border-color:#d8e2ef!important;color:#24324a!important;
+  }
+  html:not(.dark) .dt-section-title { color:#14294c!important; }
+  html:not(.dark) .dt-top-row { color:#24324a!important;border-color:#e5ebf3!important; }
+  html:not(.dark) .dt-top-num { background:#eaf2ff!important;color:#1756a7!important; }
+  html:not(.dark) .dt-feature { color:#42536d!important; }
+  html:not(.dark) .dt-feature b { color:#1764c0!important; }
+  html:not(.dark) .game-card,
+  html:not(.dark) .dt-game-card { background:#fff!important;border-color:#dce5f0!important; }
+  html:not(.dark) .game-card h2 { color:#172033!important; }
+  html:not(.dark) .game-card .text-slate-600,
+  html:not(.dark) .game-card .text-slate-500 { color:#64748b!important; }
+  html:not(.dark) .game-card .bg-slate-200 { background:#e8eef6!important; }
+  html:not(.dark) #categoryTabs { background:#e8f0fb!important;border-color:#d2dfef!important; }
+  html:not(.dark) #categoryTabs button {
+    background:transparent!important;color:#29405f!important;border-color:transparent!important;
+  }
+  html:not(.dark) #categoryTabs button.bg-slate-900 {
+    background:#1559ad!important;color:#fff!important;border-color:#1559ad!important;
+  }
+  html:not(.dark) .dt-top-thumb { border-color:#cbd8e8!important; }
+  html:not(.dark) footer { background:#e8eef6!important;color:#334155!important;border-color:#d1dce9!important; }
+  html:not(.dark) footer a, html:not(.dark) footer p { color:#475569!important; }
+  html:not(.dark) .bg-white, html:not(.dark) .dark\\:bg-slate-900 { background-color:#fff!important; }
+  html:not(.dark) .bg-slate-50, html:not(.dark) .dark\\:bg-slate-950 { background-color:#f1f5fb!important; }
+  html:not(.dark) .text-slate-900, html:not(.dark) .dark\\:text-slate-100,
+  html:not(.dark) .text-slate-800, html:not(.dark) .dark\\:text-slate-200 { color:#172033!important; }
+  html:not(.dark) .text-slate-600, html:not(.dark) .dark\\:text-slate-400 { color:#52627a!important; }
+  html:not(.dark) .border-slate-200, html:not(.dark) .dark\\:border-slate-800,
+  html:not(.dark) .border-slate-300, html:not(.dark) .dark\\:border-slate-700 { border-color:#dbe3ee!important; }
+  html:not(.dark) .dt-splash { background:#eaf1fa!important; }
+  @media(max-width:767px) {
+    body { padding-top:58px!important;padding-bottom:62px!important; }
+    header .max-w-7xl { height:58px!important;padding-left:10px!important;padding-right:10px!important;gap:6px!important; }
+    header .dt-brand { gap:6px!important; }
+    header .dt-mark { width:32px;height:32px; }
+    header .dt-wordmark { font-size:13px;letter-spacing:.02em; }
+    header .dt-wordmark small { font-size:7px;margin-top:2px; }
+    header .flex.items-center.gap-2.shrink-0 { gap:2px!important; }
+    header #themeToggleBtn,header #favFilterBtn,header #hamburgerBtn { min-width:34px;min-height:34px;padding:6px!important; }
+    header #favCount { font-size:10px!important; }
+    main#top { padding:10px 10px 18px!important;gap:14px!important; }
+    #catalogView { gap:14px!important; }
+    .dt-hero { min-height:210px!important;padding:18px 14px!important;margin-left:-10px!important;margin-right:-10px!important;width:calc(100% + 20px)!important; }
+    .dt-hero-copy { max-width:78%!important; }
+    .dt-eyebrow { font-size:9px!important;letter-spacing:.12em!important; }
+    .dt-hero h1 { font-size:clamp(26px,8vw,38px)!important;line-height:1!important; }
+    .dt-hero p { font-size:11px!important;line-height:1.4!important;margin-top:8px!important;max-width:250px!important; }
+    .dt-start { font-size:11px!important;padding:8px 13px!important;margin-top:12px!important; }
+    .dt-hero-logo { width:112px!important;right:0!important;opacity:.5!important; }
+    #categoryTabs { margin:0 -2px!important; }
+    #categoryTabs button { font-size:10px!important;min-height:34px!important;padding:7px 10px!important; }
+    #gamesGrid { gap:12px!important; }
+    .dt-catalog-layout { display:block!important; }
+    .dt-latest-panel { padding:9px!important;border-radius:12px!important; }
+    .dt-latest-panel .space-y-4 { gap:9px!important; }
+    .dt-section-title { font-size:15px!important;gap:6px!important; }
+    .dt-section-title .dt-spark { font-size:16px!important; }
+    .dt-catalog-layout .grid { grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important; }
+    #gamesGrid .grid { grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important; }
+    .game-card > .aspect-square { aspect-ratio:1.18/1!important; }
+    .game-card > .aspect-square > img { object-fit:cover!important; }
+    .game-card h2 { font-size:10px!important;min-height:25px; }
+    .game-card > div:last-child { padding:6px!important;gap:5px!important; }
+    .game-card .card-play-btn { padding:4px!important;background:transparent!important;border:0!important; }
+    .game-card .fav-card-btn { background:rgba(3,15,40,.55)!important;padding:5px!important; }
+    .dt-top-panel { margin-top:10px!important;padding:10px!important; }
+    .dt-top-row { gap:7px!important;font-size:11px!important; }
+    .dt-top-thumb { width:34px!important;height:34px!important; }
+    .dt-feature-strip { padding:9px!important;gap:7px!important; }
+    .dt-feature { font-size:9px!important; }
+    .dt-feature b { font-size:15px!important;margin-bottom:2px!important; }
+    #mobileBottomNav { z-index:95!important; }
+    #mobileBottomNav a,#mobileBottomNav button { padding:5px 3px!important; }
+    .dt-splash-art { width:min(100%,340px)!important; }
+  }
+  @media(min-width:768px) {
+    body { padding-top:60px!important; }
+  }
+
 </style>
   <script id="jsonLdSchema" type="application/ld+json">
     {
@@ -319,10 +441,6 @@
         <button id="installPwaBtn" class="btn-3d hidden px-3 py-2 rounded-xl bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-950 border border-slate-950 dark:border-slate-300 text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition">
           <span data-i8-slot="download" data-i8-size="16" data-i8-color="auto"></span>
           <span class="hidden sm:inline">Install App</span>
-        </button>
-        <button id="randomGameBtn" class="btn-3d px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-900 hover:bg-slate-200 dark:hover:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-100 flex items-center gap-1.5 transition" title="Random Game">
-          <span data-i8-slot="dice" data-i8-size="16" data-i8-color="auto"></span>
-          <span class="hidden sm:inline">Random</span>
         </button>
         <button id="favFilterBtn" class="btn-3d px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-900 hover:bg-slate-200 dark:hover:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-100 flex items-center gap-1.5 transition" title="Favorites">
           <span data-i8-slot="heart-solid" data-i8-size="16" data-i8-color="auto"></span>
