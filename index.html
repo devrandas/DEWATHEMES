@@ -164,6 +164,35 @@
   @media(max-width:850px){.dt-catalog-layout{grid-template-columns:1fr}.dt-top-panel{order:2}.dt-hero{min-height:280px}.dt-hero:before{background:linear-gradient(90deg,rgba(3,17,51,.94),rgba(3,32,87,.56)),url('./assets/splash-temple.svg') 80% center/auto 125% no-repeat}}
   @media(max-width:560px){.dt-hero{min-height:300px;padding:24px 20px}.dt-hero:before{background:linear-gradient(90deg,rgba(3,17,51,.96),rgba(3,32,87,.66)),url('./assets/splash-temple.svg') 75% center/auto 110% no-repeat}.dt-feature-strip{grid-template-columns:repeat(2,1fr)}.dt-top-panel{padding:13px}}
 
+  
+  /* DEWATHEMES reference-inspired visual pass */
+  body{background:#031b50!important;color:#f8fbff!important}
+  header.sticky{background:rgba(2,20,59,.96)!important;border-color:#174b9c!important}
+  header .max-w-7xl{height:64px!important}
+  .dt-brand{gap:8px}
+  .dt-mark{border-radius:50%;border:2px solid #f6ca45;background:linear-gradient(145deg,#0d63d8,#031b50);color:#ffd84b;box-shadow:0 0 14px #168bff88}
+  .dt-wordmark{font-size:19px}
+  .dt-hero{min-height:360px!important;border:0!important;border-radius:0!important;margin-left:calc((min(100vw,1280px) - 100vw)/2)!important;margin-right:calc((min(100vw,1280px) - 100vw)/2)!important;padding:clamp(26px,5vw,58px)!important;background:linear-gradient(100deg,#04286c 0%,#075ac5 52%,#06245f 100%)!important;box-shadow:inset 0 0 80px #168bff55,0 12px 35px #00143d88!important}
+  .dt-hero:before{background:linear-gradient(90deg,rgba(1,20,60,.98) 0%,rgba(2,40,104,.76) 43%,rgba(2,40,104,.08) 100%),url('./assets/splash-temple.svg') right center/auto 145% no-repeat!important;opacity:1!important}
+  .dt-hero:after{content:"ϟ";color:#d6edff;opacity:.12}
+  .dt-hero-copy{max-width:520px;position:relative;z-index:1}
+  .dt-eyebrow{font-size:14px;color:#fff;letter-spacing:.08em}
+  .dt-hero h1{font-size:clamp(42px,6vw,70px);font-style:italic;text-transform:uppercase}
+  .dt-hero h1 span{color:#ffd12f;text-shadow:0 3px 0 #a55b00,0 7px 20px #0008}
+  .dt-start{border-radius:999px;padding:12px 25px;background:linear-gradient(#ffe66c,#ffb900);box-shadow:0 4px 0 #a76800,0 8px 18px #001b4f}
+  #categoryTabs{gap:8px!important;padding:9px!important;border:1px solid #1678e8;border-radius:16px;background:#05265f;box-shadow:0 5px 18px #00143d88}
+  #categoryTabs button{border-radius:12px!important;min-height:54px}
+  .dt-section-title{font-size:20px}
+  .dt-latest-panel,.dt-top-panel{background:linear-gradient(145deg,#062b70,#031b4b)!important;border:1px solid #155bb4!important;border-radius:16px;padding:14px!important;box-shadow:0 8px 20px #00143d77}
+  .dt-catalog-layout{gap:14px!important}
+  .dt-game-card,.game-card{border:1px solid #1767c7!important;border-radius:14px!important;background:#06285f!important;overflow:hidden;box-shadow:0 5px 15px #00143d88!important}
+  .dt-top-row{border-bottom:1px solid #174a91!important;padding:8px 2px!important}
+  .dt-top-thumb{border-radius:9px!important;border:1px solid #4a91ed!important}
+  .dt-feature-strip{border:1px solid #1767c7!important;border-radius:15px!important;background:linear-gradient(100deg,#062b70,#031b4b)!important}
+  .dt-feature{color:#f5f9ff!important}
+  footer{background:#03163e!important;border-top:1px solid #1758a5!important}
+  @media(max-width:767px){.dt-hero{min-height:310px!important;margin-left:-16px!important;margin-right:-16px!important;border-radius:0!important}.dt-hero:before{background:linear-gradient(90deg,rgba(1,20,60,.96),rgba(2,40,104,.62)),url('./assets/splash-temple.svg') 80% center/auto 115% no-repeat!important}.dt-catalog-layout{display:block!important}.dt-top-panel{margin-top:14px}.dt-latest-panel{padding:10px!important}}
+
   </style>
   <script id="jsonLdSchema" type="application/ld+json">
     {
@@ -301,8 +330,8 @@
       <section class="dt-hero" aria-label="DEWATHEMES Games">
         <div class="dt-hero-copy">
           <div class="dt-eyebrow">PLAY • EXPLORE • ENJOY</div>
-          <h1>PLAY THE BEST <span>HTML5 GAMES</span></h1>
-          <p>Discover, play and enjoy your favorite online games. Instant fun on desktop, tablet, and mobile.</p>
+          <h1>DEWATHEMES <span>GAMES</span></h1>
+          <p>Discover the best HTML5 games for endless fun anytime, anywhere!</p>
           <a class="dt-start" href="#games-start"><span>▶</span> Start Playing <span>→</span></a>
         </div>
       </section>
@@ -1301,7 +1330,7 @@
               <div class="${gridClasses}">${latestCards}</div>
             </section>
             <aside class="dt-top-panel">
-              <h2 class="dt-section-title mb-3"><span class="dt-spark">🏆</span> Explore Games</h2>
+              <h2 class="dt-section-title mb-3"><span class="dt-spark">🏆</span> Top Games</h2>
               <div>${topRows}</div>
             </aside>
           </div>
