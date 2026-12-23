@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id" class="dark">
+<html lang="id">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -402,7 +402,32 @@
     .dt-hero-copy{max-width:100%!important}
   }
 
-</style>
+
+
+  /* Final polish: light mode default, transparent game cards and icon-only actions. */
+  html { color-scheme: light; }
+  html:not(.dark) body { background:#f1f5fb!important;color:#172033!important; }
+  html:not(.dark) .game-card,
+  html:not(.dark) .dt-game-card { background:transparent!important;border-color:transparent!important; }
+  html:not(.dark) .game-card > .aspect-square { background:transparent!important;padding:0!important; }
+  .game-card > .aspect-square > img { border-radius:12px!important; }
+  .game-card > .aspect-square > .bg-slate-950\\/25 { display:none!important; }
+  .game-card .fav-card-btn,
+  .game-card .card-play-btn,
+  .game-card .card-share-btn,
+  .game-card .thumb-fallback > span,
+  .game-card .absolute.inset-0 > span { background:transparent!important;border:0!important;padding:5px!important;color:inherit!important; }
+  .game-card .fav-card-btn { color:#e11d48!important; }
+  .game-card .card-play-btn,.game-card .card-share-btn { color:#2563eb!important; }
+  .game-card .thumb-fallback > span { width:38px!important;height:38px!important; }
+  .game-card .absolute.inset-0.bg-slate-950\\/40 { background:transparent!important; }
+  #detailHighlightBadge { display:none!important; }
+  html:not(.dark) #detailCtrStat { background:transparent!important;border:0!important;padding:0!important;color:#2563eb!important; }
+  html:not(.dark) .dt-latest-panel,
+  html:not(.dark) .dt-top-panel,
+  html:not(.dark) .dt-feature-strip { background:#fff!important;color:#24324a!important; }
+
+  </style>
   <script id="jsonLdSchema" type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -644,11 +669,7 @@
               <span data-i8-slot="star" data-i8-size="15" data-i8-color="fbbf24"></span>
               <span>4.8 • Populer</span>
             </span>
-            <div id="detailHighlightBadge" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 text-xs font-medium text-slate-700 dark:text-slate-300">
-              <span data-i8-slot="bolt" data-i8-size="16" data-i8-color="fbbf24"></span>
-              <span>Siap Dimainkan di Browser</span>
-            </div>
-          </div>
+</div>
         </div>
 
         <div id="editorialBody" class="grid grid-cols-1 lg:grid-cols-3 gap-6 text-sm leading-relaxed text-slate-600 dark:text-slate-300"></div>
@@ -2039,7 +2060,12 @@
           window.setTimeout(() => splash.classList.add('is-hidden'), 1600);
         }
       }
-      const savedTheme = localStorage.getItem('dewathemes_theme') || 'dark';
+      const themeMigrationKey = 'dewathemes_theme_default_light_v1';
+      if (!localStorage.getItem(themeMigrationKey)) {
+        localStorage.setItem('dewathemes_theme', 'light');
+        localStorage.setItem(themeMigrationKey, '1');
+      }
+      const savedTheme = localStorage.getItem('dewathemes_theme') || 'light';
       hydrateIcons8Slots(document);
       applyTheme(savedTheme);
       setupPwa();
