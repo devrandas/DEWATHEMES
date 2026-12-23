@@ -766,18 +766,16 @@
       return names;
     }
 
-    function getThumbnailCandidates(game) {
-      const hosts = ['https://feed.gamelauncher.net', 'https://webglfeed.gamelauncher.net'];
-      const folders = getCdnFolderNames(game);
-      const exts = ['thumb.png', 'thumb.jpg'];
-      const urls = [];
-      for (const host of hosts) {
-        for (const folder of folders) {
-          const encoded = encodeURIComponent(folder).replace(/%20/g, '%20');
-          for (const file of exts) urls.push(`${host}/${encoded}/${file}`);
-        }
-      }
-      return urls;
+    // Guaranteed local artwork; avoids broken guesses against third-party CDN paths.
+    function getThumbnailCandidates(game) { return []; }
+    function createGameArtwork(game) {
+      const clean = value => String(value || '').replace(/[&<>\"]/g, '').slice(0, 32);
+      const title = clean(game.title || 'HTML5 GAME');
+      const category = clean(game.categories?.[0] || 'New Games');
+      const palette = {'New Games':['#0756c9','#ffc928'],'Adventure Games':['#075985','#67e8f9'],'Action Games':['#7f1d1d','#fca5a5'],'Casual Games':['#4c1d95','#c4b5fd'],'Logical Games':['#14532d','#86efac'],'Puzzle Games':['#713f12','#fde68a'],'Shooter Games':['#334155','#fda4af']};
+      const colors = palette[category] || palette['New Games'];
+      const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="'+colors[0]+'"/><stop offset="1" stop-color="#061b4b"/></linearGradient><radialGradient id="r"><stop stop-color="'+colors[1]+'" stop-opacity=".7"/><stop offset="1" stop-color="'+colors[1]+'" stop-opacity="0"/></radialGradient></defs><rect width="640" height="640" fill="url(#g)"/><circle cx="480" cy="155" r="270" fill="url(#r)"/><path d="M0 470 180 350l120 80 150-170 190 160v220H0Z" fill="#020d2b" opacity=".3"/><path d="M320 120 360 245 490 260 390 345 420 470 320 400 220 470 250 345 150 260 280 245Z" fill="'+colors[1]+'" opacity=".9"/><rect x="42" y="500" width="556" height="94" rx="18" fill="#03163d" opacity=".82"/><text x="320" y="540" text-anchor="middle" fill="#fff" font-family="Arial" font-size="20" font-weight="700">'+category.toUpperCase()+'</text><text x="320" y="576" text-anchor="middle" fill="#fff" font-family="Arial" font-size="27" font-weight="900">'+title+'</text></svg>';
+      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
     }
 
     function getVideoPreviewCandidates(game) {
@@ -815,17 +813,11 @@
     }
 
     function handleThumbError(img) {
-      const candidates = JSON.parse(img.dataset.candidates || '[]');
-      const nextIndex = parseInt(img.dataset.index || '0', 10) + 1;
-      if (nextIndex < candidates.length) {
-        img.dataset.index = String(nextIndex);
-        img.src = candidates[nextIndex];
-      } else {
-        img.onerror = null;
-        img.classList.add('hidden');
-        const fallback = img.parentElement?.querySelector('.thumb-fallback');
-        if (fallback) fallback.classList.remove('opacity-0');
-      }
+      img.onerror = null;
+      img.src = createGameArtwork({ title: img.alt.split(' — ')[0], categories: ['New Games'] });
+      img.classList.remove('opacity-0'); img.classList.add('opacity-100');
+      const fallback = img.parentElement?.querySelector('.thumb-fallback');
+      if (fallback) fallback.classList.add('opacity-0');
     }
 
     function parseGamesFromMarkdown(md) {
@@ -1139,7 +1131,7 @@
         >
           <div class="relative aspect-square bg-slate-200 dark:bg-slate-800 p-3 flex flex-col justify-between overflow-hidden">
             <img
-              src="${thumbCandidates[0]}"
+              src="${createGameArtwork(game)}"
               alt="${game.title} — Mainkan Game ${meta.label} HTML5 Gratis"
               loading="${isPriority ? 'eager' : 'lazy'}"
               fetchpriority="${isPriority ? 'high' : 'auto'}"
@@ -1286,11 +1278,12 @@
       if (showFavOnly || q || activeCategory !== 'ALL') {
         gamesGrid.innerHTML = `<div class="${gridClasses}">${filtered.map((g, idx) => createGameCardHTML(g, idx)).join('')}</div>`;
       } else {
-        const latestGames = [...games].slice(-5).reverse();
-        const topGames = [...games].slice(0, 5);
+        const newGames = games.filter(g => g.categories.includes('New Games'));
+        const latestGames = newGames.slice(0, 8);
+        const topGames = games.filter(g => !g.categories.includes('New Games')).slice(0, 6);
         const latestCards = latestGames.map((g, idx) => createGameCardHTML(g, idx)).join('');
         const topRows = topGames.map((g, idx) => {
-          const thumb = getThumbnailCandidates(g)[0];
+          const thumb = createGameArtwork(g);
           return `<button class="dt-top-row w-full text-left" data-top-slug="${g.slug}">
             <span class="dt-top-num">${idx + 1}</span>
             <img class="dt-top-thumb" src="${thumb}" alt="" loading="lazy" />
@@ -1308,7 +1301,7 @@
               <div class="${gridClasses}">${latestCards}</div>
             </section>
             <aside class="dt-top-panel">
-              <h2 class="dt-section-title mb-3"><span class="dt-spark">🏆</span> Top Games</h2>
+              <h2 class="dt-section-title mb-3"><span class="dt-spark">🏆</span> Explore Games</h2>
               <div>${topRows}</div>
             </aside>
           </div>
