@@ -1586,10 +1586,11 @@
         const topGames = games.filter(g => !g.categories.includes('New Games')).slice(0, 6);
         const latestCards = latestGames.map((g, idx) => createGameCardHTML(g, idx)).join('');
         const topRows = topGames.map((g, idx) => {
-          const thumb = createGameArtwork(g);
+          const fallbackThumb = createGameArtwork(g);
+          const thumb = getThumbnailCandidates(g)[0] || fallbackThumb;
           return `<button class="dt-top-row w-full text-left" data-top-slug="${g.slug}">
             <span class="dt-top-num">${idx + 1}</span>
-            <img class="dt-top-thumb" src="${thumb}" alt="" loading="lazy" />
+            <img class="dt-top-thumb" src="${thumb}" alt="${g.title}" loading="lazy" onerror="this.onerror=null;this.src='${fallbackThumb}'" />
             <span class="min-w-0 flex-1 truncate">${g.title}</span>
             <span class="text-amber-300">›</span>
           </button>`;
