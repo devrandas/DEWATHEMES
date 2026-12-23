@@ -2591,6 +2591,7 @@ html.dark #categoryTabs .cat-tab.bg-slate-900 i,.dark .dt-category-tab.is-active
       if (random) window.location.hash = `#/game/${random.slug}`;
     });
     if (mobileNavFav) mobileNavFav.addEventListener('click', () => { if (favFilterBtn) favFilterBtn.click(); });
+    window.__dtMainHandlersBound = true;
 
     function setupPwa() {
       // Deteksi apakah sedang berjalan di dalam aplikasi (PWA standalone / TWA / iOS WebApp)
@@ -2735,6 +2736,7 @@ html.dark #categoryTabs .cat-tab.bg-slate-900 i,.dark .dt-category-tab.is-active
 <script id="dt-static-catalog-fallback">
 (function(){
  const root=document.querySelector('.dt-static-catalog'),grid=document.getElementById('gamesGrid');if(!root)return;
+ const mainHandlersBound=window.__dtMainHandlersBound===true;
  if(grid?.querySelector('.game-card')){root.hidden=true;return;}root.hidden=false;
  const cards=[...root.querySelectorAll('.dt-static-game')],tabs=document.getElementById('categoryTabs'),favButton=document.getElementById('favFilterBtn'),favCount=document.getElementById('favCount'),searchFields=['searchInput','mobileSearchInput'].map(id=>document.getElementById(id)).filter(Boolean),clearButton=document.getElementById('clearSearchBtn'),mobileRandom=document.getElementById('mobileNavRandom'),themeButton=document.getElementById('themeToggleBtn'),hamburger=document.getElementById('hamburgerBtn'),drawer=document.getElementById('mobileDrawer');
  const cats=['ALL','New Games','Adventure Games','Action Games','Casual Games','Logical Games','Puzzle Games','Shooter Games'],icons=['fa-layer-group','fa-wand-magic-sparkles','fa-compass','fa-bolt','fa-face-smile','fa-brain','fa-puzzle-piece','fa-crosshairs'],safe=v=>String(v).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
@@ -2744,14 +2746,17 @@ html.dark #categoryTabs .cat-tab.bg-slate-900 i,.dark .dt-category-tab.is-active
  function filter(){let n=0;cards.forEach(c=>{const t=c.querySelector('.dt-static-title')?.textContent.toLowerCase()||'',cat=c.dataset.category||'',show=(active==='ALL'||active===cat)&&(!query||t.includes(query)||cat.toLowerCase().includes(query))&&(!favoriteOnly||favorites.includes(c.dataset.slug));c.hidden=!show;if(show)n++;});const count=document.getElementById('dtStaticVisibleCount');if(count)count.textContent=n;if(clearButton)clearButton.classList.toggle('hidden',!query);favButton?.setAttribute('aria-pressed',String(favoriteOnly));}
  tabs?.addEventListener('click',e=>{const b=e.target.closest('[data-static-cat]');if(!b)return;active=b.dataset.staticCat;renderTabs();filter();});
  root.addEventListener('click',e=>{const b=e.target.closest('[data-static-fav]');if(!b)return;e.preventDefault();e.stopPropagation();const slug=b.dataset.staticFav;favorites=favorites.includes(slug)?favorites.filter(x=>x!==slug):[...favorites,slug];try{localStorage.setItem('dewathemes_favorites',JSON.stringify(favorites));}catch(_){}updateFav();filter();});
- searchFields.forEach(i=>i.addEventListener('input',()=>{query=i.value.trim().toLowerCase();searchFields.forEach(j=>{if(j!==i)j.value=i.value;});filter();}));
- clearButton?.addEventListener('click',()=>{searchFields.forEach(i=>i.value='');query='';filter();});
- favButton?.addEventListener('click',()=>{favoriteOnly=!favoriteOnly;filter();});
- mobileRandom?.addEventListener('click',()=>{const pool=cards.filter(c=>!c.hidden),c=pool[Math.floor(Math.random()*pool.length)]||cards[Math.floor(Math.random()*cards.length)];if(c)location.hash='#/game/'+c.dataset.slug;});
- themeButton?.addEventListener('click',()=>{const dark=document.documentElement.classList.toggle('dark');try{localStorage.setItem('dewathemes_theme',dark?'dark':'light');}catch(_){}const n=document.getElementById('themeIcon');if(n)n.innerHTML='<i class="fa-solid '+(dark?'fa-sun':'fa-moon')+'"></i>';});
- hamburger?.addEventListener('click',()=>{if(drawer){const hidden=drawer.classList.toggle('hidden');hamburger.setAttribute('aria-expanded',String(!hidden));}});
+ if(!mainHandlersBound){
+  searchFields.forEach(i=>i.addEventListener('input',()=>{query=i.value.trim().toLowerCase();searchFields.forEach(j=>{if(j!==i)j.value=i.value;});filter();}));
+  clearButton?.addEventListener('click',()=>{searchFields.forEach(i=>i.value='');query='';filter();});
+  favButton?.addEventListener('click',()=>{favoriteOnly=!favoriteOnly;filter();});
+  mobileRandom?.addEventListener('click',()=>{const pool=cards.filter(c=>!c.hidden),c=pool[Math.floor(Math.random()*pool.length)]||cards[Math.floor(Math.random()*cards.length)];if(c)location.hash='#/game/'+c.dataset.slug;});
+  themeButton?.addEventListener('click',()=>{const dark=document.documentElement.classList.toggle('dark');try{localStorage.setItem('dewathemes_theme',dark?'dark':'light');}catch(_){}const n=document.getElementById('themeIcon');if(n)n.innerHTML='<i class="fa-solid '+(dark?'fa-sun':'fa-moon')+'"></i>';});
+  hamburger?.addEventListener('click',()=>{if(drawer){const hidden=drawer.classList.toggle('hidden');hamburger.setAttribute('aria-expanded',String(!hidden));}});
+ }
  function route(){const h=location.hash;try{if(h.startsWith('#/game/')){const slug=h.slice(7),g=typeof games!=='undefined'?games.find(x=>x.slug===slug):null;if(g&&typeof showDetailPage==='function')showDetailPage(g);else if(cards.some(c=>c.dataset.slug===slug))location.href='https://html5.gamelauncher.net/game/'+encodeURIComponent(slug);}else if(h.startsWith('#/page/')&&typeof showEditorialPage==='function')showEditorialPage(h.slice(7));else{document.getElementById('catalogView')?.classList.remove('hidden');document.getElementById('detailView')?.classList.add('hidden');document.getElementById('editorialPageView')?.classList.add('hidden');}}catch(err){console.warn('DEWATHEMES fallback route',err);}}
- window.addEventListener('hashchange',route);updateFav();renderTabs();filter();route();
+ if(!mainHandlersBound)window.addEventListener('hashchange',route);
+ updateFav();renderTabs();filter();if(!mainHandlersBound)route();
 })();
 </script>
 </body>
