@@ -21,6 +21,9 @@
   <link rel="preconnect" href="https://feed.gamelauncher.net" crossorigin />
   <link rel="preconnect" href="https://webglfeed.gamelauncher.net" crossorigin />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" referrerpolicy="no-referrer" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Color+Emoji&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -444,6 +447,71 @@
   .dt-emoji-picker{display:flex;flex-wrap:wrap;gap:5px;padding:10px 0}.dt-emoji-picker button{border:0;background:#f1f5f9;border-radius:8px;padding:5px 7px;font-size:19px;cursor:pointer}
   .dt-comments-list{display:grid;gap:13px;margin-top:16px}.dt-comment{display:flex;gap:10px;align-items:flex-start}.dt-comment-avatar{width:32px;height:32px;flex:0 0 32px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#dbeafe,#fce7f3);font-size:14px}.dt-comment-content{min-width:0;flex:1;font-size:13px;color:#334155;overflow-wrap:anywhere}.dt-comment-content strong{color:#0f172a;margin-right:6px}.dt-comment-content p{margin:3px 0 5px;white-space:pre-wrap}.dt-comment-actions{display:flex;gap:14px;color:#94a3b8;font-size:11px}.dt-comment-actions button{border:0;background:none;padding:0;color:inherit;cursor:pointer}.dt-comment-actions button.liked{color:#e11d48;font-weight:800}.dt-comment-replies{margin:10px 0 0 10px;padding-left:12px;border-left:2px solid #e2e8f0;display:grid;gap:10px}.dt-comment-empty{color:#94a3b8;text-align:center;padding:18px;font-size:13px}
   .dt-mention{color:#2563eb;font-weight:700}
+
+
+  /* DEWATHEMES layout alignment + Noto Color Emoji */
+  :root { --dt-content-max:1440px; --dt-page-gutter:clamp(14px,2.6vw,40px); }
+  html,body { max-width:100%; overflow-x:clip; }
+  main#top {
+    width:100%!important; max-width:var(--dt-content-max)!important;
+    padding-left:var(--dt-page-gutter)!important;
+    padding-right:var(--dt-page-gutter)!important;
+    margin-left:auto!important; margin-right:auto!important;
+  }
+  header > div, footer > div {
+    width:100%!important; max-width:var(--dt-content-max)!important;
+    padding-left:var(--dt-page-gutter)!important;
+    padding-right:var(--dt-page-gutter)!important;
+  }
+  #catalogView, #detailView, #editorialPageView { min-width:0; width:100%; }
+  #catalogView > section:not(.dt-hero), #games-start, #detailView > * {
+    min-width:0; max-width:100%;
+  }
+  #catalogView > .dt-hero {
+    width:100vw!important; max-width:100vw!important;
+    margin-left:calc(50% - 50vw)!important;
+    margin-right:0!important;
+  }
+  .dt-catalog-layout {
+    grid-template-columns:minmax(0,1fr) minmax(260px,320px)!important;
+    gap:clamp(14px,1.8vw,24px)!important;
+  }
+  .dt-latest-panel,.dt-top-panel { min-width:0; }
+  #gamesGrid { width:100%; min-width:0; }
+  #iframeWrapper { width:100%; max-width:100%; }
+  .dt-comments { width:100%; max-width:100%; margin:14px 0 24px; }
+  .dt-comments-panel { width:100%; box-sizing:border-box; }
+  .dt-comments, .dt-comments button, .dt-comments input, .dt-comments p,
+  .dt-comments strong, .dt-comments span {
+    font-family:Inter,Arial,system-ui,"Noto Color Emoji",sans-serif!important;
+  }
+  .dt-comments-emoji,.dt-emoji-toggle,.dt-emoji-picker button,.dt-comment-avatar {
+    font-family:"Noto Color Emoji",Inter,Arial,sans-serif!important;
+    font-variant-emoji:emoji;
+  }
+  .dt-comments-toggle { min-height:40px; }
+  .dt-comments-panel { border-radius:16px; padding:clamp(12px,2vw,20px); }
+  .dt-comment-form { min-width:0; }
+  .dt-comment-form input { min-width:0; }
+  .dt-emoji-picker button { line-height:1.35; min-width:36px; min-height:36px; }
+  .dt-comment-replies { margin-left:clamp(6px,2vw,18px); }
+  @media(max-width:900px) {
+    .dt-catalog-layout { grid-template-columns:minmax(0,1fr)!important; }
+    .dt-top-panel { order:2; }
+  }
+  @media(max-width:767px) {
+    :root { --dt-page-gutter:14px; }
+    main#top { padding-top:14px!important; padding-bottom:18px!important; }
+    #catalogView > .dt-hero { margin-left:calc(50% - 50vw)!important; }
+    .dt-comments { margin-top:10px; }
+    .dt-comments-panel { border-radius:14px; }
+    .dt-comment-form { gap:5px; }
+    .dt-comment-form input { padding:10px 12px; font-size:12px; }
+    .dt-comment-send { padding:9px 12px; }
+  }
+  @media(min-width:1600px) {
+    :root { --dt-content-max:1480px; }
+  }
 
   </style>
   <script id="jsonLdSchema" type="application/ld+json">
