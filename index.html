@@ -2756,7 +2756,7 @@ html.dark #categoryTabs .cat-tab.bg-slate-900 i,.dark .dt-category-tab.is-active
  }
  function route(){const h=location.hash;try{if(h.startsWith('#/game/')){const slug=h.slice(7),g=typeof games!=='undefined'?games.find(x=>x.slug===slug):null;if(g&&typeof showDetailPage==='function')showDetailPage(g);else if(cards.some(c=>c.dataset.slug===slug))location.href='https://html5.gamelauncher.net/game/'+encodeURIComponent(slug);}else if(h.startsWith('#/page/')&&typeof showEditorialPage==='function')showEditorialPage(h.slice(7));else{document.getElementById('catalogView')?.classList.remove('hidden');document.getElementById('detailView')?.classList.add('hidden');document.getElementById('editorialPageView')?.classList.add('hidden');}}catch(err){console.warn('DEWATHEMES fallback route',err);}}
  if(!mainHandlersBound)window.addEventListener('hashchange',route);
- updateFav();renderTabs();filter();if(!mainHandlersBound)route();
+ updateFav();renderTabs();filter();route();
 })();
 </script>
 </body>
