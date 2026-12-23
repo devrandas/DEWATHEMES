@@ -217,38 +217,7 @@
     }
     .dt-hero-logo { filter: none !important; }
 
-    @font-face {
-      font-family: 'Roguepunk';
-      src: url('./assets/Roguepunk-aY3KR.ttf') format('truetype');
-      font-style: normal;
-      font-weight: 400 900;
-      font-display: swap;
-    }
-    .dt-wordmark,
-    .dt-wordmark small,
-    .dt-hero h1,
-    .dt-hero h1 span {
-      font-family: 'Roguepunk', sans-serif !important;
-      color: #ffd21f !important;
-      text-shadow: none !important;
-      letter-spacing: .035em;
-    }
-    .dt-wordmark { font-size: 21px; line-height: 1.05; }
-    .dt-wordmark small { font-size: 11px; margin-top: 4px; }
-    .dt-hero h1 { font-size: clamp(36px, 5.8vw, 68px); line-height: 1.05; }
-    .dt-hero h1 span { display: inline; }
-
-    /* Tipografi global SuperJoyful; area hero tetap memakai tipografi sebelumnya. */
-    @font-face {
-      font-family: 'SuperJoyful';
-      src: url('./assets/SuperJoyful-lxwPq.ttf') format('truetype');
-      font-style: normal;
-      font-weight: 100 900;
-      font-display: swap;
-    }
-    body, body *:not(.dt-hero):not(.dt-hero *) {
-      font-family: 'SuperJoyful', sans-serif !important;
-    }
+    /* Kembalikan tipografi ke font standar bawaan tema. */
     .fa, .fas, .far, .fab, .fa-solid, .fa-regular, .fa-brands,
     [class^="fa-"], [class*=" fa-"] {
       font-family: "Font Awesome 6 Free" !important;
