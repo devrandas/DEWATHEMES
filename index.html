@@ -237,6 +237,43 @@
     .dt-wordmark small { font-size: 11px; margin-top: 4px; }
     .dt-hero h1 { font-size: clamp(36px, 5.8vw, 68px); line-height: 1.05; }
     .dt-hero h1 span { display: inline; }
+
+    /* Tipografi global SuperJoyful; area hero tetap memakai tipografi sebelumnya. */
+    @font-face {
+      font-family: 'SuperJoyful';
+      src: url('./assets/SuperJoyful-lxwPq.ttf') format('truetype');
+      font-style: normal;
+      font-weight: 100 900;
+      font-display: swap;
+    }
+    body, body *:not(.dt-hero):not(.dt-hero *) {
+      font-family: 'SuperJoyful', sans-serif !important;
+    }
+    .fa, .fas, .far, .fab, .fa-solid, .fa-regular, .fa-brands,
+    [class^="fa-"], [class*=" fa-"] {
+      font-family: "Font Awesome 6 Free" !important;
+    }
+    .fab, .fa-brands { font-family: "Font Awesome 6 Brands" !important; }
+
+    /* Matikan seluruh bayangan, blur, filter, dan simulasi kedalaman 3D. */
+    *, *::before, *::after {
+      box-shadow: none !important;
+      text-shadow: none !important;
+      filter: none !important;
+      -webkit-filter: none !important;
+    }
+    .btn-3d, .card-3d, .btn-3d:hover, .btn-3d:active,
+    .card-3d:hover, .card-3d:active {
+      transform: none !important;
+      box-shadow: none !important;
+      border-bottom-width: 1px !important;
+      transition: none !important;
+    }
+    .dt-mark, .dt-hero-logo, .dt-splash-art {
+      filter: none !important;
+      box-shadow: none !important;
+    }
+
 </style>
   <script id="jsonLdSchema" type="application/ld+json">
     {
