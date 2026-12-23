@@ -106,6 +106,64 @@
       transform: translateY(2px);
       box-shadow: 0 2px 0 rgba(15, 23, 42, 0.25);
     }
+  
+  /* DEWATHEMES Zeus blue-and-gold visual system */
+  :root { --dt-navy:#061b4b; --dt-blue:#0756c9; --dt-blue2:#087cf0; --dt-gold:#ffc928; --dt-gold2:#f59e0b; }
+  html, body { background:#061b4b; }
+  body { background:linear-gradient(180deg,#061b4b 0%,#082c70 48%,#04163d 100%) !important; color:#f8fbff !important; }
+  .bg-white, .dark .dark\\:bg-slate-900 { background-color:#0b2b67 !important; }
+  .bg-slate-50, .dark .dark\\:bg-slate-950 { background-color:#061b4b !important; }
+  .text-slate-900, .dark .dark\\:text-slate-100, .text-slate-800, .dark .dark\\:text-slate-200 { color:#f7fbff !important; }
+  .text-slate-600, .dark .dark\\:text-slate-400 { color:#c2d6f5 !important; }
+  .border-slate-200, .dark .dark\\:border-slate-800, .border-slate-300, .dark .dark\\:border-slate-700 { border-color:rgba(120,180,255,.25) !important; }
+  .bg-brand-500 { background-color:#087cf0 !important; }
+  .bg-brand-600, .bg-brand-700 { background-color:#0756c9 !important; }
+  .text-brand-600, .dark .dark\\:text-brand-300 { color:#ffd34f !important; }
+  .from-brand-500 { --tw-gradient-from:#087cf0 var(--tw-gradient-from-position) !important; }
+  .to-fuchsia-600 { --tw-gradient-to:#d99b18 var(--tw-gradient-to-position) !important; }
+  .shadow-brand-600\\/25 { --tw-shadow-color:rgba(255,201,40,.25) !important; }
+  header { background:rgba(4,22,61,.96) !important; border-color:rgba(255,201,40,.45) !important; }
+  .dt-brand { display:flex;align-items:center;gap:10px; }
+  .dt-mark { width:42px;height:42px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(145deg,#ffd84a,#e99a08);color:#08265d;font-size:25px;font-weight:1000;box-shadow:0 4px 0 #8b5200,0 8px 18px #0005; }
+  .dt-wordmark { font-weight:1000;letter-spacing:.04em;line-height:1.05;color:#fff;text-shadow:0 2px 0 #00143b; }
+  .dt-wordmark small { display:block;color:#ffd34f;font-size:10px;letter-spacing:.22em;margin-top:3px; }
+  .dt-hero { position:relative;isolation:isolate;overflow:hidden;border:1px solid rgba(255,210,70,.5);border-radius:26px;min-height:300px;padding:clamp(24px,5vw,54px);display:flex;align-items:center;background:radial-gradient(circle at 76% 25%,#1679e9 0%,transparent 35%),linear-gradient(115deg,#03143d 0%,#0648a8 56%,#0a2b69 100%);box-shadow:0 16px 40px #0005; }
+  .dt-hero:before { content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,rgba(3,17,51,.96) 0%,rgba(3,32,87,.78) 48%,rgba(3,32,87,.12) 100%),url('./assets/splash-temple.svg') right 38%/auto 150% no-repeat;opacity:.95; }
+  .dt-hero:after { content:"ϟ";position:absolute;right:7%;top:-38px;font-size:clamp(180px,30vw,360px);line-height:1;color:#ffcf37;opacity:.16;transform:rotate(12deg);text-shadow:0 0 35px #fff;z-index:-1; }
+  .dt-hero-copy { max-width:560px; }
+  .dt-eyebrow { color:#ffda62;font-size:12px;font-weight:900;letter-spacing:.2em;text-transform:uppercase; }
+  .dt-hero h1 { color:#fff;font-size:clamp(34px,5.4vw,64px);font-weight:1000;line-height:.98;letter-spacing:-.04em;text-shadow:0 4px 0 #001b54,0 8px 24px #0008; }
+  .dt-hero h1 span { color:#ffd13c;display:block; }
+  .dt-hero p { color:#e2efff;max-width:440px;font-size:15px;line-height:1.6;margin-top:16px; }
+  .dt-start { display:inline-flex;align-items:center;gap:10px;margin-top:22px;background:linear-gradient(180deg,#ffe16a,#ffb900);color:#08245a;padding:13px 22px;border-radius:14px;font-weight:1000;box-shadow:0 5px 0 #9c6500,0 12px 22px #0004; }
+  .dt-section-title { color:#fff;font-weight:950;font-size:clamp(18px,2.2vw,24px);display:flex;align-items:center;gap:10px; }
+  .dt-section-title .dt-spark { color:#ffd34f;font-size:23px; }
+  .dt-section-link { color:#ffd34f;font-weight:800;font-size:13px; }
+  .dt-catalog-layout { display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:18px;align-items:start; }
+  .dt-latest-panel,.dt-top-panel { background:linear-gradient(160deg,rgba(10,49,112,.96),rgba(3,24,66,.98));border:1px solid rgba(76,157,255,.48);border-radius:20px;padding:16px;box-shadow:0 10px 25px #0003; }
+  .dt-top-row { display:flex;align-items:center;gap:10px;padding:10px 4px;border-bottom:1px solid rgba(148,190,255,.18);color:#eef6ff;font-size:13px;font-weight:800; }
+  .dt-top-row:last-child { border-bottom:0; }
+  .dt-top-num { width:25px;height:25px;border-radius:9px;background:#031b4c;color:#ffd34f;display:grid;place-items:center;font-weight:1000; }
+  .dt-top-thumb { width:42px;height:42px;object-fit:cover;border-radius:10px;border:1px solid #4a91ed; }
+  .dt-feature-strip { display:grid;grid-template-columns:repeat(4,1fr);gap:10px;background:#041944;border:1px solid rgba(255,201,40,.32);border-radius:18px;padding:16px; }
+  .dt-feature { text-align:center;color:#dbeaff;font-size:11px;font-weight:800; }
+  .dt-feature b { display:block;color:#ffd34f;font-size:20px;margin-bottom:5px; }
+  .dt-splash { position:fixed;inset:0;z-index:1000;background:#04163d;display:grid;place-items:center;padding:18px;transition:opacity .45s ease,visibility .45s ease; }
+  .dt-splash.is-hidden { opacity:0;visibility:hidden;pointer-events:none; }
+  .dt-splash-art { position:relative;width:min( min(100%,420px), calc((100svh - 36px)*.5625));aspect-ratio:9/16;overflow:hidden;border-radius:24px;border:1px solid rgba(255,211,79,.7);box-shadow:0 25px 80px #0009;background:#0756c9 url('./assets/splash-temple.svg') center/cover no-repeat; }
+  .dt-splash-art:after { content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(1,20,57,.05),rgba(1,20,57,.15) 55%,rgba(1,20,57,.8)); }
+  .dt-splash-brand { position:absolute;z-index:2;left:0;right:0;bottom:12%;text-align:center;color:#fff;font-weight:1000;font-size:26px;text-shadow:0 3px 10px #00143b; }
+  .dt-splash-brand span { display:block;color:#ffd34f;font-size:11px;letter-spacing:.32em;margin-top:5px; }
+  .dt-splash-loader { position:absolute;z-index:2;left:18%;right:18%;bottom:8%;height:5px;border-radius:9px;background:#ffffff55;overflow:hidden; }
+  .dt-splash-loader:after { content:"";display:block;width:45%;height:100%;background:#ffd34f;border-radius:9px;animation:dtload 1.2s ease-in-out infinite alternate; }
+  @keyframes dtload { to { width:100%; } }
+  .game-card { background:linear-gradient(180deg,#0d347b,#061e50) !important;border:1px solid rgba(93,166,255,.48) !important;border-radius:16px !important; }
+  .game-card h2 { color:#fff !important; }
+  .card-3d { box-shadow:0 5px 0 rgba(1,13,42,.7),0 10px 18px rgba(0,0,0,.25) !important; }
+  .btn-3d { border-color:rgba(255,255,255,.18) !important; }
+  @media(max-width:850px){.dt-catalog-layout{grid-template-columns:1fr}.dt-top-panel{order:2}.dt-hero{min-height:280px}.dt-hero:before{background:linear-gradient(90deg,rgba(3,17,51,.94),rgba(3,32,87,.56)),url('./assets/splash-temple.svg') 80% center/auto 125% no-repeat}}
+  @media(max-width:560px){.dt-hero{min-height:300px;padding:24px 20px}.dt-hero:before{background:linear-gradient(90deg,rgba(3,17,51,.96),rgba(3,32,87,.66)),url('./assets/splash-temple.svg') 75% center/auto 110% no-repeat}.dt-feature-strip{grid-template-columns:repeat(2,1fr)}.dt-top-panel{padding:13px}}
+
   </style>
   <script id="jsonLdSchema" type="application/ld+json">
     {
@@ -117,6 +175,12 @@
   </script>
 </head>
 <body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen flex flex-col antialiased pb-16 sm:pb-0 transition-colors duration-200 font-sans">
+  <div id="dtSplash" class="dt-splash" aria-label="DEWATHEMES loading screen">
+    <div class="dt-splash-art" role="img" aria-label="Olympus temple with blue lightning">
+      <div class="dt-splash-brand">DEWATHEMES<span>★ GAMES ★</span></div>
+      <div class="dt-splash-loader"></div>
+    </div>
+  </div>
   <!-- PWA Install Pop-up Banner (Hanya di browser baru dibuka, tidak di aplikasi, bisa di-hide) -->
   <div id="pwaTopPopup" class="hidden sticky top-0 z-50 bg-gradient-to-r from-brand-700 via-brand-600 to-fuchsia-600 text-white border-b border-white/15 shadow-lg">
     <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-3">
@@ -144,10 +208,7 @@
       <!-- Brand Logo -->
       <div class="flex items-center gap-5 shrink-0">
         <a href="#top" id="brandHomeLink" class="flex items-center gap-2.5 group">
-          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-500 to-fuchsia-600 flex items-center justify-center shadow-lg shadow-brand-600/25" data-i8-slot="rocket" data-i8-size="22" data-i8-color="ffffff"></div>
-          <div class="flex items-center">
-            <span class="font-extrabold text-base sm:text-xl tracking-wide bg-gradient-to-r from-amber-400 via-pink-500 to-violet-500 bg-clip-text text-transparent">DEWATHEMES</span>
-          </div>
+          <div class="dt-brand"><span class="dt-mark" aria-hidden="true">♆</span><span class="dt-wordmark">DEWATHEMES<small>★ GAMES ★</small></span></div>
         </a>
 
         <!-- Desktop Navigation (AdSense / International Standard) -->
@@ -235,8 +296,17 @@
   <!-- Konten Utama -->
   <main id="top" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-5 space-y-6">
 
-    <!-- Tampilan Beranda (Tanpa Hero: Langsung Kategori di Bawah Header + Grid Game) -->
+    <!-- Tampilan Beranda DEWATHEMES Zeus -->
     <div id="catalogView" class="space-y-6">
+      <section class="dt-hero" aria-label="DEWATHEMES Games">
+        <div class="dt-hero-copy">
+          <div class="dt-eyebrow">PLAY • EXPLORE • ENJOY</div>
+          <h1>PLAY THE BEST <span>HTML5 GAMES</span></h1>
+          <p>Discover, play and enjoy your favorite online games. Instant fun on desktop, tablet, and mobile.</p>
+          <a class="dt-start" href="#games-start"><span>▶</span> Start Playing <span>→</span></a>
+        </div>
+      </section>
+      <div id="games-start"></div>
       <!-- Bar Filter Kategori (Langsung di bawah header, tanpa judul/counter) -->
       <section aria-label="Game categories">
         <div id="categoryTabs" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
@@ -1200,9 +1270,7 @@
       const q = searchQuery.trim().toLowerCase();
       const filtered = games.filter(game => {
         const matchesCat = activeCategory === 'ALL' || game.categories.includes(activeCategory);
-        const matchesSearch =
-          !q ||
-          game.title.toLowerCase().includes(q) ||
+        const matchesSearch = !q || game.title.toLowerCase().includes(q) ||
           game.categories.some(c => c.toLowerCase().includes(q));
         const matchesFav = !showFavOnly || favorites.includes(game.slug);
         return matchesCat && matchesSearch && matchesFav;
@@ -1213,35 +1281,47 @@
         emptyState.classList.remove('hidden');
         return;
       }
-
       emptyState.classList.add('hidden');
-      const gridClasses = 'grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 xl:grid-cols-9 gap-2 sm:gap-2.5';
-
+      const gridClasses = 'grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 gap-3';
       if (showFavOnly || q || activeCategory !== 'ALL') {
         gamesGrid.innerHTML = `<div class="${gridClasses}">${filtered.map((g, idx) => createGameCardHTML(g, idx)).join('')}</div>`;
       } else {
-        const categories = Object.keys(CATEGORY_META);
-        let globalIdx = 0;
-        gamesGrid.innerHTML = categories.map(cat => {
-          const catGames = games.filter(g => g.categories.includes(cat));
-          if (!catGames.length) return '';
-          const meta = CATEGORY_META[cat];
-          const cardsHtml = catGames.map(g => createGameCardHTML(g, globalIdx++)).join('');
-          return `
-            <div class="space-y-2.5">
-              <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800/80 pb-1.5">
-                <h2 class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-slate-800 dark:text-slate-100 flex items-center gap-1.5">
-                  ${icons8Icon(meta.iconKey, 16, '8b5cf6')}
-                  <span>${meta.label}</span>
-                </h2>
-                <span class="text-[11px] text-slate-400">${catGames.length}</span>
-              </div>
-              <div class="${gridClasses}">${cardsHtml}</div>
-            </div>
-          `;
+        const latestGames = [...games].slice(-5).reverse();
+        const topGames = [...games].slice(0, 5);
+        const latestCards = latestGames.map((g, idx) => createGameCardHTML(g, idx)).join('');
+        const topRows = topGames.map((g, idx) => {
+          const thumb = getThumbnailCandidates(g)[0];
+          return `<button class="dt-top-row w-full text-left" data-top-slug="${g.slug}">
+            <span class="dt-top-num">${idx + 1}</span>
+            <img class="dt-top-thumb" src="${thumb}" alt="" loading="lazy" />
+            <span class="min-w-0 flex-1 truncate">${g.title}</span>
+            <span class="text-amber-300">›</span>
+          </button>`;
         }).join('');
+        gamesGrid.innerHTML = `
+          <div class="dt-catalog-layout">
+            <section class="dt-latest-panel space-y-4">
+              <div class="flex items-center justify-between gap-3">
+                <h2 class="dt-section-title"><span class="dt-spark">⚡</span> Latest Games</h2>
+                <a class="dt-section-link" href="#games-start" id="latestViewAll">View All →</a>
+              </div>
+              <div class="${gridClasses}">${latestCards}</div>
+            </section>
+            <aside class="dt-top-panel">
+              <h2 class="dt-section-title mb-3"><span class="dt-spark">🏆</span> Top Games</h2>
+              <div>${topRows}</div>
+            </aside>
+          </div>
+          <section class="dt-feature-strip" aria-label="DEWATHEMES features">
+            <div class="dt-feature"><b>⚡</b>Instant Play<small class="block opacity-70">No Download</small></div>
+            <div class="dt-feature"><b>🛡️</b>100% Free<small class="block opacity-70">Forever</small></div>
+            <div class="dt-feature"><b>🚀</b>Optimized<small class="block opacity-70">All Devices</small></div>
+            <div class="dt-feature"><b>♥</b>Your Favorite<small class="block opacity-70">Games</small></div>
+          </section>`;
+        gamesGrid.querySelectorAll('[data-top-slug]').forEach(btn => {
+          btn.addEventListener('click', () => { window.location.hash = `#/game/${btn.dataset.topSlug}`; });
+        });
       }
-
       bindGameCardEvents(gamesGrid);
       hydrateIcons8Slots(gamesGrid);
       updateSeoMetadata(null);
@@ -1613,6 +1693,14 @@
     }
 
     function init() {
+      const splash = document.getElementById('dtSplash');
+      if (splash) {
+        if (sessionStorage.getItem('dewathemes_splash_seen') === '1') splash.classList.add('is-hidden');
+        else {
+          sessionStorage.setItem('dewathemes_splash_seen', '1');
+          window.setTimeout(() => splash.classList.add('is-hidden'), 1600);
+        }
+      }
       const savedTheme = localStorage.getItem('dewathemes_theme') || 'dark';
       hydrateIcons8Slots(document);
       applyTheme(savedTheme);
