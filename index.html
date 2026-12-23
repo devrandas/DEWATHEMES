@@ -625,7 +625,7 @@
   .dt-emoji-grid button{display:grid;place-items:center;min-width:0;aspect-ratio:1;border:0;border-radius:9px;background:transparent;font-size:23px;line-height:1}
   .dt-emoji-grid button:hover{background:#eaf1fb}
   .dark .dt-emoji-grid button:hover{background:#26364f}
-  .dt-giphy-panel{min-height:120px;display:grid;place-items:center;text-align:center;padding:20px;color:#64748b;font-size:13px}
+  .dt-giphy-panel{min-height:120px;display:grid;place-items:center;text-align:center;padding:12px;color:#64748b;font-size:13px}.dt-giphy-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;width:100%;max-height:260px;overflow:auto}.dt-giphy-item{border:0;padding:0;background:transparent;border-radius:10px;overflow:hidden;cursor:pointer;min-height:65px}.dt-giphy-item img{display:block;width:100%;height:82px;object-fit:cover}.dt-giphy-item:hover{outline:2px solid #2563eb}@media(max-width:480px){.dt-giphy-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.dt-giphy-item img{height:76px}}
   .dt-comment-content img.dt-comment-media{display:block;max-width:min(260px,100%);max-height:220px;object-fit:contain;border-radius:12px;margin-top:8px}
   @media(max-width:480px){.dt-comments-panel{padding:11px!important;border-radius:13px}.dt-comment-form{grid-template-columns:minmax(0,1fr) 38px auto;gap:5px;padding:6px}.dt-comment-send{min-width:58px;padding:9px 11px}.dt-emoji-grid{grid-template-columns:repeat(7,minmax(0,1fr));max-height:190px}.dt-emoji-grid button{font-size:22px}.dt-picker-tabs button{padding:8px 11px}}
 
@@ -2043,6 +2043,70 @@
       'Simbol': '❤️ 💯 🔥 ⭐ 🌟 ✨ ⚡ ☀️ 🌈 ☁️ ❄️ ☔ 🌊 🎉 🎊 🎈 🎁 🎀 🏁 🚩 🏴 🏳️ 🏳️‍🌈 ♻️ ✅ ☑️ ❌ ❎ ➕ ➖ ➗ ✖️ 💲 💱 ™️ ©️ ®️ 🔴 🟠 🟡 🟢 🔵 🟣 ⚫ ⚪ 🟤 🟥 🟧 🟨 🟩 🟦 🟪 ⬛ ⬜ 🟫'
     };
     const commentEmojis = [...new Set(Object.values(COMMENT_EMOJI_GROUPS).join(' ').split(' '))].filter(Boolean);
+    // GIPHY public client API key for searchable GIFs and stickers in comments.
+    const GIPHY_API_KEY = 'wSEn23I1MQRqroAyj2jFTmMlvpZeuAFr';
+    let selectedCommentMedia = null;
+    let giphyRequestToken = 0;
+    let giphyDebounce = null;
+    const giphyPanelEl = document.getElementById('giphyPanel');
+    const pickerTabs = [...document.querySelectorAll('[data-picker-tab]')];
+    function setPickerTab(tab) {
+      pickerTabs.forEach(button => button.classList.toggle('active', button.dataset.pickerTab === tab));
+      const isEmoji = tab === 'emoji';
+      emojiSearchEl.placeholder = isEmoji ? 'Cari emoji...' : tab === 'gif' ? 'Cari GIF...' : 'Cari stiker...';
+      document.getElementById('emojiCategories').hidden = !isEmoji;
+      emojiGridEl.hidden = !isEmoji;
+      giphyPanelEl.hidden = isEmoji;
+      if (isEmoji) { renderEmojiPicker(emojiSearchEl.value.trim()); return; }
+      emojiSearchEl.value = '';
+      loadGiphyMedia(tab, '');
+    }
+    async function loadGiphyMedia(tab, query) {
+      const token = ++giphyRequestToken;
+      const type = tab === 'stickers' ? 'stickers' : 'gifs';
+      const endpoint = query.trim()
+        ? `https://api.giphy.com/v1/${type}/search?api_key=${GIPHY_API_KEY}&q=${encodeURIComponent(query.trim())}&limit=24&rating=g&lang=id`
+        : `https://api.giphy.com/v1/${type}/trending?api_key=${GIPHY_API_KEY}&limit=24&rating=g`;
+      giphyPanelEl.innerHTML = '<p>Memuat dari GIPHY…</p>';
+      try {
+        const response = await fetch(endpoint);
+        if (!response.ok) throw new Error('GIPHY API ' + response.status);
+        const payload = await response.json();
+        if (token !== giphyRequestToken) return;
+        const items = (payload.data || []).map(item => ({
+          preview: item.images?.fixed_width_small?.url || item.images?.preview_gif?.url || item.images?.downsized?.url,
+          url: item.images?.fixed_height?.url || item.images?.downsized?.url || item.images?.original?.url,
+          title: item.title || (tab === 'stickers' ? 'Stiker GIPHY' : 'GIF GIPHY')
+        })).filter(item => item.preview && item.url);
+        if (!items.length) { giphyPanelEl.innerHTML = '<p>Tidak ada hasil. Coba kata kunci lain.</p>'; return; }
+        giphyPanelEl.innerHTML = '<div class="dt-giphy-grid">' + items.map((item,i) =>
+          '<button type="button" class="dt-giphy-item" data-giphy-index="' + i + '" aria-label="Pilih ' + escapeComment(item.title) + '"><img loading="lazy" src="' + escapeComment(item.preview) + '" alt="' + escapeComment(item.title) + '"></button>'
+        ).join('') + '</div>';
+        giphyPanelEl._items = items;
+      } catch (error) {
+        if (token === giphyRequestToken) giphyPanelEl.innerHTML = '<p>GIPHY belum dapat dimuat. Periksa API Key atau koneksi, lalu coba lagi.</p>';
+      }
+    }
+    pickerTabs.forEach(button => button.addEventListener('click', () => setPickerTab(button.dataset.pickerTab)));
+    emojiSearchEl?.addEventListener('input', () => {
+      const tab = pickerTabs.find(button => button.classList.contains('active'))?.dataset.pickerTab || 'emoji';
+      clearTimeout(giphyDebounce);
+      if (tab === 'emoji') renderEmojiPicker(emojiSearchEl.value.trim());
+      else giphyDebounce = setTimeout(() => loadGiphyMedia(tab, emojiSearchEl.value), 350);
+    });
+    giphyPanelEl?.addEventListener('click', event => {
+      const button = event.target.closest('[data-giphy-index]');
+      if (!button) return;
+      const item = giphyPanelEl._items?.[Number(button.dataset.giphyIndex)];
+      if (!item) return;
+      selectedCommentMedia = {url:item.url, title:item.title};
+      const input = document.getElementById('commentInput');
+      input.placeholder = 'Tambahkan pesan (opsional) untuk GIF/stiker…';
+      input.focus();
+      emojiPickerEl.hidden = true;
+      if (typeof showToast === 'function') showToast('GIF/stiker dipilih. Tekan Kirim untuk memposting.');
+    });
+
     let activeEmojiGroup = 'Terbaru';
     const escapeComment = value => String(value).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
     function getGameComments() {
@@ -2062,20 +2126,21 @@
       if (!list || !count) return;
       const items = getGameComments(); count.textContent = items.length;
       if (!items.length) { list.innerHTML = '<div class="dt-comment-empty">Belum ada komentar. Jadilah yang pertama!</div>'; return; }
-      const renderOne = (item, isReply=false) => `<div class="dt-comment" data-comment-id="${escapeComment(item.id)}"><div class="dt-comment-avatar">👤</div><div class="dt-comment-content"><strong>${escapeComment(item.user || 'Player')}</strong><p>${renderCommentText(item.text || '')}</p><div class="dt-comment-actions"><button type="button" data-comment-action="like" class="${item.liked?'liked':''}">♥ ${item.likes||0}</button><button type="button" data-comment-action="reply">Balas</button><span>${new Date(item.createdAt||Date.now()).toLocaleDateString()}</span></div>${!isReply && item.replies?.length ? '<div class="dt-comment-replies">'+item.replies.map(reply=>renderOne(reply,true)).join('')+'</div>':''}</div></div>`;
+      const renderOne = (item, isReply=false) => `<div class="dt-comment" data-comment-id="${escapeComment(item.id)}"><div class="dt-comment-avatar">👤</div><div class="dt-comment-content"><strong>${escapeComment(item.user || 'Player')}</strong><p>${renderCommentText(item.text || '')}</p>${item.media?.url ? '<img class="dt-comment-media" loading="lazy" src="'+escapeComment(item.media.url)+'" alt="'+escapeComment(item.media.title || 'GIF komentar')+'">' : ''}<div class="dt-comment-actions"><button type="button" data-comment-action="like" class="${item.liked?'liked':''}">♥ ${item.likes||0}</button><button type="button" data-comment-action="reply">Balas</button><span>${new Date(item.createdAt||Date.now()).toLocaleDateString()}</span></div>${!isReply && item.replies?.length ? '<div class="dt-comment-replies">'+item.replies.map(reply=>renderOne(reply,true)).join('')+'</div>':''}</div></div>`;
       list.innerHTML = items.map(item=>renderOne(item)).join('');
     }
     function addGameComment(text, parentId=null) {
-      const clean = String(text||'').trim(); if (!clean || !currentGame) return;
+      const clean = String(text||'').trim(); if ((!clean && !selectedCommentMedia) || !currentGame) return;
       const items = getGameComments();
-      const entry = {id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),user:'Player',text:clean,likes:0,liked:false,createdAt:Date.now(),replies:[]};
+      const entry = {id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),user:'Player',text:clean,media:selectedCommentMedia,likes:0,liked:false,createdAt:Date.now(),replies:[]};
+      selectedCommentMedia = null;
       if (parentId) { const parent=items.find(x=>x.id===parentId); if(parent){parent.replies=parent.replies||[];parent.replies.push(entry);} }
       else items.unshift(entry);
       saveGameComments(items); renderComments();
     }
     const commentsToggle = document.getElementById('commentsToggle');
     commentsToggle?.addEventListener('click', () => { const panel=document.getElementById('commentsPanel'); const open=panel.hidden; panel.hidden=!open; commentsToggle.setAttribute('aria-expanded',String(open)); if(open) document.getElementById('commentInput')?.focus(); });
-    document.getElementById('commentForm')?.addEventListener('submit', event => { event.preventDefault(); const input=document.getElementById('commentInput'); addGameComment(input.value, event.currentTarget.dataset.replyTo || null); input.value=''; event.currentTarget.dataset.replyTo=''; });
+    document.getElementById('commentForm')?.addEventListener('submit', event => { event.preventDefault(); const input=document.getElementById('commentInput'); addGameComment(input.value, event.currentTarget.dataset.replyTo || null); input.value=''; input.placeholder='Tulis komentar...'; event.currentTarget.dataset.replyTo=''; });
     const emojiPickerEl=document.getElementById('emojiPicker');
     const emojiGridEl=document.getElementById('emojiGrid');
     const emojiSearchEl=document.getElementById('emojiSearch');
@@ -2087,7 +2152,7 @@
       emojiGridEl.innerHTML=all.map(e=>'<button type="button" data-emoji="'+e+'" aria-label="Emoji '+e+'">'+e+'</button>').join('') || '<p class="col-span-full text-center text-xs text-slate-400 py-5">Emoji tidak ditemukan</p>';
     }
 
-    document.getElementById('emojiToggle')?.addEventListener('click', () => { emojiPickerEl.hidden=!emojiPickerEl.hidden; if(!emojiPickerEl.hidden){activeEmojiGroup='Terbaru';emojiSearchEl.value='';renderEmojiPicker();} });
+    document.getElementById('emojiToggle')?.addEventListener('click', () => { emojiPickerEl.hidden=!emojiPickerEl.hidden; if(!emojiPickerEl.hidden){activeEmojiGroup='Terbaru';emojiSearchEl.value='';setPickerTab('emoji');renderEmojiPicker();} });
     emojiPickerEl?.addEventListener('click', event => {
       const category=event.target.closest('[data-emoji-category]')?.dataset.emojiCategory;
       if(category){activeEmojiGroup=category;emojiSearchEl.value='';renderEmojiPicker();return;}
@@ -2095,7 +2160,7 @@
       const input=document.getElementById('commentInput'); const start=input.selectionStart??input.value.length; const end=input.selectionEnd??input.value.length;
       input.value=input.value.slice(0,start)+emoji+input.value.slice(end); input.focus(); input.setSelectionRange(start+emoji.length,start+emoji.length);
     });
-    emojiSearchEl?.addEventListener('input',()=>{const q=emojiSearchEl.value.trim();renderEmojiPicker(q);});
+
     document.getElementById('commentsList')?.addEventListener('click', event => {
       const button=event.target.closest('button[data-comment-action]'); if(!button)return;
       const node=button.closest('[data-comment-id]'); const id=node?.dataset.commentId; if(!id)return;
