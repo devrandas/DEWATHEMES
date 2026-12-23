@@ -755,6 +755,16 @@
       "description": "Portal game HTML5 gratis dengan pemuatan cepat dan dukungan PWA."
     }
   </script>
+<style id="dt-catalog-recovery">
+  #gamesGrid { display:block!important; min-height:180px; visibility:visible!important; content-visibility:visible!important; contain:none!important; }
+  #gamesGrid .dt-emergency-grid { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:14px; }
+  #gamesGrid .dt-emergency-card { display:flex; min-width:0; flex-direction:column; overflow:hidden; border:1px solid rgba(95,160,245,.35); border-radius:14px; background:linear-gradient(160deg,#0d347b,#061e50); color:#fff; text-decoration:none; }
+  #gamesGrid .dt-emergency-card img { display:block; width:100%; aspect-ratio:4/3; object-fit:cover; background:#08275f; }
+  #gamesGrid .dt-emergency-card span { padding:9px 9px 2px; font-size:13px; font-weight:800; line-height:1.25; }
+  #gamesGrid .dt-emergency-card small { padding:0 9px 10px; color:#c4d9f8; font-size:11px; }
+  @media(max-width:900px){#gamesGrid .dt-emergency-grid{grid-template-columns:repeat(3,minmax(0,1fr));}}
+  @media(max-width:600px){#gamesGrid .dt-emergency-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;}#gamesGrid .dt-emergency-card span{font-size:11px;padding:7px 7px 2px;}#gamesGrid .dt-emergency-card small{font-size:10px;padding:0 7px 8px;}}
+</style>
 </head>
 <body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen flex flex-col antialiased pb-16 sm:pb-0 transition-colors duration-200 font-sans">
   <div id="dtSplash" class="dt-splash" aria-label="DEWATHEMES loading screen">
@@ -2587,7 +2597,40 @@
       handleRoute();
     }
 
-    init();
+    function renderEmergencyCatalog() {
+      const root = document.getElementById('gamesGrid');
+      if (!root || !Array.isArray(games) || !games.length) return false;
+      const safe = value => String(value || '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+      root.innerHTML = '<div class="dt-emergency-grid">' + games.map((game, index) => {
+        const image = THUMBNAIL_BY_SLUG[game.slug] || createGameArtwork(game);
+        return '<a class="dt-emergency-card" href="#/game/' + safe(game.slug) + '">' +
+          '<img src="' + safe(image) + '" alt="' + safe(game.title) + '" loading="' + (index < 8 ? 'eager' : 'lazy') + '">' +
+          '<span>' + safe(game.title) + '</span><small>' + safe((game.categories || ['HTML5 Game'])[0]) + '</small></a>';
+      }).join('') + '</div>';
+      root.style.display = 'block'; root.style.visibility = 'visible'; root.style.contentVisibility = 'visible';
+      document.getElementById('emptyState')?.classList.add('hidden');
+      return true;
+    }
+
+    try {
+      init();
+      window.setTimeout(() => {
+        const root = document.getElementById('gamesGrid');
+        if (root && (!root.querySelector('.game-card, .dt-emergency-card') || getComputedStyle(root).display === 'none' || getComputedStyle(root).visibility === 'hidden')) {
+          try { renderCategoryTabs(); renderGames(); } catch (error) { console.error('DEWATHEMES catalog render:', error); }
+          if (!root.querySelector('.game-card')) renderEmergencyCatalog();
+        }
+        document.getElementById('dtSplash')?.classList.add('is-hidden');
+      }, 900);
+    } catch (error) {
+      console.error('DEWATHEMES startup error:', error);
+      window.setTimeout(() => {
+        try { renderCategoryTabs(); renderGames(); } catch (renderError) { console.error('DEWATHEMES render retry:', renderError); }
+        const root = document.getElementById('gamesGrid');
+        if (root && !root.querySelector('.game-card')) renderEmergencyCatalog();
+        document.getElementById('dtSplash')?.classList.add('is-hidden');
+      }, 0);
+    }
   </script>
 </body>
 </html>
