@@ -132,7 +132,8 @@
   .dt-hero { position:relative;isolation:isolate;overflow:hidden;border:1px solid rgba(255,210,70,.5);border-radius:26px;min-height:300px;padding:clamp(24px,5vw,54px);display:flex;align-items:center;background:radial-gradient(circle at 76% 25%,#1679e9 0%,transparent 35%),linear-gradient(115deg,#03143d 0%,#0648a8 56%,#0a2b69 100%);box-shadow:0 16px 40px #0005; }
   .dt-hero:before { content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,rgba(3,17,51,.96) 0%,rgba(3,32,87,.78) 48%,rgba(3,32,87,.12) 100%),url('./assets/splash.webp') right 38%/auto 150% no-repeat;opacity:.95; }
   .dt-hero:after { content:"ϟ";position:absolute;right:7%;top:-38px;font-size:clamp(180px,30vw,360px);line-height:1;color:#ffcf37;opacity:.16;transform:rotate(12deg);text-shadow:0 0 35px #fff;z-index:-1; }
-  .dt-hero-copy { max-width:560px; }
+  .dt-hero-logo { position:absolute;z-index:0;right:clamp(18px,7vw,90px);top:50%;width:clamp(170px,25vw,330px);height:auto;max-height:88%;object-fit:contain;transform:translateY(-50%);filter:drop-shadow(0 14px 30px rgba(0,0,0,.48));pointer-events:none; }
+  .dt-hero-copy { max-width:560px;position:relative;z-index:1; }
   .dt-eyebrow { color:#ffda62;font-size:12px;font-weight:900;letter-spacing:.2em;text-transform:uppercase; }
   .dt-hero h1 { color:#fff;font-size:clamp(34px,5.4vw,64px);font-weight:1000;line-height:.98;letter-spacing:-.04em;text-shadow:0 4px 0 #001b54,0 8px 24px #0008; }
   .dt-hero h1 span { color:#ffd13c;display:block; }
@@ -193,7 +194,7 @@
   .dt-feature-strip{border:1px solid #1767c7!important;border-radius:15px!important;background:linear-gradient(100deg,#062b70,#031b4b)!important}
   .dt-feature{color:#f5f9ff!important}
   footer{background:#03163e!important;border-top:1px solid #1758a5!important}
-  @media(max-width:767px){.dt-hero{min-height:310px!important;margin-left:-16px!important;margin-right:-16px!important;border-radius:0!important}.dt-hero:before{background:linear-gradient(90deg,rgba(1,20,60,.96),rgba(2,40,104,.62)),url('./assets/splash.webp') 80% center/auto 115% no-repeat!important}.dt-catalog-layout{display:block!important}.dt-top-panel{margin-top:14px}.dt-latest-panel{padding:10px!important}}
+  @media(max-width:767px){.dt-hero-logo{right:8px;width:clamp(125px,34vw,205px);opacity:.62}.dt-hero{min-height:310px!important;margin-left:-16px!important;margin-right:-16px!important;border-radius:0!important}.dt-hero:before{background:linear-gradient(90deg,rgba(1,20,60,.96),rgba(2,40,104,.62)),url('./assets/splash.webp') 80% center/auto 115% no-repeat!important}.dt-catalog-layout{display:block!important}.dt-top-panel{margin-top:14px}.dt-latest-panel{padding:10px!important}}
 
   </style>
   <script id="jsonLdSchema" type="application/ld+json">
@@ -329,6 +330,7 @@
     <!-- Tampilan Beranda DEWATHEMES Zeus -->
     <div id="catalogView" class="space-y-6">
       <section class="dt-hero" aria-label="DEWATHEMES Games">
+        <img class="dt-hero-logo" src="./assets/logo.webp" alt="Logo DEWATHEMES Zeus" fetchpriority="high" decoding="async">
         <div class="dt-hero-copy">
           <div class="dt-eyebrow">PLAY • EXPLORE • ENJOY</div>
           <h1>DEWATHEMES <span>GAMES</span></h1>
