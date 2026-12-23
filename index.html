@@ -2086,7 +2086,7 @@
       const all=filter ? commentEmojis.filter(e=>e.includes(filter)) : source;
       emojiGridEl.innerHTML=all.map(e=>'<button type="button" data-emoji="'+e+'" aria-label="Emoji '+e+'">'+e+'</button>').join('') || '<p class="col-span-full text-center text-xs text-slate-400 py-5">Emoji tidak ditemukan</p>';
     }
-    commentsToggle?.addEventListener('click', () => { const panel=document.getElementById('commentsPanel'); const open=panel.hidden; panel.hidden=!open; commentsToggle.setAttribute('aria-expanded',String(open)); if(open) document.getElementById('commentInput')?.focus(); });
+
     document.getElementById('emojiToggle')?.addEventListener('click', () => { emojiPickerEl.hidden=!emojiPickerEl.hidden; if(!emojiPickerEl.hidden){activeEmojiGroup='Terbaru';emojiSearchEl.value='';renderEmojiPicker();} });
     emojiPickerEl?.addEventListener('click', event => {
       const category=event.target.closest('[data-emoji-category]')?.dataset.emojiCategory;
