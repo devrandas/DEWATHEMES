@@ -1,0 +1,33 @@
+{
+  "brand": "DEWATHEMES GAMES",
+  "template": "zeus-latest-top",
+  "colors": {
+    "navy": "#061b4b",
+    "blue": "#0756c9",
+    "blueLight": "#087cf0",
+    "gold": "#ffc928",
+    "goldDark": "#f59e0b",
+    "text": "#f8fbff"
+  },
+  "layout": {
+    "sections": [
+      "hero",
+      "latest-games",
+      "top-games",
+      "features"
+    ],
+    "latestGamesLimit": 5,
+    "topGamesLimit": 5
+  },
+  "splash": {
+    "enabled": true,
+    "background": "./assets/splash-temple.svg",
+    "logo": "./assets/zeus-mark.svg",
+    "aspectRatio": "9:16",
+    "durationMs": 1600
+  },
+  "assets": {
+    "logo": "./assets/zeus-mark.svg",
+    "splash": "./assets/splash-temple.svg"
+  }
+}
