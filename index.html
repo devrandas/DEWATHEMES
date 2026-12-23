@@ -20,6 +20,7 @@
   <link rel="preconnect" href="https://img.icons8.com" crossorigin />
   <link rel="preconnect" href="https://feed.gamelauncher.net" crossorigin />
   <link rel="preconnect" href="https://webglfeed.gamelauncher.net" crossorigin />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" referrerpolicy="no-referrer" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -46,21 +47,15 @@
     /* Gunakan system font agar teks konsisten dan tidak bergantung pada font eksternal/lokal. */
     @font-face {
       font-family: 'FUNNY BLONDE';
-      src: local('FUNNY BLONDE'),
-           local('FUNNYBLONDE'),
-           url('./FUNNY BLONDE.woff') format('woff'),
-           url('./FUNNY BLONDE.otf') format('opentype'),
-           url('./FUNNY BLONDE.ttf') format('truetype'),
-           url('./FUNNYBLONDE.woff2') format('woff2'),
-           url('./FUNNYBLONDE.woff') format('woff'),
-           url('./FUNNYBLONDE.otf') format('opentype'),
-           url('./FUNNYBLONDE.ttf') format('truetype');
+      src: url('./assets/funny-blonde.woff') format('woff');
       font-weight: 100 900;
       font-style: normal;
       font-display: swap;
     }
 
-    html, body { font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+    html, body, button, input, select, textarea { font-family: 'FUNNY BLONDE', system-ui, sans-serif !important; }
+    .fa, .fa-solid, .fa-regular, .fa-brands { font-family: 'Font Awesome 6 Free' !important; }
+    .fa-brands { font-family: 'Font Awesome 6 Brands' !important; }
     button, input { font: inherit; }
 
     .no-scrollbar::-webkit-scrollbar { display: none; }
@@ -751,25 +746,20 @@
       return String(color || 'ffffff').replace('#', '');
     }
 
+    const FA_ICON_MAP = {
+      play:'fa-play', heart:'fa-heart', 'heart-solid':'fa-heart', star:'fa-star', share:'fa-share-nodes',
+      search:'fa-magnifying-glass', close:'fa-xmark', menu:'fa-bars', sun:'fa-sun', moon:'fa-moon',
+      download:'fa-download', dice:'fa-dice', rocket:'fa-rocket', home:'fa-house', info:'fa-circle-info',
+      shield:'fa-shield-halved', warning:'fa-triangle-exclamation', document:'fa-file-lines', mail:'fa-envelope',
+      sad:'fa-face-frown', 'chevron-left':'fa-chevron-left', swap:'fa-right-left', fullscreen:'fa-expand',
+      book:'fa-book-open', bolt:'fa-bolt', apps:'fa-grip', 'file-text':'fa-file-lines', gamepad:'fa-gamepad',
+      bulb:'fa-lightbulb', sparkles:'fa-wand-magic-sparkles', compass:'fa-compass', sword:'fa-khanda',
+      smile:'fa-face-smile', brain:'fa-brain', puzzle:'fa-puzzle-piece', crosshair:'fa-crosshairs'
+    };
     function icons8Icon(key, size = 18, color = 'auto', extraClass = '') {
-      const cfg = ICONS8_MAP[key] || ICONS8_MAP.apps;
-      const hex = resolveColorHex(color);
-      const src = `https://img.icons8.com/fluency-systems-regular/${Math.max(24, size * 2)}/${hex}/${cfg.slug}.png`;
-      return `
-        <span class="inline-flex items-center justify-center shrink-0 ${extraClass}" style="width:${size}px;height:${size}px;">
-          <img
-            src="${src}"
-            alt=""
-            width="${size}"
-            height="${size}"
-            loading="lazy"
-            decoding="async"
-            class="i8-icon w-full h-full"
-            onerror="this.style.display='none';this.nextElementSibling.style.display='block';"
-          />
-          <svg viewBox="0 0 24 24" fill="none" stroke="#${hex}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;width:${size}px;height:${size}px;" aria-hidden="true">${cfg.svg}</svg>
-        </span>
-      `;
+      const iconClass = FA_ICON_MAP[key] || 'fa-gamepad';
+      const colorStyle = color === 'auto' ? '' : `color:#${String(color).replace('#','')};`;
+      return `<i class="fa-solid ${iconClass} ${extraClass}" aria-hidden="true" style="font-size:${size}px;${colorStyle}display:inline-block;line-height:1;vertical-align:middle"></i>`;
     }
 
     function hydrateIcons8Slots(root = document) {
