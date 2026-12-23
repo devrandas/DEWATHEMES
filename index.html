@@ -513,6 +513,23 @@
     :root { --dt-content-max:1480px; }
   }
 
+
+  /* Mobile: square hero and category strip */
+  @media (max-width:767px) {
+    .dt-hero,
+    #catalogView > .dt-hero {
+      border-radius:0!important;
+    }
+    #categoryTabs {
+      border-radius:0!important;
+      width:100%!important;
+      max-width:100%!important;
+    }
+    #categoryTabs button {
+      border-radius:0!important;
+    }
+  }
+
   </style>
   <script id="jsonLdSchema" type="application/ld+json">
     {
