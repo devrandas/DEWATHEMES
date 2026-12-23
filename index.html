@@ -948,6 +948,22 @@ html:not(.dark) .dt-rating-trigger,html:not(.dark) .dt-static-rating{background:
 }
 </style>
 
+
+<style id="dt-rating-popover-layout">
+.dt-card-rating{position:relative!important}
+.dt-card-rating .dt-rating-popover{
+  position:absolute!important;right:0!important;left:auto!important;bottom:calc(100% + 5px)!important;
+  width:max-content!important;max-width:min(210px,calc(100vw - 40px))!important;margin:0!important;
+  z-index:80!important;box-shadow:0 8px 22px rgba(0,0,0,.25)!important;
+}
+.dt-static-meta{position:relative!important}
+.dt-static-rating-pop{
+  position:absolute!important;right:0!important;left:auto!important;bottom:calc(100% + 5px)!important;
+  width:max-content!important;max-width:min(210px,calc(100vw - 40px))!important;margin:0!important;
+  z-index:80!important;box-shadow:0 8px 22px rgba(0,0,0,.25)!important;
+}
+</style>
+
 </head>
 <body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen flex flex-col antialiased pb-16 sm:pb-0 transition-colors duration-200 font-sans">
   <div id="dtSplash" class="dt-splash" aria-label="DEWATHEMES loading screen">
