@@ -196,6 +196,27 @@
   footer{background:#03163e!important;border-top:1px solid #1758a5!important}
   @media(max-width:767px){.dt-hero-logo{right:8px;width:clamp(125px,34vw,205px);opacity:.62}.dt-hero{min-height:310px!important;margin-left:-16px!important;margin-right:-16px!important;border-radius:0!important}.dt-hero:before{background:linear-gradient(90deg,rgba(1,20,60,.96),rgba(2,40,104,.62)),url('./assets/splash.webp') 80% center/auto 115% no-repeat!important}.dt-catalog-layout{display:block!important}.dt-top-panel{margin-top:14px}.dt-latest-panel{padding:10px!important}}
 
+
+  /* DEWATHEMES full-width hero artwork */
+  .dt-hero{
+    width:100vw!important;max-width:100vw!important;min-height:clamp(300px,34vw,470px)!important;
+    position:relative!important;overflow:hidden!important;
+    margin-left:calc((min(100vw,1280px) - 100vw)/2)!important;
+    margin-right:calc((min(100vw,1280px) - 100vw)/2)!important;
+    background:#031b4b url('./assets/logo-hero.webp') center center/cover no-repeat!important;
+  }
+  .dt-hero:before{
+    background:linear-gradient(90deg,rgba(1,15,49,.88) 0%,rgba(1,24,68,.62) 36%,rgba(1,24,68,.12) 72%,rgba(1,24,68,.02) 100%)!important;
+    opacity:1!important;
+  }
+  .dt-hero:after{content:none!important}
+  .dt-hero-copy{max-width:560px!important;position:relative!important;z-index:2!important}
+  @media(max-width:767px){
+    .dt-hero{min-height:320px!important;background-position:center center!important}
+    .dt-hero:before{background:linear-gradient(90deg,rgba(1,15,49,.86) 0%,rgba(1,24,68,.56) 58%,rgba(1,24,68,.12) 100%)!important}
+    .dt-hero-copy{max-width:78%!important}
+  }
+
   </style>
   <script id="jsonLdSchema" type="application/ld+json">
     {
@@ -330,7 +351,6 @@
     <!-- Tampilan Beranda DEWATHEMES Zeus -->
     <div id="catalogView" class="space-y-6">
       <section class="dt-hero" aria-label="DEWATHEMES Games">
-        <img class="dt-hero-logo" src="./assets/logo.webp" alt="Logo DEWATHEMES Zeus" fetchpriority="high" decoding="async">
         <div class="dt-hero-copy">
           <div class="dt-eyebrow">PLAY • EXPLORE • ENJOY</div>
           <h1>DEWATHEMES <span>GAMES</span></h1>
