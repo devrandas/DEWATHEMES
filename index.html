@@ -762,6 +762,21 @@
       
     </div>
   </div>
+  <script>
+    // Independent startup failsafe: never let the splash overlay trap visitors.
+    window.setTimeout(function () {
+      var splash = document.getElementById('dtSplash');
+      if (splash) splash.classList.add('is-hidden');
+    }, 2200);
+    window.addEventListener('error', function () {
+      var splash = document.getElementById('dtSplash');
+      if (splash) splash.classList.add('is-hidden');
+    });
+    window.addEventListener('unhandledrejection', function () {
+      var splash = document.getElementById('dtSplash');
+      if (splash) splash.classList.add('is-hidden');
+    });
+  </script>
   <!-- PWA Install Pop-up Banner (Hanya di browser baru dibuka, tidak di aplikasi, bisa di-hide) -->
   <div id="pwaTopPopup" class="hidden sticky top-0 z-50 bg-gradient-to-r from-brand-700 via-brand-600 to-fuchsia-600 text-white border-b border-white/15 shadow-lg">
     <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-3">
@@ -2542,7 +2557,7 @@
       });
 
       if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-        navigator.serviceWorker.register('./sw.js').catch(err => console.warn('DEWATHEMES service worker:', err));
+        navigator.serviceWorker.register('./sw.js?v=4', { updateViaCache: 'none' }).catch(err => console.warn('DEWATHEMES service worker:', err));
       }
     }
 
