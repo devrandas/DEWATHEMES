@@ -964,6 +964,300 @@ html:not(.dark) .dt-rating-trigger,html:not(.dark) .dt-static-rating{background:
 }
 </style>
 
+
+<style id="dt-reference-theme-merge">
+/* Visual merge from dewathemes.html: Royal Blue + Gold.
+   Existing catalog, comments, ratings, routing and PWA markup remain the source of truth. */
+:root{
+  --dt-ref-950:#030b24;--dt-ref-900:#051540;--dt-ref-800:#08205c;
+  --dt-ref-700:#0d3188;--dt-ref-600:#1346ba;--dt-ref-500:#1d5fe6;
+  --dt-ref-gold:#ffd700;--dt-ref-gold2:#ffb700;--dt-ref-gold3:#e09100;
+}
+html.dark body{
+  background:radial-gradient(ellipse at 50% -18%,#123b88 0%,#061941 42%,#030b24 100%)!important;
+  color:#f8fafc!important;
+}
+html:not(.dark) body{
+  background:linear-gradient(180deg,#eaf2ff 0%,#f5f8ff 48%,#e7effd 100%)!important;
+  color:#0a1f52!important;
+}
+header.sticky{
+  background:rgba(3,11,36,.94)!important;
+  border-bottom:1px solid rgba(255,215,0,.28)!important;
+  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+}
+html:not(.dark) header.sticky{
+  background:rgba(250,253,255,.96)!important;
+  border-bottom:1px solid #cbdcf5!important;
+}
+.dt-header-logo{
+  width:auto!important;height:42px!important;max-width:min(36vw,160px)!important;
+  object-fit:contain!important;display:block!important;
+}
+header [data-icon-slot],header button{transition:background .16s ease,color .16s ease,border-color .16s ease}
+html.dark header nav a,html.dark header nav button{color:#dbeafe!important}
+html.dark header nav a:hover,html.dark header nav button:hover{color:var(--dt-ref-gold)!important}
+html.dark header #themeToggleBtn,html.dark header #favFilterBtn,html.dark header #hamburgerBtn{
+  background:#08205c!important;border:1px solid rgba(255,215,0,.2)!important;color:#ffe766!important;
+}
+html:not(.dark) header #themeToggleBtn,html:not(.dark) header #favFilterBtn,html:not(.dark) header #hamburgerBtn{
+  background:#eef4ff!important;border:1px solid #c9d9f0!important;color:#174a9e!important;
+}
+
+/* Hero retains the currently installed GIF artwork and centered Start Playing CTA. */
+#catalogView>.dt-hero,.dt-hero{
+  width:100vw!important;max-width:100vw!important;
+  margin-left:calc(50% - 50vw)!important;margin-right:0!important;
+  min-height:clamp(300px,35vw,440px)!important;height:auto!important;
+  border:1px solid rgba(255,215,0,.42)!important;border-left:0!important;border-right:0!important;
+  border-radius:0!important;overflow:hidden!important;position:relative!important;
+  background-color:#041030!important;
+}
+#catalogView>.dt-hero:before,.dt-hero:before{
+  background:linear-gradient(90deg,rgba(3,11,36,.86) 0%,rgba(5,21,64,.55) 50%,rgba(5,21,64,.18) 100%)!important;
+  opacity:1!important;pointer-events:none!important;
+}
+.dt-hero-copy{display:flex!important;justify-content:center!important;align-items:center!important;width:100%!important;max-width:none!important;min-height:inherit}
+.dt-start{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:10px!important;
+  min-height:50px!important;margin:0!important;padding:13px 28px!important;border-radius:999px!important;
+  border:1px solid #ffe766!important;background:linear-gradient(180deg,#ffe766 0%,#ffd700 48%,#ffb700 100%)!important;
+  color:#051540!important;font-size:15px!important;font-weight:900!important;letter-spacing:.01em!important;
+  box-shadow:0 4px 0 #a96b00,0 10px 22px rgba(0,0,0,.32)!important;
+  transition:transform .15s ease,filter .15s ease!important;
+}
+.dt-start:hover{transform:translateY(-2px)!important;filter:brightness(1.05)!important}
+.dt-start:active{transform:translateY(2px)!important;box-shadow:0 2px 0 #a96b00!important}
+
+/* Search and category navigation use the reference's royal-blue surfaces. */
+#searchInput,#mobileSearchInput{
+  border-color:#294d8b!important;border-radius:13px!important;
+}
+html.dark #searchInput,html.dark #mobileSearchInput{
+  background:#071b50!important;color:#fff!important;border-color:#31569a!important;
+}
+html.dark #searchInput:focus,html.dark #mobileSearchInput:focus{border-color:#ffd700!important}
+html.dark #searchInput::placeholder,html.dark #mobileSearchInput::placeholder{color:#91acd6!important}
+html:not(.dark) #searchInput,html:not(.dark) #mobileSearchInput{
+  background:#fff!important;color:#0a1f52!important;border-color:#c7d8f0!important;
+}
+#categoryTabs,.dt-category-rail{
+  display:flex!important;align-items:center!important;gap:8px!important;
+  padding:10px!important;border:1px solid rgba(255,215,0,.25)!important;border-radius:18px!important;
+  background:linear-gradient(135deg,#051540 0%,#08205c 58%,#0d3188 100%)!important;
+  box-shadow:0 8px 22px rgba(3,11,36,.22)!important;
+  scrollbar-width:none;-webkit-overflow-scrolling:touch;
+}
+#categoryTabs::-webkit-scrollbar,.dt-category-rail::-webkit-scrollbar{display:none}
+#categoryTabs .cat-tab,.dt-category-tab{
+  min-height:42px!important;padding:9px 13px!important;gap:8px!important;
+  border:1px solid #294d8b!important;border-radius:13px!important;
+  background:rgba(255,255,255,.055)!important;color:#dbeafe!important;
+  font-size:11px!important;font-weight:800!important;white-space:nowrap!important;
+  box-shadow:none!important;transition:background .16s ease,border-color .16s ease,color .16s ease!important;
+}
+#categoryTabs .cat-tab i,.dt-category-tab i{color:#ffe46a!important}
+#categoryTabs .cat-tab.bg-slate-900,.dt-category-tab.is-active{
+  background:linear-gradient(180deg,#ffe766 0%,#ffb700 100%)!important;
+  border-color:#ffe766!important;color:#051540!important;
+}
+#categoryTabs .cat-tab.bg-slate-900 i,.dt-category-tab.is-active i{color:#051540!important}
+#categoryTabs .cat-tab .dt-category-count,.dt-category-tab b{
+  min-width:21px;height:20px;padding:0 5px!important;border-radius:7px!important;
+  display:inline-grid;place-items:center;background:rgba(255,255,255,.13)!important;color:#fff!important;
+  font-size:9px!important;
+}
+#categoryTabs .cat-tab.bg-slate-900 .dt-category-count,.dt-category-tab.is-active b{
+  background:rgba(5,21,64,.12)!important;color:#051540!important;
+}
+html:not(.dark) #categoryTabs,html:not(.dark) .dt-category-rail{
+  background:linear-gradient(135deg,#f3f7ff 0%,#e4edff 60%,#f8f4df 100%)!important;
+  border-color:#c5d8f4!important;box-shadow:0 8px 22px rgba(30,64,120,.08)!important;
+}
+html:not(.dark) #categoryTabs .cat-tab,html:not(.dark) .dt-category-tab{
+  background:#fff!important;border-color:#cbdcf2!important;color:#17345f!important;
+}
+html:not(.dark) #categoryTabs .cat-tab i,html:not(.dark) .dt-category-tab i{color:#1d5fe6!important}
+html:not(.dark) #categoryTabs .cat-tab.bg-slate-900,html:not(.dark) .dt-category-tab.is-active{
+  background:linear-gradient(180deg,#ffe766 0%,#ffb700 100%)!important;border-color:#edbd28!important;color:#051540!important;
+}
+html:not(.dark) #categoryTabs .cat-tab.bg-slate-900 i,html:not(.dark) .dt-category-tab.is-active i{color:#051540!important}
+html:not(.dark) #categoryTabs .cat-tab .dt-category-count,html:not(.dark) .dt-category-tab b{background:#edf3fb!important;color:#536882!important}
+
+/* Catalog side panels and section accents. */
+html.dark .dt-section-title,html.dark .dt-section-title h2{color:#fff!important}
+html.dark .dt-section-title .dt-spark{color:#ffd700!important}
+.dt-latest-panel,.dt-top-panel{
+  background:linear-gradient(155deg,#071b50 0%,#051540 100%)!important;
+  border:1px solid rgba(70,135,220,.42)!important;border-radius:19px!important;
+  box-shadow:0 10px 26px rgba(0,0,0,.16)!important;
+}
+.dt-top-row{color:#e8f1ff!important;border-color:rgba(148,190,255,.17)!important}
+.dt-top-num{background:#0d3188!important;color:#ffe766!important}
+html:not(.dark) .dt-latest-panel,html:not(.dark) .dt-top-panel{
+  background:linear-gradient(155deg,#fff 0%,#eff5ff 100%)!important;
+  border-color:#cfddf0!important;box-shadow:0 8px 22px rgba(30,64,120,.07)!important;
+}
+html:not(.dark) .dt-top-row{color:#17345f!important;border-color:#dbe6f5!important}
+html:not(.dark) .dt-top-num{background:#e1ecff!important;color:#174a9e!important}
+
+/* Cards borrow the reference's rounded royal surfaces, gold hover, and 16:10 image rhythm. */
+.game-card,.dt-game-card,.dt-static-game{
+  border-radius:17px!important;border:1px solid rgba(64,125,205,.48)!important;
+  background:linear-gradient(180deg,#0a245f 0%,#051540 100%)!important;
+  color:#f8fafc!important;overflow:hidden!important;
+  box-shadow:0 7px 18px rgba(0,0,0,.2)!important;
+  transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease!important;
+}
+.game-card:hover,.dt-static-game:hover{
+  transform:translateY(-4px)!important;border-color:rgba(255,215,0,.78)!important;
+  box-shadow:0 12px 27px rgba(0,0,0,.3),0 0 0 1px rgba(255,215,0,.12)!important;
+}
+.game-card>.aspect-square{aspect-ratio:16/10!important;padding:0!important;background:#071b50!important}
+.game-card>.aspect-square>img,.game-card>.aspect-square>video{object-fit:cover!important}
+.game-card>.aspect-square>.bg-slate-950\\/25{background:linear-gradient(180deg,rgba(3,11,36,.08),rgba(3,11,36,.28))!important;display:block!important}
+.game-card>.dt-game-card-body{background:transparent!important;padding:10px 11px 11px!important;min-height:83px!important;gap:8px!important}
+.game-card h2,.dt-game-card-body h2{color:#fff!important;font-size:12px!important;font-weight:850!important;line-height:1.3!important}
+.game-card .fav-card-btn,.dt-static-fav{
+  border:1px solid rgba(255,215,0,.35)!important;background:rgba(3,11,36,.82)!important;
+  color:#ffe766!important;border-radius:10px!important;backdrop-filter:blur(7px);
+}
+.game-card .fav-card-btn:hover,.dt-static-fav:hover{background:#0d3188!important}
+.dt-static-game{border-radius:17px!important}
+.dt-static-media{aspect-ratio:16/10!important;background:linear-gradient(135deg,#08205c,#1346ba)!important}
+.dt-static-info{background:transparent!important;min-height:82px!important;padding:10px 11px 11px!important;gap:7px!important}
+.dt-static-title{color:#fff!important;font-size:12px!important;font-weight:850!important;line-height:1.3!important}
+.dt-static-badge{background:rgba(3,11,36,.88)!important;border:1px solid rgba(255,215,0,.5)!important;color:#ffe766!important;backdrop-filter:blur(6px)}
+.dt-static-play{background:linear-gradient(180deg,#ffe766,#ffb700)!important;color:#051540!important}
+
+/* Play is the gold action in every card; Share remains a quieter companion. */
+.dt-game-card-actions button,.dt-static-actions button{
+  width:27px!important;height:27px!important;min-width:27px!important;border-radius:9px!important;
+}
+.dt-game-card-actions .card-play-btn,.dt-static-actions [data-static-play]{
+  background:linear-gradient(180deg,#ffe766 0%,#ffb700 100%)!important;
+  color:#051540!important;border:1px solid #edbd28!important;
+  box-shadow:0 3px 0 rgba(169,107,0,.55)!important;
+}
+.dt-game-card-actions .card-play-btn .uil,.dt-static-actions [data-static-play] .uil{color:#051540!important}
+.dt-game-card-actions .card-share-btn,.dt-static-actions [data-static-share]{
+  background:rgba(255,255,255,.08)!important;color:#dbeafe!important;
+  border:1px solid rgba(148,190,255,.25)!important;
+}
+html:not(.dark) .game-card,html:not(.dark) .dt-game-card,html:not(.dark) .dt-static-game{
+  background:linear-gradient(180deg,#fff 0%,#f0f5ff 100%)!important;
+  border-color:#cbdcf2!important;color:#0a1f52!important;
+  box-shadow:0 6px 18px rgba(30,64,120,.09)!important;
+}
+html:not(.dark) .game-card:hover,html:not(.dark) .dt-static-game:hover{
+  border-color:#d6a900!important;box-shadow:0 12px 25px rgba(30,64,120,.14)!important;
+}
+html:not(.dark) .game-card h2,html:not(.dark) .dt-game-card-body h2,html:not(.dark) .dt-static-title{color:#0a1f52!important}
+html:not(.dark) .dt-static-info{background:transparent!important}
+html:not(.dark) .game-card .fav-card-btn,html:not(.dark) .dt-static-fav{
+  background:rgba(3,21,64,.82)!important;color:#ffe766!important;border-color:rgba(255,215,0,.45)!important;
+}
+html:not(.dark) .dt-game-card-actions .card-share-btn,html:not(.dark) .dt-static-actions [data-static-share]{
+  background:#edf3fb!important;color:#25456d!important;border-color:#cfddf0!important;
+}
+.dt-html5-label,.dt-static-html5{color:#a9c6f1!important}
+.dt-html5-label .uil,.dt-static-html5 .uil{color:#ffe766!important}
+html:not(.dark) .dt-html5-label,html:not(.dark) .dt-static-html5{color:#536882!important}
+html:not(.dark) .dt-html5-label .uil,html:not(.dark) .dt-static-html5 .uil{color:#1d5fe6!important}
+
+/* Small star + numeric rating, gold play beside it, and a steady card footer. */
+.dt-rating-trigger,.dt-static-rating{
+  background:rgba(255,215,0,.12)!important;border:1px solid rgba(255,215,0,.42)!important;
+  color:#ffe766!important;border-radius:9px!important;
+}
+.dt-rating-trigger .uil,.dt-static-rating .uil{color:#ffd700!important}
+html:not(.dark) .dt-rating-trigger,html:not(.dark) .dt-static-rating{
+  background:#fff8dc!important;color:#795400!important;border-color:#f0d477!important;
+}
+html:not(.dark) .dt-rating-trigger .uil,html:not(.dark) .dt-static-rating .uil{color:#e7a900!important}
+
+/* Game detail and comments adopt the same royal frame without changing their behavior. */
+#detailView .dt-game-detail-shell,#detailView .bg-white,#detailView .dark\\:bg-slate-900{
+  border-color:rgba(92,151,225,.36)!important;
+}
+#detailView #iframeWrapper{
+  border:1px solid rgba(255,215,0,.38)!important;border-radius:20px!important;
+  overflow:hidden!important;background:#000!important;box-shadow:0 12px 32px rgba(0,0,0,.22)!important;
+}
+#detailView #gameIframe{background:#000!important}
+#detailView button:not(.dt-rating-trigger):not([data-detail-rate]){
+  transition:background .16s ease,border-color .16s ease,color .16s ease,transform .16s ease;
+}
+html.dark #detailView .dt-comments-toggle{color:#eaf2ff!important}
+html.dark #detailView .dt-comments-count{color:#a9c6f1!important}
+html.dark #detailView .dt-comments-panel{
+  background:linear-gradient(155deg,#071b50,#051540)!important;
+  border:1px solid rgba(70,135,220,.42)!important;border-radius:18px!important;
+  color:#f8fafc!important;box-shadow:0 10px 26px rgba(0,0,0,.18)!important;
+}
+html.dark #detailView .dt-comments-heading{color:#fff!important}
+html.dark #detailView .dt-comments-heading span,html.dark #detailView .dt-comments-note{color:#9db8df!important}
+html.dark #detailView .dt-comment-form input{color:#fff!important;background:#061638!important;border:1px solid #294d8b!important}
+html.dark #detailView .dt-emoji-picker{background:#061638!important;border-color:#294d8b!important}
+html.dark #detailView .dt-picker-tabs{border-color:#294d8b!important}
+html.dark #detailView .dt-picker-tabs button{background:#0d3188!important;color:#eaf2ff!important}
+html:not(.dark) #detailView .dt-comments-panel{
+  background:#fff!important;border:1px solid #d0def0!important;color:#0a1f52!important;
+}
+html:not(.dark) #detailView .dt-comment-form input{background:#f6f9ff!important;color:#0a1f52!important;border:1px solid #d3e1f4!important}
+
+/* Footer uses the same royal blue foundation and gold accents. */
+footer{
+  background:linear-gradient(180deg,#051540 0%,#030b24 100%)!important;
+  border-top:1px solid rgba(255,215,0,.28)!important;color:#dbeafe!important;
+}
+footer a:hover{color:#ffe766!important}
+html:not(.dark) footer{
+  background:linear-gradient(180deg,#f2f7ff 0%,#e3edfc 100%)!important;
+  border-top:1px solid #c5d8f4!important;color:#29415f!important;
+}
+html:not(.dark) footer p,html:not(.dark) footer a{color:#536882!important}
+html:not(.dark) footer a:hover{color:#174a9e!important}
+
+/* Keep the reference layout compact and usable on tablets and phones. */
+@media(max-width:900px){
+  .dt-catalog-layout{grid-template-columns:minmax(0,1fr)!important}
+}
+@media(max-width:767px){
+  #catalogView>.dt-hero,.dt-hero{
+    min-height:clamp(270px,55svh,390px)!important;height:auto!important;
+    margin-left:calc(50% - 50vw)!important;margin-right:0!important;
+    border-radius:0!important;
+  }
+  .dt-hero:before{background:linear-gradient(180deg,rgba(3,11,36,.62),rgba(5,21,64,.34))!important}
+  .dt-start{min-height:46px!important;padding:11px 23px!important;font-size:14px!important}
+  #categoryTabs,.dt-category-rail{
+    flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden!important;
+    gap:7px!important;padding:8px!important;border-radius:14px!important;
+    scroll-snap-type:x proximity;
+  }
+  #categoryTabs .cat-tab,.dt-category-tab{flex:0 0 auto!important;min-height:39px!important;padding:8px 11px!important}
+  .game-card,.dt-static-game{border-radius:13px!important}
+  .game-card>.aspect-square{aspect-ratio:16/11!important}
+  .game-card>.dt-game-card-body{padding:8px!important;min-height:78px!important}
+  .game-card h2,.dt-game-card-body h2,.dt-static-title{font-size:11px!important}
+  .dt-static-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+  .dt-static-media{aspect-ratio:16/11!important}
+  .dt-static-info{padding:8px!important;min-height:76px!important}
+  .dt-game-card-actions button,.dt-static-actions button{width:23px!important;height:24px!important;min-width:23px!important}
+  #detailView #iframeWrapper{border-radius:13px!important}
+  footer{margin-top:24px!important}
+}
+@media(max-width:360px){
+  .dt-game-card-meta,.dt-static-meta{gap:2px!important}
+  .dt-html5-label,.dt-static-html5{font-size:8px!important}
+  .dt-game-card-actions,.dt-static-actions{gap:2px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .dt-start,.game-card,.dt-static-game,.dt-category-tab{transition:none!important}
+}
+</style>
+
 </head>
 <body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen flex flex-col antialiased pb-16 sm:pb-0 transition-colors duration-200 font-sans">
   <div id="dtSplash" class="dt-splash" aria-label="DEWATHEMES loading screen">
