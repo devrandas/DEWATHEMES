@@ -365,6 +365,9 @@
     body { padding-top:60px!important; }
   }
 
+
+  .dt-header-logo{width:clamp(112px,14vw,158px);height:48px;display:block;object-fit:contain;object-position:left center;}
+  @media(max-width:767px){.dt-header-logo{width:clamp(104px,30vw,132px);height:42px;}}
 </style>
   <script id="jsonLdSchema" type="application/ld+json">
     {
@@ -408,7 +411,7 @@
       <!-- Brand Logo -->
       <div class="flex items-center gap-5 shrink-0">
         <a href="#top" id="brandHomeLink" class="flex items-center gap-2.5 group">
-          <div class="dt-brand"><img class="dt-mark" src="./assets/logo.webp" alt="DEWATHEMES Zeus logo"><span class="dt-wordmark">DEWATHEMES<small>★ GAMES ★</small></span></div>
+          <div class="dt-brand"><img class="dt-header-logo" src="./assets/logo-header.gif" alt="DEWATHEMES Games logo"></div>
         </a>
 
         <!-- Desktop Navigation (AdSense / International Standard) -->
@@ -497,8 +500,6 @@
       <section class="dt-hero" aria-label="DEWATHEMES Games">
         <div class="dt-hero-copy">
           <div class="dt-eyebrow">PLAY • EXPLORE • ENJOY</div>
-          <h1>DEWATHEMES <span>GAMES</span></h1>
-          <p>Discover the best HTML5 games for endless fun anytime, anywhere!</p>
           <a class="dt-start" href="#games-start"><span>▶</span> Start Playing <span>→</span></a>
         </div>
       </section>
