@@ -368,6 +368,40 @@
 
   .dt-header-logo{width:clamp(112px,14vw,158px);height:48px;display:block;object-fit:contain;object-position:left center;}
   @media(max-width:767px){.dt-header-logo{width:clamp(104px,30vw,132px);height:42px;}}
+
+  /* Final hero cleanup and reliable animated GIF header logo */
+  header .dt-header-logo{
+    width:clamp(118px,15vw,164px)!important;
+    height:48px!important;
+    max-width:100%!important;
+    object-fit:contain!important;
+    object-position:left center!important;
+    display:block!important;
+    flex:0 0 auto!important;
+  }
+  .dt-hero{
+    display:flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+  }
+  .dt-hero-copy{
+    width:100%!important;
+    max-width:none!important;
+    display:flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    text-align:center!important;
+    margin:0 auto!important;
+  }
+  .dt-start{
+    margin:0 auto!important;
+    display:inline-flex!important;
+  }
+  @media(max-width:767px){
+    header .dt-header-logo{width:clamp(112px,32vw,142px)!important;height:42px!important}
+    .dt-hero-copy{max-width:100%!important}
+  }
+
 </style>
   <script id="jsonLdSchema" type="application/ld+json">
     {
@@ -411,7 +445,7 @@
       <!-- Brand Logo -->
       <div class="flex items-center gap-5 shrink-0">
         <a href="#top" id="brandHomeLink" class="flex items-center gap-2.5 group">
-          <div class="dt-brand"><img class="dt-header-logo" src="./assets/logo-header.gif" alt="DEWATHEMES Games logo"></div>
+          <div class="dt-brand"><img class="dt-header-logo" src="./assets/logo%20hero.gif" alt="DEWATHEMES Games logo"></div>
         </a>
 
         <!-- Desktop Navigation (AdSense / International Standard) -->
@@ -499,7 +533,6 @@
     <div id="catalogView" class="space-y-6">
       <section class="dt-hero" aria-label="DEWATHEMES Games">
         <div class="dt-hero-copy">
-          <div class="dt-eyebrow">PLAY • EXPLORE • ENJOY</div>
           <a class="dt-start" href="#games-start"><span>▶</span> Start Playing <span>→</span></a>
         </div>
       </section>
