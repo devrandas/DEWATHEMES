@@ -364,15 +364,15 @@
   <script>
     // Kategori (9 Kategori)
     const CATEGORIES = [
-      { id: 'ALL', label: 'All Games', emoji: '🎮' },
-      { id: 'Puzzle', label: 'Puzzle', emoji: '🧩' },
-      { id: 'Racing', label: 'Racing', emoji: '🏁' },
-      { id: 'Arcade', label: 'Arcade', emoji: '🕹️' },
-      { id: 'Adventure', label: 'Adventure', emoji: '🏃' },
-      { id: 'Skill', label: 'Skill', emoji: '🎨' },
-      { id: 'Cards', label: 'Cards', emoji: '🃏' },
-      { id: 'Sports', label: 'Sports', emoji: '⚽' },
-      { id: 'More', label: 'More', emoji: '⭐' }
+      { id: 'ALL', label: 'All Games', icon: 'semua.webp' },
+      { id: 'Puzzle', label: 'Puzzle', icon: 'puzzle.webp' },
+      { id: 'Racing', label: 'Racing', icon: 'action.webp' },
+      { id: 'Arcade', label: 'Arcade', icon: 'casual.webp' },
+      { id: 'Adventure', label: 'Adventure', icon: 'adventur.webp' },
+      { id: 'Skill', label: 'Skill', icon: 'logical.webp' },
+      { id: 'Cards', label: 'Cards', icon: 'casual.webp' },
+      { id: 'Sports', label: 'Sports', icon: 'action.webp' },
+      { id: 'More', label: 'More', icon: 'New.webp' }
     ];
 
     // Daftar Game Popular (6 Game)
@@ -453,7 +453,7 @@
         const isActive = !showFavs && activeCat === cat.id;
         return `
           <button type="button" data-cat="${cat.id}" class="cat-item flex flex-col items-center justify-center min-w-[76px] sm:min-w-[92px] py-1.5 px-2 rounded-xl text-center">
-            <span class="text-2xl sm:text-3xl leading-none mb-1.5 drop-shadow">${cat.emoji}</span>
+            <img src="./assets/kategori/${cat.icon}" alt="" loading="lazy" decoding="async" class="w-10 h-10 sm:w-11 sm:h-11 object-contain mb-1.5 drop-shadow-md" />
             <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full whitespace-nowrap ${isActive ? 'cat-pill-active' : 'text-white'}">
               ${cat.label}
             </span>
