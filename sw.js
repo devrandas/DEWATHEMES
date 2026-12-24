@@ -1,4 +1,4 @@
-const CACHE_NAME = "dewathemes-shell-v22";
+const CACHE_NAME = "dewathemes-shell-v23";
 const SHELL_URLS = ["/", "/index.html", "/manifest.webmanifest", "/favicon.svg", "/assets/logo.webp", "/assets/splash.webp", "/assets/kategori/New.png", "/assets/kategori/Logical.png"];
 
 self.addEventListener("install", (event) => {
