@@ -1848,6 +1848,132 @@ header.sticky{z-index:100!important;margin:0!important}
 }
 </style>
 
+
+<style id="dt-category-reference-style-v22">
+/* Category cards restyled to match the user's horizontal premium reference. Hero rules are untouched. */
+#catalogView>.dt-category-section{
+  box-sizing:border-box!important;width:100%!important;max-width:none!important;min-width:0!important;
+  margin:0!important;padding:18px 0 20px!important;overflow:hidden!important;
+  background:linear-gradient(105deg,#071b4a 0%,#0b2b68 54%,#09265b 100%)!important;
+  border-top:1px solid rgba(255,215,90,.4)!important;
+  border-bottom:1px solid rgba(255,215,90,.4)!important;
+}
+#catalogView>.dt-category-section>#categoryTabs{
+  box-sizing:border-box!important;display:flex!important;flex-flow:row nowrap!important;
+  align-items:stretch!important;justify-content:flex-start!important;
+  width:100%!important;max-width:100%!important;min-width:0!important;height:auto!important;
+  gap:18px!important;margin:0!important;padding:2px 28px 8px!important;
+  overflow-x:auto!important;overflow-y:hidden!important;
+  -webkit-overflow-scrolling:touch!important;overscroll-behavior-x:contain!important;
+  scroll-snap-type:x mandatory!important;scrollbar-width:none!important;
+}
+#catalogView>.dt-category-section>#categoryTabs::-webkit-scrollbar{display:none!important}
+#catalogView>.dt-category-section>#categoryTabs>.cat-tab{
+  box-sizing:border-box!important;position:relative!important;isolation:isolate!important;
+  display:flex!important;flex:0 0 clamp(260px,42vw,490px)!important;
+  width:clamp(260px,42vw,490px)!important;min-width:clamp(260px,42vw,490px)!important;
+  max-width:clamp(260px,42vw,490px)!important;
+  height:124px!important;min-height:124px!important;max-height:124px!important;
+  flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;
+  gap:22px!important;margin:0!important;padding:14px 20px!important;
+  border:2px solid rgba(116,157,220,.24)!important;border-radius:32px!important;
+  background:linear-gradient(145deg,#12366f 0%,#0a2455 100%)!important;
+  color:#f4f7ff!important;overflow:hidden!important;white-space:nowrap!important;
+  scroll-snap-align:start!important;
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.07),0 9px 24px rgba(0,0,0,.16)!important;
+  transition:background .2s ease,border-color .2s ease,box-shadow .2s ease!important;
+}
+#catalogView>.dt-category-section>#categoryTabs>.cat-tab .dt-category-visual{
+  box-sizing:border-box!important;display:grid!important;place-items:center!important;
+  flex:0 0 82px!important;width:82px!important;height:82px!important;min-width:82px!important;
+  margin:0!important;padding:0!important;border-radius:22px!important;
+  background:rgba(255,211,65,.12)!important;border:1px solid rgba(255,221,104,.25)!important;
+  overflow:hidden!important;
+}
+#catalogView>.dt-category-section>#categoryTabs>.cat-tab .dt-category-3d-icon{
+  display:block!important;width:68px!important;height:68px!important;
+  max-width:68px!important;max-height:68px!important;object-fit:contain!important;
+  object-position:center!important;filter:drop-shadow(0 4px 5px rgba(0,0,0,.22))!important;
+}
+#catalogView>.dt-category-section>#categoryTabs>.cat-tab .dt-category-icon-fallback{
+  display:grid!important;place-items:center!important;width:62px!important;height:62px!important;
+  font-size:48px!important;color:#ffd84d!important;
+}
+#catalogView>.dt-category-section>#categoryTabs>.cat-tab .dt-category-label{
+  display:block!important;flex:1 1 auto!important;width:auto!important;min-width:0!important;max-width:none!important;
+  margin:0!important;padding:0!important;overflow:hidden!important;text-overflow:ellipsis!important;
+  white-space:nowrap!important;text-align:left!important;
+  color:inherit!important;font-size:clamp(19px,2vw,30px)!important;
+  line-height:1.12!important;font-weight:900!important;letter-spacing:-.45px!important;
+}
+#catalogView>.dt-category-section>#categoryTabs>.cat-tab>b,
+#catalogView>.dt-category-section>#categoryTabs>.cat-tab .dt-category-count{
+  position:static!important;inset:auto!important;flex:0 0 auto!important;
+  display:grid!important;place-items:center!important;min-width:64px!important;height:58px!important;
+  padding:0 14px!important;border:0!important;border-radius:22px!important;
+  background:rgba(139,161,204,.23)!important;color:#f1f5ff!important;
+  font-size:27px!important;line-height:1!important;font-weight:950!important;
+}
+#catalogView>.dt-category-section>#categoryTabs>.cat-tab.is-active,
+#catalogView>.dt-category-section>#categoryTabs>.cat-tab[aria-pressed="true"],
+#catalogView>.dt-category-section>#categoryTabs>.cat-tab.bg-slate-900{
+  border:4px solid #1262df!important;
+  background:linear-gradient(145deg,#ffe45d 0%,#ffce26 58%,#ffb900 100%)!important;
+  color:#08265e!important;
+  box-shadow:0 0 0 1px rgba(255,235,130,.65),0 10px 26px rgba(0,0,0,.2),inset 0 2px 0 rgba(255,255,255,.72)!important;
+}
+#catalogView>.dt-category-section>#categoryTabs>.cat-tab.is-active .dt-category-visual,
+#catalogView>.dt-category-section>#categoryTabs>.cat-tab[aria-pressed="true"] .dt-category-visual{
+  background:rgba(255,255,255,.26)!important;border:2px solid rgba(8,69,166,.38)!important;
+}
+#catalogView>.dt-category-section>#categoryTabs>.cat-tab.is-active>b,
+#catalogView>.dt-category-section>#categoryTabs>.cat-tab[aria-pressed="true"]>b,
+#catalogView>.dt-category-section>#categoryTabs>.cat-tab.is-active .dt-category-count,
+#catalogView>.dt-category-section>#categoryTabs>.cat-tab[aria-pressed="true"] .dt-category-count{
+  background:#075bd0!important;color:#fff!important;
+}
+@media(max-width:767px){
+  #catalogView>.dt-category-section{padding:12px 0 14px!important}
+  #catalogView>.dt-category-section>#categoryTabs{gap:12px!important;padding:2px 16px 6px!important}
+  #catalogView>.dt-category-section>#categoryTabs>.cat-tab{
+    flex-basis:clamp(258px,84vw,340px)!important;
+    width:clamp(258px,84vw,340px)!important;
+    min-width:clamp(258px,84vw,340px)!important;
+    max-width:clamp(258px,84vw,340px)!important;
+    height:104px!important;min-height:104px!important;max-height:104px!important;
+    gap:14px!important;padding:10px 14px!important;border-radius:25px!important;
+    border-width:2px!important;
+  }
+  #catalogView>.dt-category-section>#categoryTabs>.cat-tab.is-active,
+  #catalogView>.dt-category-section>#categoryTabs>.cat-tab[aria-pressed="true"]{border-width:3px!important}
+  #catalogView>.dt-category-section>#categoryTabs>.cat-tab .dt-category-visual{
+    flex-basis:66px!important;width:66px!important;height:66px!important;min-width:66px!important;border-radius:18px!important;
+  }
+  #catalogView>.dt-category-section>#categoryTabs>.cat-tab .dt-category-3d-icon{
+    width:56px!important;height:56px!important;max-width:56px!important;max-height:56px!important;
+  }
+  #catalogView>.dt-category-section>#categoryTabs>.cat-tab .dt-category-icon-fallback{
+    width:52px!important;height:52px!important;font-size:39px!important;
+  }
+  #catalogView>.dt-category-section>#categoryTabs>.cat-tab .dt-category-label{
+    font-size:clamp(18px,5.3vw,24px)!important;letter-spacing:-.25px!important;
+  }
+  #catalogView>.dt-category-section>#categoryTabs>.cat-tab>b,
+  #catalogView>.dt-category-section>#categoryTabs>.cat-tab .dt-category-count{
+    min-width:46px!important;height:44px!important;padding:0 10px!important;border-radius:16px!important;font-size:20px!important;
+  }
+}
+@media(max-width:360px){
+  #catalogView>.dt-category-section>#categoryTabs{gap:9px!important;padding-left:12px!important;padding-right:12px!important}
+  #catalogView>.dt-category-section>#categoryTabs>.cat-tab{
+    flex-basis:250px!important;width:250px!important;min-width:250px!important;max-width:250px!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  #catalogView>.dt-category-section>#categoryTabs>.cat-tab{transition:none!important}
+}
+</style>
+
 </head>
 <body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen flex flex-col antialiased pb-16 sm:pb-0 transition-colors duration-200 font-sans">
   <div id="dtSplash" class="dt-splash" aria-label="DEWATHEMES loading screen">
@@ -3734,7 +3860,7 @@ header.sticky{z-index:100!important;margin:0!important}
       });
 
       if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-        navigator.serviceWorker.register('./sw.js?v=21', { updateViaCache: 'none' }).catch(err => console.warn('DEWATHEMES service worker:', err));
+        navigator.serviceWorker.register('./sw.js?v=22', { updateViaCache: 'none' }).catch(err => console.warn('DEWATHEMES service worker:', err));
       }
     }
 
