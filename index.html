@@ -1595,6 +1595,110 @@ html:not(.dark) footer a:hover{color:#174a9e!important}
 @media(max-width:360px){#catalogView>.dt-category-section{padding-left:9px!important;padding-right:9px!important}#catalogView>.dt-category-section>#categoryTabs{gap:6px!important}#catalogView>.dt-category-section>#categoryTabs .dt-category-visual{flex-basis:35px!important;width:35px!important;height:35px!important}}
 </style>
 
+
+<style id="dt-mobile-category-slider-nav-polish-v14">
+/* Correct full-bleed positioning and enforce one swipeable category row. */
+@media(max-width:767px){
+  html,body{width:100%!important;max-width:100%!important;overflow-x:hidden!important}
+  #catalogView>.dt-category-section{
+    position:relative!important;left:auto!important;
+    width:100vw!important;max-width:100vw!important;
+    margin-left:calc(50% - 50vw)!important;margin-right:0!important;
+    box-sizing:border-box!important;padding:10px 0 12px!important;
+    overflow:hidden!important;
+  }
+  #catalogView>.dt-category-section>#categoryTabs{
+    display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;
+    justify-content:flex-start!important;align-items:stretch!important;
+    width:100%!important;max-width:100%!important;height:auto!important;
+    min-height:0!important;box-sizing:border-box!important;
+    gap:9px!important;margin:0!important;padding:2px 13px 7px!important;
+    overflow-x:auto!important;overflow-y:hidden!important;
+    -webkit-overflow-scrolling:touch!important;overscroll-behavior-x:contain!important;
+    scroll-snap-type:x mandatory!important;scrollbar-width:none!important;
+    background:transparent!important;border:0!important;
+  }
+  #catalogView>.dt-category-section>#categoryTabs::-webkit-scrollbar{display:none!important}
+  #catalogView>.dt-category-section>#categoryTabs .cat-tab{
+    display:flex!important;flex:0 0 86px!important;width:86px!important;
+    min-width:86px!important;max-width:86px!important;
+    min-height:86px!important;height:86px!important;box-sizing:border-box!important;
+    flex-direction:column!important;align-items:center!important;justify-content:center!important;
+    gap:5px!important;padding:7px 5px!important;margin:0!important;
+    border-radius:15px!important;scroll-snap-align:start!important;
+    white-space:normal!important;overflow:hidden!important;
+  }
+  #catalogView>.dt-category-section>#categoryTabs .dt-category-visual{
+    flex:0 0 43px!important;width:43px!important;height:43px!important;
+    min-width:43px!important;margin:0 auto!important;
+  }
+  #catalogView>.dt-category-section>#categoryTabs .dt-category-3d-icon{
+    width:41px!important;height:41px!important;max-width:41px!important;max-height:41px!important;
+    object-fit:contain!important;
+  }
+  #catalogView>.dt-category-section>#categoryTabs .dt-category-label{
+    display:block!important;width:100%!important;max-width:100%!important;
+    font-size:10px!important;line-height:1.15!important;font-weight:800!important;
+    text-align:center!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;
+  }
+  #catalogView>.dt-category-section>#categoryTabs .dt-category-count,
+  #catalogView>.dt-category-section>#categoryTabs .cat-tab b{
+    top:5px!important;right:6px!important;min-width:19px!important;height:18px!important;
+    font-size:9px!important;border-radius:7px!important;
+  }
+}
+/* Gold active category, independent of old Tailwind active-state classes. */
+#catalogView>.dt-category-section>#categoryTabs .cat-tab.is-active,
+#catalogView>.dt-category-section>#categoryTabs .cat-tab[aria-pressed="true"]{
+  background:linear-gradient(145deg,#fff4b5 0%,#ffd43b 55%,#f0ad00 100%)!important;
+  border:1px solid #ffe36a!important;color:#09204b!important;
+  box-shadow:0 6px 17px rgba(255,194,0,.27),inset 0 1px 0 rgba(255,255,255,.8)!important;
+}
+#catalogView>.dt-category-section>#categoryTabs .cat-tab.is-active *,
+#catalogView>.dt-category-section>#categoryTabs .cat-tab[aria-pressed="true"] *{color:#09204b!important}
+#catalogView>.dt-category-section>#categoryTabs .cat-tab.is-active .dt-category-count,
+#catalogView>.dt-category-section>#categoryTabs .cat-tab[aria-pressed="true"] .dt-category-count,
+#catalogView>.dt-category-section>#categoryTabs .cat-tab.is-active b,
+#catalogView>.dt-category-section>#categoryTabs .cat-tab[aria-pressed="true"] b{background:rgba(9,32,75,.13)!important;color:#09204b!important}
+/* Bottom navigation: larger, aligned Unicons with clear tap targets and active state. */
+@media(max-width:639px){
+  body{padding-bottom:78px!important}
+  body>nav.sm\\:hidden.fixed.bottom-0{
+    min-height:72px!important;padding:7px 12px max(7px,env(safe-area-inset-bottom))!important;
+    align-items:center!important;justify-content:space-around!important;
+    box-shadow:0 -5px 22px rgba(15,35,70,.08)!important;
+  }
+  body>nav.sm\\:hidden.fixed.bottom-0>a,
+  body>nav.sm\\:hidden.fixed.bottom-0>button{
+    min-width:76px!important;min-height:56px!important;padding:4px 10px!important;
+    display:flex!important;flex-direction:column!important;align-items:center!important;
+    justify-content:center!important;gap:3px!important;border-radius:14px!important;
+    background:transparent!important;border:0!important;line-height:1.1!important;
+  }
+  body>nav.sm\\:hidden.fixed.bottom-0 [data-icon-slot]{
+    width:29px!important;height:29px!important;display:grid!important;place-items:center!important;
+    line-height:1!important;
+  }
+  body>nav.sm\\:hidden.fixed.bottom-0 [data-icon-slot] i{
+    display:block!important;font-size:25px!important;line-height:1!important;
+    font-style:normal!important;
+  }
+  body>nav.sm\\:hidden.fixed.bottom-0>a>span:last-child,
+  body>nav.sm\\:hidden.fixed.bottom-0>button>span:last-child{
+    font-size:11px!important;font-weight:750!important;letter-spacing:.01em!important;
+  }
+  body>nav.sm\\:hidden.fixed.bottom-0>a{color:#7650c9!important}
+  body>nav.sm\\:hidden.fixed.bottom-0>button{color:#64748b!important}
+  body>nav.sm\\:hidden.fixed.bottom-0>a:active,
+  body>nav.sm\\:hidden.fixed.bottom-0>button:active{background:rgba(99,102,241,.09)!important}
+  html.dark body>nav.sm\\:hidden.fixed.bottom-0{border-color:#263a5b!important}
+}
+@media(max-width:380px){
+  #catalogView>.dt-category-section>#categoryTabs{gap:7px!important;padding-left:10px!important;padding-right:10px!important}
+  #catalogView>.dt-category-section>#categoryTabs .cat-tab{flex-basis:80px!important;width:80px!important;min-width:80px!important;max-width:80px!important}
+}
+</style>
+
 </head>
 <body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen flex flex-col antialiased pb-16 sm:pb-0 transition-colors duration-200 font-sans">
   <div id="dtSplash" class="dt-splash" aria-label="DEWATHEMES loading screen">
