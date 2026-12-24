@@ -2016,6 +2016,171 @@ header.sticky{z-index:100!important;margin:0!important}
 }
 </style>
 
+
+<style id="dt-layout-stabilization-v24">
+/* Final mobile/desktop flow correction: no offsets, no spacer, true edge-to-edge. */
+html,body{width:100%!important;max-width:100%!important;overflow-x:hidden!important}
+#top{
+  box-sizing:border-box!important;
+  display:block!important;
+  position:relative!important;
+  width:100%!important;max-width:none!important;min-width:0!important;
+  margin:0!important;padding:0!important;
+  left:auto!important;right:auto!important;transform:none!important;
+}
+#catalogView{
+  box-sizing:border-box!important;
+  display:flex!important;flex-direction:column!important;
+  width:100%!important;max-width:none!important;min-width:0!important;
+  gap:0!important;margin:0!important;padding:0!important;
+  overflow:visible!important;
+}
+#catalogView>.dt-hero,
+#catalogView>.dt-category-section{
+  position:relative!important;left:auto!important;right:auto!important;
+  width:100%!important;max-width:100%!important;min-width:0!important;
+  margin:0!important;padding-left:0!important;padding-right:0!important;
+  transform:none!important;box-sizing:border-box!important;
+}
+#catalogView>.dt-hero{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  aspect-ratio:16/9!important;height:auto!important;min-height:0!important;max-height:none!important;
+  padding-top:0!important;padding-bottom:0!important;
+  border:0!important;border-radius:0!important;overflow:hidden!important;
+  background-position:center center!important;background-size:cover!important;background-repeat:no-repeat!important;
+}
+#catalogView>.dt-hero>.dt-hero-copy{
+  box-sizing:border-box!important;width:100%!important;max-width:none!important;
+  height:100%!important;min-height:0!important;margin:0!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+}
+#games-start{
+  display:none!important;visibility:hidden!important;
+  width:0!important;height:0!important;min-height:0!important;
+  margin:0!important;padding:0!important;border:0!important;
+}
+#catalogView>.dt-category-section{
+  display:block!important;height:auto!important;min-height:0!important;
+  margin-top:0!important;margin-bottom:0!important;
+  padding:16px 0 18px!important;
+  border-left:0!important;border-right:0!important;border-radius:0!important;
+  overflow:hidden!important;
+  background:linear-gradient(105deg,#06183d 0%,#0b2d68 52%,#071b45 100%)!important;
+}
+#catalogView>.dt-category-section>#categoryTabs{
+  box-sizing:border-box!important;
+  display:flex!important;flex-flow:row nowrap!important;
+  justify-content:flex-start!important;align-items:stretch!important;
+  width:100%!important;max-width:100%!important;min-width:0!important;
+  height:auto!important;min-height:0!important;
+  margin:0!important;padding:2px 16px 7px!important;gap:14px!important;
+  overflow-x:auto!important;overflow-y:hidden!important;
+  direction:ltr!important;scrollbar-width:none!important;
+  -webkit-overflow-scrolling:touch!important;overscroll-behavior-x:contain!important;
+  scroll-snap-type:x mandatory!important;
+}
+#catalogView>.dt-category-section>#categoryTabs::-webkit-scrollbar{display:none!important}
+#catalogView>.dt-category-section>#categoryTabs>.cat-tab{
+  box-sizing:border-box!important;position:relative!important;isolation:isolate!important;
+  display:flex!important;flex:0 0 clamp(250px,42vw,430px)!important;
+  width:clamp(250px,42vw,430px)!important;min-width:clamp(250px,42vw,430px)!important;
+  max-width:clamp(250px,42vw,430px)!important;
+  height:112px!important;min-height:112px!important;max-height:112px!important;
+  flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;
+  gap:16px!important;margin:0!important;padding:12px 16px!important;
+  border:1.5px solid rgba(151,188,244,.25)!important;border-radius:26px!important;
+  background:linear-gradient(145deg,#12366f 0%,#0a2455 100%)!important;
+  color:#f4f7ff!important;overflow:hidden!important;white-space:nowrap!important;
+  scroll-snap-align:start!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 8px 22px rgba(0,0,0,.17)!important;
+}
+#catalogView>.dt-category-section>#categoryTabs>.cat-tab .dt-category-visual{
+  box-sizing:border-box!important;display:grid!important;place-items:center!important;
+  flex:0 0 68px!important;width:68px!important;height:68px!important;min-width:68px!important;
+  margin:0!important;padding:0!important;border-radius:18px!important;
+  background:rgba(255,213,73,.12)!important;border:1px solid rgba(255,221,104,.25)!important;
+  overflow:hidden!important;
+}
+#catalogView>.dt-category-section>#categoryTabs>.cat-tab .dt-category-3d-icon{
+  display:block!important;width:58px!important;height:58px!important;
+  max-width:58px!important;max-height:58px!important;object-fit:contain!important;object-position:center!important;
+}
+#catalogView>.dt-category-section>#categoryTabs>.cat-tab .dt-category-icon-fallback{
+  display:grid!important;place-items:center!important;width:54px!important;height:54px!important;
+  font-size:40px!important;color:#ffd84d!important;
+}
+#catalogView>.dt-category-section>#categoryTabs>.cat-tab .dt-category-label{
+  display:block!important;flex:1 1 auto!important;width:auto!important;min-width:0!important;max-width:none!important;
+  margin:0!important;padding:0!important;overflow:hidden!important;text-overflow:ellipsis!important;
+  white-space:nowrap!important;text-align:left!important;color:inherit!important;
+  font-size:clamp(18px,2vw,26px)!important;line-height:1.12!important;font-weight:900!important;
+}
+#catalogView>.dt-category-section>#categoryTabs>.cat-tab>b,
+#catalogView>.dt-category-section>#categoryTabs>.cat-tab .dt-category-count{
+  position:static!important;inset:auto!important;flex:0 0 auto!important;
+  display:grid!important;place-items:center!important;min-width:52px!important;height:48px!important;
+  padding:0 10px!important;border:0!important;border-radius:17px!important;
+  background:rgba(139,161,204,.23)!important;color:#f1f5ff!important;
+  font-size:21px!important;line-height:1!important;font-weight:950!important;
+}
+#catalogView>.dt-category-section>#categoryTabs>.cat-tab.is-active,
+#catalogView>.dt-category-section>#categoryTabs>.cat-tab[aria-pressed="true"],
+#catalogView>.dt-category-section>#categoryTabs>.cat-tab.bg-slate-900{
+  border:3px solid #1262df!important;
+  background:linear-gradient(145deg,#fff0a0 0%,#ffd43e 58%,#ffb900 100%)!important;
+  color:#08265e!important;
+  box-shadow:0 0 0 1px rgba(255,235,130,.55),0 9px 22px rgba(0,0,0,.2),inset 0 2px 0 rgba(255,255,255,.75)!important;
+}
+#catalogView>.dt-category-section>#categoryTabs>.cat-tab.is-active .dt-category-visual,
+#catalogView>.dt-category-section>#categoryTabs>.cat-tab[aria-pressed="true"] .dt-category-visual{
+  background:rgba(255,255,255,.25)!important;border:1px solid rgba(8,69,166,.35)!important;
+}
+#catalogView>.dt-category-section>#categoryTabs>.cat-tab.is-active>b,
+#catalogView>.dt-category-section>#categoryTabs>.cat-tab[aria-pressed="true"]>b,
+#catalogView>.dt-category-section>#categoryTabs>.cat-tab.is-active .dt-category-count,
+#catalogView>.dt-category-section>#categoryTabs>.cat-tab[aria-pressed="true"] .dt-category-count{
+  background:#075bd0!important;color:#fff!important;
+}
+#catalogView>#gamesGrid{margin:0!important;padding:18px 16px 0!important}
+@media(max-width:767px){
+  #top{padding:0!important;margin:0!important}
+  #catalogView>.dt-hero{aspect-ratio:16/9!important}
+  #catalogView>.dt-category-section{padding:12px 0 14px!important}
+  #catalogView>.dt-category-section>#categoryTabs{gap:11px!important;padding:2px 14px 6px!important}
+  #catalogView>.dt-category-section>#categoryTabs>.cat-tab{
+    flex-basis:clamp(248px,84vw,330px)!important;
+    width:clamp(248px,84vw,330px)!important;
+    min-width:clamp(248px,84vw,330px)!important;
+    max-width:clamp(248px,84vw,330px)!important;
+    height:98px!important;min-height:98px!important;max-height:98px!important;
+    gap:12px!important;padding:9px 12px!important;border-radius:23px!important;
+  }
+  #catalogView>.dt-category-section>#categoryTabs>.cat-tab .dt-category-visual{
+    flex-basis:60px!important;width:60px!important;height:60px!important;min-width:60px!important;border-radius:16px!important;
+  }
+  #catalogView>.dt-category-section>#categoryTabs>.cat-tab .dt-category-3d-icon{
+    width:52px!important;height:52px!important;max-width:52px!important;max-height:52px!important;
+  }
+  #catalogView>.dt-category-section>#categoryTabs>.cat-tab .dt-category-icon-fallback{
+    width:48px!important;height:48px!important;font-size:36px!important;
+  }
+  #catalogView>.dt-category-section>#categoryTabs>.cat-tab .dt-category-label{
+    font-size:clamp(17px,5vw,22px)!important;
+  }
+  #catalogView>.dt-category-section>#categoryTabs>.cat-tab>b,
+  #catalogView>.dt-category-section>#categoryTabs>.cat-tab .dt-category-count{
+    min-width:42px!important;height:40px!important;padding:0 8px!important;border-radius:14px!important;font-size:18px!important;
+  }
+  #catalogView>#gamesGrid{padding:14px 12px 0!important}
+}
+@media(max-width:360px){
+  #catalogView>.dt-category-section>#categoryTabs{gap:9px!important;padding-left:11px!important;padding-right:11px!important}
+  #catalogView>.dt-category-section>#categoryTabs>.cat-tab{
+    flex-basis:242px!important;width:242px!important;min-width:242px!important;max-width:242px!important;
+  }
+}
+</style>
+
 </head>
 <body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen flex flex-col antialiased pb-16 sm:pb-0 transition-colors duration-200 font-sans">
   <div id="dtSplash" class="dt-splash" aria-label="DEWATHEMES loading screen">
@@ -3902,7 +4067,7 @@ header.sticky{z-index:100!important;margin:0!important}
       });
 
       if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-        navigator.serviceWorker.register('./sw.js?v=23', { updateViaCache: 'none' }).catch(err => console.warn('DEWATHEMES service worker:', err));
+        navigator.serviceWorker.register('./sw.js?v=24', { updateViaCache: 'none' }).catch(err => console.warn('DEWATHEMES service worker:', err));
       }
     }
 
