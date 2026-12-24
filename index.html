@@ -444,7 +444,7 @@
     function cardTemplate(g) {
       const isFav = favs.includes(g.id);
       return `
-        <article class="game-card-frame rounded-xl sm:rounded-2xl p-1 sm:p-2 flex flex-col items-center text-center relative group">
+        <article class="game-card-frame rounded-xl sm:rounded-2xl p-1 sm:p-2 flex flex-col items-center text-center relative group cursor-pointer" data-game-id="${g.id}">
           <span class="absolute top-1.5 left-1.5 sm:top-3 sm:left-3 z-10 px-1 sm:px-2 py-0.5 rounded-full bg-white/95 text-slate-900 dark:bg-olympus-950/85 border border-gold-400/80 dark:border-gold-400/60 dark:text-gold-300 text-[8px] sm:text-[10px] font-extrabold flex items-center gap-0.5 shadow">
             <i class="uil uil-star text-[8px] sm:text-[11px] text-gold-500 dark:text-gold-400"></i> ${g.rating}
           </span>
@@ -478,7 +478,7 @@
     // Template Kartu Kecil untuk New Games (10 x 3 Slider)
     function miniCardTemplate(g) {
       return `
-        <article class="game-card-frame rounded-xl p-1 sm:p-1.5 flex flex-col items-center text-center group cursor-pointer play-btn" data-play="${g.title}" title="${g.title}">
+        <article class="game-card-frame rounded-xl p-1 sm:p-1.5 flex flex-col items-center text-center group cursor-pointer" data-game-id="${g.id}" title="${g.title}">
           <div class="w-full aspect-square rounded-lg overflow-hidden bg-slate-100 dark:bg-olympus-800 border border-slate-200 dark:border-white/20">
             <img
               src="${g.img}"
@@ -497,7 +497,7 @@
     function listCardTemplate(g, idx) {
       const isFav = favs.includes(g.id);
       return `
-        <article class="game-card-frame rounded-2xl p-2.5 sm:p-3 flex flex-wrap sm:flex-nowrap items-center gap-3 sm:gap-4 group">
+        <article class="game-card-frame rounded-2xl p-2.5 sm:p-3 flex flex-wrap sm:flex-nowrap items-center gap-3 sm:gap-4 group cursor-pointer" data-game-id="${g.id}">
           <div class="flex items-center gap-2.5 sm:gap-4 flex-1 min-w-0 w-full sm:w-auto">
             <span class="w-6 text-center font-black text-sm text-gold-600 dark:text-gold-400 shrink-0">#${idx + 1}</span>
             <div class="w-16 sm:w-24 aspect-[4/3] rounded-xl overflow-hidden bg-slate-100 dark:bg-olympus-800 border border-slate-200 dark:border-white/25 shrink-0">
@@ -574,8 +574,14 @@
             showToast(`Link game "${title}" tidak tersedia.`);
             return;
           }
-          const opened = window.open(game.url, '_blank', 'noopener,noreferrer');
-          if (!opened) window.location.href = game.url;
+          window.location.href = './game.html?id=' + encodeURIComponent(game.id);
+        });
+      });
+
+      container.querySelectorAll('article[data-game-id]').forEach(card => {
+        card.addEventListener('click', (e) => {
+          if (e.target.closest('button, a')) return;
+          window.location.href = './game.html?id=' + encodeURIComponent(card.dataset.gameId);
         });
       });
 
@@ -583,7 +589,7 @@
         btn.addEventListener('click', (e) => {
           e.stopPropagation();
           const title = btn.dataset.share;
-          const url = `${window.location.href.split('#')[0]}#game-${btn.dataset.shareId}`;
+          const url = new URL('./game.html?id=' + encodeURIComponent(btn.dataset.shareId), window.location.href).href;
           const tempInput = document.createElement('input');
           tempInput.value = `${title} — ${url}`;
           document.body.appendChild(tempInput);
@@ -730,7 +736,7 @@
       }
       if (gameHost) {
         gameHost.innerHTML = GAME_CATALOG.map(g =>
-          '<article class="game-card-frame rounded-xl p-2 flex flex-col items-center text-center"><img src="' + g.img + '" alt="' + g.title + '" loading="lazy" class="w-full aspect-[4/3] object-cover rounded-lg"><h3 class="font-bold text-sm my-2">' + g.title + '</h3><a href="' + g.url + '" target="_blank" rel="noopener noreferrer" class="btn-gold rounded-full px-5 py-2 text-xs font-bold">PLAY</a></article>'
+          '<article class="game-card-frame rounded-xl p-2 flex flex-col items-center text-center"><a href="./game.html?id=' + encodeURIComponent(g.id) + '" class="block w-full"><img src="' + g.img + '" alt="' + g.title + '" loading="lazy" class="w-full aspect-[4/3] object-cover rounded-lg"><h3 class="font-bold text-sm my-2">' + g.title + '</h3></a><a href="./game.html?id=' + encodeURIComponent(g.id) + '" class="btn-gold rounded-full px-5 py-2 text-xs font-bold">DETAIL GAME</a></article>'
         ).join('');
       }
       if (countHost) countHost.textContent = GAME_CATALOG.length + ' Game';
