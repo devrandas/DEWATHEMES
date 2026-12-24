@@ -714,9 +714,33 @@
       themeKnob.innerHTML = isDark ? '<i class="uil uil-sun"></i>' : '<i class="uil uil-moon"></i>';
     });
 
-    // Inisialisasi
-    renderCategories();
-    renderAllGrids();
+    // Inisialisasi aman + fallback katalog agar game tetap tampil jika ada komponen lain bermasalah.
+    try {
+      renderCategories();
+      renderAllGrids();
+    } catch (error) {
+      console.error('DEWATHEMES render error:', error);
+      const categoryHost = document.getElementById('categoryList');
+      const gameHost = document.getElementById('allGamesGrid');
+      const countHost = document.getElementById('allGamesCount');
+      if (categoryHost) {
+        categoryHost.innerHTML = CATEGORIES.map(cat =>
+          '<button type="button" data-fallback-cat="' + cat.id + '" class="cat-item flex flex-col items-center justify-center min-w-[76px] py-1.5 px-2 rounded-xl text-center"><img src="./assets/kategori/' + cat.icon + '" alt="" class="w-10 h-10 object-contain mb-1"><span class="text-[11px] font-extrabold text-white">' + cat.label + '</span></button>'
+        ).join('');
+      }
+      if (gameHost) {
+        gameHost.innerHTML = GAME_CATALOG.map(g =>
+          '<article class="game-card-frame rounded-xl p-2 flex flex-col items-center text-center"><img src="' + g.img + '" alt="' + g.title + '" loading="lazy" class="w-full aspect-[4/3] object-cover rounded-lg"><h3 class="font-bold text-sm my-2">' + g.title + '</h3><a href="' + g.url + '" target="_blank" rel="noopener noreferrer" class="btn-gold rounded-full px-5 py-2 text-xs font-bold">PLAY</a></article>'
+        ).join('');
+      }
+      if (countHost) countHost.textContent = GAME_CATALOG.length + ' Game';
+      ['popular-games','new-games','trending-games'].forEach(id => {
+        const section = document.getElementById(id);
+        if (section) section.classList.add('hidden');
+      });
+      const allSection = document.getElementById('all-games');
+      if (allSection) allSection.classList.remove('hidden');
+    }
   </script>
 </body>
 </html>
