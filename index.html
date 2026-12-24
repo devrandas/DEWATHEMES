@@ -1699,6 +1699,22 @@ html:not(.dark) footer a:hover{color:#174a9e!important}
 }
 </style>
 
+
+<style id="dt-mobile-bottom-nav-selector-fix-v15">
+@media(max-width:639px){
+ body{padding-bottom:78px!important}
+ #mobileBottomNav{min-height:72px!important;padding:7px 12px max(7px,env(safe-area-inset-bottom))!important;align-items:center!important;justify-content:space-around!important;box-shadow:0 -5px 22px rgba(15,35,70,.08)!important}
+ #mobileBottomNav>a,#mobileBottomNav>button{min-width:76px!important;min-height:56px!important;padding:4px 10px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;border-radius:14px!important;background:transparent!important;border:0!important;line-height:1.1!important}
+ #mobileBottomNav [data-icon-slot]{width:29px!important;height:29px!important;display:grid!important;place-items:center!important;line-height:1!important}
+ #mobileBottomNav [data-icon-slot] i{display:block!important;font-size:25px!important;line-height:1!important;font-style:normal!important}
+ #mobileBottomNav>a>span:last-child,#mobileBottomNav>button>span:last-child{font-size:11px!important;font-weight:750!important;letter-spacing:.01em!important}
+ #mobileBottomNav>a{color:#7650c9!important}
+ #mobileBottomNav>button{color:#64748b!important}
+ #mobileBottomNav>a:active,#mobileBottomNav>button:active{background:rgba(99,102,241,.09)!important}
+ html.dark #mobileBottomNav{border-color:#263a5b!important}
+}
+</style>
+
 </head>
 <body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen flex flex-col antialiased pb-16 sm:pb-0 transition-colors duration-200 font-sans">
   <div id="dtSplash" class="dt-splash" aria-label="DEWATHEMES loading screen">
@@ -2012,7 +2028,7 @@ html:not(.dark) footer a:hover{color:#174a9e!important}
   </footer>
 
   <!-- Bottom Navigation Mobile (PWA Feel) -->
-  <nav class="sm:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 dark:bg-slate-950/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 px-3 py-2 flex items-center justify-around text-[11px] font-semibold">
+  <nav id="mobileBottomNav" class="sm:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 dark:bg-slate-950/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 px-3 py-2 flex items-center justify-around text-[11px] font-semibold">
     <a href="#top" id="mobileNavHome" class="flex flex-col items-center gap-0.5 text-brand-600 dark:text-brand-300">
       <span data-icon-slot="home" data-icon-size="18" data-icon-color="8b5cf6"><i class="uil uil-home-alt" aria-hidden="true"></i></span>
       <span>Beranda</span>
