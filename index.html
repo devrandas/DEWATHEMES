@@ -1547,6 +1547,37 @@ html:not(.dark) footer a:hover{color:#174a9e!important}
  #categoryTabs .dt-category-label{font-size:10px!important;line-height:1.15!important;font-weight:700!important;white-space:nowrap!important}
 }
 </style>
+
+<style id="dt-category-icon-size-fix">
+/* Larger category artwork: override legacy 15px image rule */
+#categoryTabs .cat-tab .dt-category-visual{
+  flex:0 0 54px!important;width:54px!important;height:54px!important;
+  min-width:54px!important;display:grid!important;place-items:center!important;
+  overflow:visible!important;
+}
+#categoryTabs .cat-tab .dt-category-3d-icon{
+  display:block!important;width:50px!important;height:50px!important;
+  max-width:50px!important;max-height:50px!important;object-fit:contain!important;
+}
+#categoryTabs .cat-tab .dt-category-icon-fallback{
+  width:50px!important;height:50px!important;font-size:34px!important;
+}
+@media(max-width:767px){
+  #categoryTabs .cat-tab{min-height:68px!important;gap:6px!important;padding:7px 10px!important}
+  #categoryTabs .cat-tab .dt-category-visual{
+    flex:0 0 46px!important;width:46px!important;height:46px!important;min-width:46px!important;
+  }
+  #categoryTabs .cat-tab .dt-category-3d-icon{
+    width:44px!important;height:44px!important;max-width:44px!important;max-height:44px!important;
+  }
+  #categoryTabs .cat-tab .dt-category-icon-fallback{width:44px!important;height:44px!important;font-size:30px!important}
+}
+@media(max-width:360px){
+  #categoryTabs .cat-tab .dt-category-visual{flex-basis:42px!important;width:42px!important;height:42px!important;min-width:42px!important}
+  #categoryTabs .cat-tab .dt-category-3d-icon{width:40px!important;height:40px!important;max-width:40px!important;max-height:40px!important}
+}
+</style>
+
 </head>
 <body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen flex flex-col antialiased pb-16 sm:pb-0 transition-colors duration-200 font-sans">
   <div id="dtSplash" class="dt-splash" aria-label="DEWATHEMES loading screen">
@@ -3433,7 +3464,7 @@ html:not(.dark) footer a:hover{color:#174a9e!important}
       });
 
       if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-        navigator.serviceWorker.register('./sw.js?v=11', { updateViaCache: 'none' }).catch(err => console.warn('DEWATHEMES service worker:', err));
+        navigator.serviceWorker.register('./sw.js?v=12', { updateViaCache: 'none' }).catch(err => console.warn('DEWATHEMES service worker:', err));
       }
     }
 
