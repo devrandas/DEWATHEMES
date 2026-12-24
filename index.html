@@ -2060,14 +2060,14 @@ html:not(.dark) footer a:hover{color:#174a9e!important}
     };
 
     const CATEGORY_3D_ICONS = {
-      ALL: { src: "https://cdn.iconscout.com/icon/premium/png-256-thumb/game-controller-icon-svg-download-png-1853031.png?f=webp&w=256", name: "Game Controller Icon", url: "https://iconscout.com/free-3d-icons/gamepad" },
-      "New Games": { src: "https://cdn.iconscout.com/icon/premium/png-256-thumb/game-trophy-icon-svg-download-png-9138822.png?f=webp&w=256", name: "Level Up 3D Icon", url: "https://iconscout.com/free-3d-icons/level-up" },
-      "Adventure Games": { src: "https://cdn.iconscout.com/icon/premium/png-256-thumb/game-controller-icon-svg-download-png-1853031.png?f=webp&w=256", name: "Loot Chest 3D Icon", url: "https://iconscout.com/free-3d-icons/loot-chest" },
-      "Action Games": { src: "https://cdn.iconscout.com/icon/premium/png-256-thumb/sword-icon-svg-download-png-1234561.png?f=webp&w=256", name: "Sword Icon", url: "https://iconscout.com/free-3d-icons/sword" },
-      "Casual Games": { src: "https://cdn.iconscout.com/icon/premium/png-256-thumb/dice-icon-svg-download-png-1611642.png?f=webp&w=256", name: "Dice Icon", url: "https://iconscout.com/free-3d-icons/dice" },
-      "Logical Games": { src: "https://cdn.iconscout.com/icon/premium/png-256-thumb/brain-icon-svg-download-png-6230881.png?f=webp&w=256", name: "Brain Icon", url: "https://iconscout.com/free-3d-icons/brain" },
-      "Puzzle Games": { src: "https://cdn.iconscout.com/icon/premium/png-256-thumb/puzzle-piece-icon-svg-download-png-2221177.png?f=webp&w=256", name: "Puzzle Block 3D Icon", url: "https://iconscout.com/free-3d-icons/puzzle" },
-      "Shooter Games": { src: "https://cdn.iconscout.com/icon/premium/png-256-thumb/target-icon-svg-download-png-6175339.png?f=webp&w=256", name: "Crosshair 3D Icon", url: "https://iconscout.com/free-3d-icons/crosshair" }
+      ALL: { src: "./assets/kategori/semua.png", name: "All Games", url: "./assets/kategori/semua.png" },
+      "New Games": { src: "./assets/kategori/New.png", name: "New Games", url: "./assets/kategori/New.png" },
+      "Adventure Games": { src: "./assets/kategori/Adventure.png", name: "Adventure Games", url: "./assets/kategori/Adventure.png" },
+      "Action Games": { src: "./assets/kategori/Action.png", name: "Action Games", url: "./assets/kategori/Action.png" },
+      "Casual Games": { src: "./assets/kategori/Casual.png", name: "Casual Games", url: "./assets/kategori/Casual.png" },
+      "Logical Games": { src: "./assets/kategori/Logical.png", name: "Logical Games", url: "./assets/kategori/Logical.png" },
+      "Puzzle Games": { src: "./assets/kategori/Puzzle.png", name: "Puzzle Games", url: "./assets/kategori/Puzzle.png" },
+      "Shooter Games": { src: "./assets/kategori/Shooter.png", name: "Shooter Games", url: "./assets/kategori/Shooter.png" }
     };
     function renderCategoryIcon(category, fallbackKey) {
       const asset = CATEGORY_3D_ICONS[category] || CATEGORY_3D_ICONS.ALL;
@@ -2090,7 +2090,7 @@ html:not(.dark) footer a:hover{color:#174a9e!important}
         const payload = await response.json();
         const icons = payload && payload.icons && typeof payload.icons === 'object' ? payload.icons : {};
         Object.entries(icons).forEach(([category, item]) => {
-          if (!CATEGORY_3D_ICONS[category] || !item || typeof item.image !== 'string') return;
+          if (!CATEGORY_3D_ICONS[category] || CATEGORY_3D_ICONS[category].src || !item || typeof item.image !== 'string') return;
           try {
             const imageUrl = new URL(item.image);
             if (imageUrl.protocol !== 'https:' || !imageUrl.hostname.endsWith('iconscout.com')) return;
