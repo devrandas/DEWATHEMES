@@ -2290,6 +2290,130 @@ html,body{width:100%!important;max-width:100%!important;overflow-x:hidden!import
 
 </style>
 
+
+<style id="dt-layout-refinement-v25">
+/* V25 — compact category icons, edge-to-edge hero, three-column game grid */
+#catalogView{display:flex!important;flex-direction:column!important;gap:0!important;width:100%!important;min-width:0!important}
+main#top{width:100%!important;max-width:none!important;padding:0 0 22px!important;gap:0!important}
+main#top>.space-y-6{margin-top:0!important}
+header.sticky{z-index:100!important}
+.dt-hero{
+  position:relative!important;isolation:isolate!important;
+  width:100vw!important;max-width:100vw!important;
+  aspect-ratio:16/9!important;height:auto!important;
+  min-height:0!important;max-height:none!important;
+  margin:0 0 0 calc(50% - 50vw)!important;
+  padding:clamp(18px,4vw,54px)!important;
+  border:0!important;border-radius:0!important;box-shadow:none!important;
+  overflow:hidden!important;background-color:#0648a8!important;
+}
+.dt-hero:before{inset:0!important;background-position:center center!important;background-size:cover!important}
+.dt-hero:after{pointer-events:none!important}
+.dt-hero-copy{max-width:48%!important;padding-left:clamp(8px,2vw,28px)!important}
+#games-start{height:0!important;min-height:0!important;margin:0!important;padding:0!important}
+#catalogView>.dt-category-section{
+  width:100vw!important;max-width:100vw!important;
+  margin:0 0 14px calc(50% - 50vw)!important;
+  padding:7px clamp(8px,2vw,24px)!important;
+  border-radius:0!important;box-sizing:border-box!important;
+}
+#catalogView>.dt-category-section>#categoryTabs{
+  display:flex!important;flex-wrap:nowrap!important;gap:5px!important;
+  width:100%!important;min-width:0!important;overflow-x:auto!important;overflow-y:hidden!important;
+  padding:3px 1px!important;scrollbar-width:none!important;
+}
+#categoryTabs::-webkit-scrollbar{display:none!important}
+#catalogView>.dt-category-section #categoryTabs button{
+  flex:0 0 clamp(62px,8vw,88px)!important;min-width:0!important;
+  min-height:54px!important;height:auto!important;padding:4px 3px!important;
+  display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+  gap:2px!important;border-radius:9px!important;
+}
+#categoryTabs .dt-category-visual,#categoryTabs .dt-category-3d-icon{
+  width:25px!important;height:25px!important;max-width:25px!important;max-height:25px!important;
+}
+#categoryTabs .dt-category-icon-fallback{font-size:19px!important;line-height:1!important}
+#categoryTabs .dt-category-label{font-size:9px!important;line-height:1.1!important;font-weight:850!important;white-space:nowrap!important}
+#categoryTabs button b{display:none!important}
+.dt-catalog-layout{display:flex!important;flex-direction:column!important;gap:12px!important;width:100%!important;min-width:0!important}
+.dt-latest-panel,.dt-top-panel{
+  width:100%!important;max-width:none!important;min-width:0!important;
+  box-sizing:border-box!important;margin:0!important;padding:10px!important;
+  border-radius:13px!important;box-shadow:none!important;
+}
+.dt-top-panel{order:0!important}
+.dt-latest-panel{order:1!important}
+.dt-top-panel>div,.dt-latest-panel .grid,
+#gamesGrid,.games-grid,.dt-games-grid{
+  display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:9px!important;width:100%!important;min-width:0!important;
+}
+.game-card,.dt-static-game,.dt-game-card{
+  display:flex!important;flex-direction:column!important;
+  width:100%!important;min-width:0!important;max-width:none!important;
+  overflow:hidden!important;border-radius:11px!important;
+  box-sizing:border-box!important;
+}
+.game-card>.aspect-square,.game-card .relative.aspect-square{
+  width:100%!important;aspect-ratio:1/1!important;height:auto!important;
+  min-width:0!important;padding:0!important;overflow:hidden!important;
+}
+.game-card img{max-width:100%!important}
+.dt-game-card-body{padding:7px!important;gap:5px!important;min-width:0!important}
+.game-card h2,.dt-static-title{
+  font-size:clamp(9px,1.05vw,12px)!important;line-height:1.2!important;
+  min-height:2.35em!important;overflow-wrap:anywhere!important;
+}
+.dt-game-card-meta{
+  display:grid!important;grid-template-columns:1fr auto!important;
+  align-items:center!important;gap:5px!important;min-width:0!important;
+}
+.dt-html5-label{font-size:9px!important;gap:3px!important}
+.dt-game-card-actions{display:flex!important;align-items:center!important;gap:5px!important}
+.dt-game-card-actions button,.card-play-btn,.card-share-btn{
+  width:27px!important;height:27px!important;min-width:27px!important;
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  border-radius:8px!important;
+}
+.card-play-btn{background:linear-gradient(#ffe56b,#ffba00)!important;color:#10285a!important}
+.card-share-btn{background:#e7f0ff!important;color:#1453a3!important}
+.dt-rating,.dt-card-rating,.dt-game-rating{font-size:10px!important}
+.dt-section-title{font-size:clamp(14px,1.8vw,20px)!important}
+.dt-section-link{font-size:11px!important;white-space:nowrap!important}
+.dt-feature-strip{width:100%!important;box-sizing:border-box!important}
+footer{width:100%!important;margin-top:14px!important}
+@media(max-width:767px){
+  main#top{padding:0 0 16px!important}
+  .dt-hero{aspect-ratio:16/9!important;min-height:0!important;padding:12px!important}
+  .dt-hero-copy{max-width:60%!important;padding-left:4px!important}
+  .dt-hero h1{font-size:clamp(22px,6.8vw,34px)!important}
+  .dt-hero p{font-size:9px!important;max-width:170px!important}
+  .dt-start{font-size:10px!important;padding:7px 11px!important;margin-top:8px!important}
+  #catalogView>.dt-category-section{margin-bottom:10px!important;padding:6px 7px!important}
+  #catalogView>.dt-category-section #categoryTabs button{flex-basis:61px!important;min-height:49px!important}
+  #categoryTabs .dt-category-visual,#categoryTabs .dt-category-3d-icon{width:22px!important;height:22px!important}
+  #categoryTabs .dt-category-label{font-size:8px!important}
+  .dt-catalog-layout{gap:9px!important;padding:0 7px!important;box-sizing:border-box!important}
+  .dt-top-panel,.dt-latest-panel{padding:8px!important;border-radius:11px!important}
+  .dt-top-panel>div,.dt-latest-panel .grid,#gamesGrid,.games-grid,.dt-games-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important}
+  .game-card,.dt-static-game{border-radius:9px!important}
+  .dt-game-card-body{padding:5px!important;gap:4px!important}
+  .game-card h2,.dt-static-title{font-size:9px!important;min-height:2.4em!important}
+  .dt-game-card-actions{gap:3px!important}
+  .dt-game-card-actions button,.card-play-btn,.card-share-btn{width:23px!important;height:23px!important;min-width:23px!important;border-radius:6px!important}
+  .dt-html5-label{font-size:8px!important}
+  .dt-section-title{font-size:14px!important}
+  .dt-section-link{font-size:10px!important}
+  .dt-feature-strip{padding:8px!important;gap:6px!important}
+}
+@media(max-width:360px){
+  #categoryTabs .dt-category-label{font-size:7px!important}
+  .dt-top-panel>div,.dt-latest-panel .grid,#gamesGrid,.games-grid,.dt-games-grid{gap:5px!important}
+  .dt-game-card-body{padding:4px!important}
+  .dt-game-card-actions button,.card-play-btn,.card-share-btn{width:21px!important;height:21px!important;min-width:21px!important}
+}
+</style>
+
 </head>
 <body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen flex flex-col antialiased pb-16 sm:pb-0 transition-colors duration-200 font-sans">
   <div id="dtSplash" class="dt-splash" aria-label="DEWATHEMES loading screen">
