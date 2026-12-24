@@ -1974,6 +1974,48 @@ header.sticky{z-index:100!important;margin:0!important}
 }
 </style>
 
+
+<style id="dt-hero-fullbleed-v23">
+/* Match hero artwork edge-to-edge with the category rail viewport width. */
+#catalogView>.dt-hero,
+#catalogView>.dt-category-section{
+  position:relative!important;
+  left:50%!important;
+  width:100vw!important;
+  max-width:100vw!important;
+  min-width:100vw!important;
+  margin-left:-50vw!important;
+  margin-right:-50vw!important;
+  transform:none!important;
+  box-sizing:border-box!important;
+}
+#catalogView>.dt-hero{
+  aspect-ratio:16/9!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  padding:0!important;
+  border-radius:0!important;
+  background-position:center center!important;
+  background-size:cover!important;
+  background-repeat:no-repeat!important;
+  overflow:hidden!important;
+}
+#catalogView>.dt-hero>.dt-hero-copy{
+  width:100%!important;max-width:none!important;height:100%!important;
+}
+#catalogView>.dt-category-section{
+  overflow:hidden!important;
+  border-radius:0!important;
+}
+@media(max-width:767px){
+  #catalogView>.dt-hero{
+    aspect-ratio:16/9!important;
+    min-height:0!important;
+  }
+}
+</style>
+
 </head>
 <body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen flex flex-col antialiased pb-16 sm:pb-0 transition-colors duration-200 font-sans">
   <div id="dtSplash" class="dt-splash" aria-label="DEWATHEMES loading screen">
@@ -3860,7 +3902,7 @@ header.sticky{z-index:100!important;margin:0!important}
       });
 
       if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-        navigator.serviceWorker.register('./sw.js?v=22', { updateViaCache: 'none' }).catch(err => console.warn('DEWATHEMES service worker:', err));
+        navigator.serviceWorker.register('./sw.js?v=23', { updateViaCache: 'none' }).catch(err => console.warn('DEWATHEMES service worker:', err));
       }
     }
 
