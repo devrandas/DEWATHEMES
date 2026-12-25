@@ -11,7 +11,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta id="ogTitle" property="og:title" content="DEWATHEMES GAMES — Game HTML5 Gratis Instan" />
   <meta id="ogDescription" property="og:description" content="Koleksi game HTML5 terkurasi: Action, Adventure, Puzzle, Casual & Shooter. Klik dan mainkan langsung." />
-  <link id="manifestLink" rel="manifest" href="" />
+  <link id="manifestLink" rel="manifest" href="/manifest.webmanifest" />
   <link rel="icon" type="image/webp" href="https://i.ibb.co.com/9kvjD4SJ/logode.webp" />
 
   <!-- Preconnect -->
@@ -150,6 +150,67 @@
     .lightning-glow {
       animation: pulseGlow 4s ease-in-out infinite;
     }
+  
+    /* Mobile layout refinement — desktop styles remain unchanged */
+    @media (max-width: 767px) {
+      html, body { width:100%; max-width:100%; overflow-x:clip; }
+      body { background-attachment:scroll; }
+      header { padding-top:env(safe-area-inset-top); }
+      header > div.max-w-7xl { height:58px; padding-left:12px; padding-right:12px; gap:8px; }
+      header img[alt="DEWATHEMES GAMES"] { height:34px; max-width:118px; }
+      header > div > div:last-child { gap:7px; }
+      header > div > div:last-child > button:first-child { width:36px; height:36px; }
+      #theme-btn { padding:3px; gap:2px; }
+      #theme-btn span { width:25px; height:25px; }
+      #home { width:100%; min-height:0; align-items:stretch; isolation:isolate; }
+      #home > div.relative.z-10 { width:100%; max-width:none; padding:22px 12px 38px; gap:17px; }
+      #home h1 img { width:clamp(118px,38vw,158px); max-height:86px; }
+      #home .btn-gold, #home button[onclick="openRandomGame()"] { min-height:40px; padding:9px 17px; font-size:12px; }
+      #hero-featured-grid { width:100%; grid-template-columns:repeat(5,minmax(0,1fr)); gap:6px; }
+      #hero-featured-grid > div { min-width:0; padding:4px; border-radius:12px; }
+      #hero-featured-grid h3 { font-size:clamp(8px,2.2vw,10px); line-height:1.2; min-width:0; }
+      #hero-featured-grid .btn-gold { min-height:25px; padding:4px 2px; font-size:9px; }
+      #games-container { width:100%; max-width:none; margin-top:-14px; padding:0 12px calc(28px + env(safe-area-inset-bottom)); gap:20px; }
+      #search-section { width:100%; max-width:none; }
+      #search-section > div { width:100%; min-width:0; gap:7px; padding:5px 6px 5px 12px; border-radius:18px; }
+      #search-input { min-width:0; width:100%; font-size:13px; padding:9px 0; }
+      #search-section button { min-height:38px; padding:8px 14px; font-size:11px; }
+      #category-bar { display:flex; justify-content:flex-start; align-items:stretch; gap:8px; overflow-x:auto; overscroll-behavior-x:contain; scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch; padding:2px 1px 7px; }
+      #category-bar .cat-pill { flex:0 0 calc((100% - 16px)/3); min-width:96px; min-height:78px; padding:10px 6px; gap:6px; border-radius:17px; scroll-snap-align:start; white-space:nowrap; font-size:11px; }
+      #category-bar .cat-pill > span:first-child { font-size:25px; }
+      #category-bar .cat-pill.active-cat { outline:1px solid rgba(255,239,120,.65); box-shadow:0 3px 0 #b86e00,0 5px 14px rgba(255,183,0,.18); }
+      #curated-sections { gap:22px; }
+      #curated-sections > section { min-width:0; gap:11px; }
+      #curated-sections h2, #section-title { font-size:18px; line-height:1.25; }
+      #popular-grid, #games-grid, #featured-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+      #new-grid { grid-template-rows:repeat(2,minmax(0,1fr)); grid-auto-flow:column; grid-auto-columns:43%; gap:9px; }
+      #featured-grid { grid-template-rows:repeat(2,minmax(0,1fr)); grid-auto-flow:column; grid-auto-columns:43%; }
+      .game-card { min-width:0; padding:6px; border-radius:15px; }
+      .game-card:hover { transform:none; }
+      .game-card:hover .game-thumb, .game-card .game-thumb { transform:none !important; }
+      #trending-list { gap:9px; }
+      #all-games-section { min-width:0; }
+      #games-count-badge { white-space:nowrap; }
+      #game-detail-view { width:100%; max-width:none; padding:14px 12px calc(24px + env(safe-area-inset-bottom)); gap:16px; }
+      #game-detail-view > div:first-child { align-items:flex-start; }
+      #game-detail-view > div:first-child > div { max-width:48%; flex-wrap:wrap; }
+      #iframe-wrapper { min-height:0; height:auto; aspect-ratio:16/9; }
+      #detail-iframe { display:block; width:100%; height:100%; }
+      #game-detail-view .rounded-3xl { border-radius:18px; }
+    }
+    @media (max-width:380px) {
+      #games-container { padding-left:9px; padding-right:9px; }
+      #home > div.relative.z-10 { padding-left:9px; padding-right:9px; }
+      #category-bar .cat-pill { flex-basis:31%; min-width:88px; }
+      #hero-featured-grid { gap:4px; }
+      #hero-featured-grid > div { padding:3px; }
+      #search-section button { padding-left:11px; padding-right:11px; }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      .lightning-glow, .game-card, .cat-pill { animation:none !important; transition:none !important; }
+      html { scroll-behavior:auto !important; }
+    }
+
   </style>
 
   <script id="jsonLdSchema" type="application/ld+json">
@@ -1308,21 +1369,11 @@
 
     // 14. PWA SETUP
     function setupPwa() {
-      const manifest = {
-        name: 'DEWATHEMES GAMES — HTML5 Game Hub',
-        short_name: 'DEWATHEMES',
-        start_url: './',
-        display: 'standalone',
-        background_color: '#03123d',
-        theme_color: '#051c55',
-        icons: [{
-          src: 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="40" fill="#062066"/><path d="M108 32L52 108h44l-12 52 56-76H96l12-52z" fill="#ffd700"/></svg>'),
-          sizes: '192x192',
-          type: 'image/svg+xml'
-        }]
-      };
-      const link = document.getElementById('manifestLink');
-      if (link) link.href = URL.createObjectURL(new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' }));
+      // Always register the real same-origin service worker, including standalone mode.
+      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+        navigator.serviceWorker.register('./sw.js?v=27', { scope: './' })
+          .catch(() => showToast('Mode offline belum tersedia. Game online tetap bisa dimainkan.'));
+      }
 
       const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
       const popup = document.getElementById('pwaTopPopup');
@@ -1352,11 +1403,6 @@
           showToast('Gunakan menu browser lalu pilih "Install / Tambah ke Layar Utama"');
         }
       });
-
-      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-        navigator.serviceWorker.register('./sw.js?v=26', { scope: './' })
-          .catch(() => showToast('Mode offline belum tersedia. Game online tetap bisa dimainkan.'));
-      }
     }
 
     // 15. INIT
