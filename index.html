@@ -184,7 +184,62 @@
       #curated-sections h2, #section-title { font-size:18px; line-height:1.25; }
       #popular-grid, #games-grid, #featured-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
       #new-grid { grid-template-rows:repeat(2,minmax(0,1fr)); grid-auto-flow:column; grid-auto-columns:43%; gap:9px; }
-      #featured-grid { grid-template-rows:repeat(2,minmax(0,1fr)); grid-auto-flow:column; grid-auto-columns:43%; }
+      /* Featured games: one clean horizontal row on mobile. */
+      #curated-sections > section:has(#featured-grid) { width:100%; min-width:0; }
+      #featured-grid {
+        display:grid;
+        width:100%;
+        min-width:0;
+        grid-template-columns:none !important;
+        grid-template-rows:minmax(0,1fr) !important;
+        grid-auto-flow:column !important;
+        grid-auto-columns:minmax(0,46%) !important;
+        align-items:stretch;
+        gap:10px;
+      }
+      #curated-sections > section:has(#featured-grid) > .overflow-x-auto {
+        width:calc(100% + 4px);
+        max-width:calc(100% + 4px);
+        min-width:0;
+        margin-left:-2px;
+        margin-right:-2px;
+        padding:2px 2px 12px;
+        overflow-x:auto;
+        overflow-y:hidden;
+        overscroll-behavior-x:contain;
+        scroll-snap-type:x mandatory;
+        -webkit-overflow-scrolling:touch;
+      }
+      #featured-grid > .game-card {
+        width:100%;
+        min-width:0;
+        max-width:none;
+        height:100%;
+        box-sizing:border-box;
+        scroll-snap-align:start;
+        overflow:hidden;
+        border:1px solid rgba(147,197,253,.42);
+        background:linear-gradient(155deg,rgba(255,255,255,.98),rgba(224,237,255,.96));
+        box-shadow:0 5px 14px rgba(8,35,91,.12);
+      }
+      #featured-grid > .game-card > div:first-child {
+        width:100%;
+        aspect-ratio:1 / 1;
+        flex:none;
+      }
+      #featured-grid > .game-card h3 {
+        min-height:30px;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        font-size:12px;
+        line-height:1.25;
+      }
+      #featured-grid > .game-card > button {
+        min-height:34px;
+        font-size:11px;
+        padding:7px 8px;
+      }
       .game-card { min-width:0; padding:6px; border-radius:15px; }
       .game-card:hover { transform:none; }
       .game-card:hover .game-thumb, .game-card .game-thumb { transform:none !important; }
