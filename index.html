@@ -276,6 +276,19 @@
       #game-detail-view #comment-input { font-size:12px; }
     }
 
+    #static-page-view { min-width:0; }
+    .static-prose h2 { margin:1.7rem 0 .55rem; color:#ffd84a; font-size:1.12rem; line-height:1.5; font-weight:800; }
+    .static-prose h3 { margin:1.2rem 0 .4rem; color:#fff; font-size:1rem; font-weight:750; }
+    .static-prose p { margin:.65rem 0; }
+    .static-prose ul { margin:.65rem 0 1rem; padding-left:1.35rem; list-style:disc; }
+    .static-prose li { margin:.35rem 0; }
+    .static-prose a { color:#ffdc57; text-decoration:underline; text-underline-offset:3px; overflow-wrap:anywhere; }
+    .static-prose strong { color:#fff; }
+    @media(max-width:640px) {
+      #static-page-view { padding:18px 12px calc(30px + env(safe-area-inset-bottom)); }
+      #static-page-view article > div.p-5 { padding:18px; }
+      .static-prose { overflow-wrap:anywhere; }
+    }
     @media (prefers-reduced-motion:reduce) {
       .lightning-glow, .game-card, .cat-pill { animation:none !important; transition:none !important; }
       html { scroll-behavior:auto !important; }
@@ -671,6 +684,30 @@
   </section>
 
   <!-- ==================== FOOTER ==================== -->
+  <!-- ==================== STATIC INFORMATION PAGES ==================== -->
+  <main id="static-page-view" class="hidden flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+    <article class="w-full min-w-0 rounded-3xl border border-blue-300/20 bg-royal-900/95 shadow-2xl overflow-hidden">
+      <div class="h-1.5 bg-gradient-to-r from-blue-500 via-gold-400 to-blue-500"></div>
+      <div class="p-5 sm:p-8 lg:p-10">
+        <button type="button" onclick="closeStaticPage()" class="inline-flex items-center gap-2 rounded-full border border-blue-300/25 bg-royal-800 px-4 py-2 text-sm font-bold text-blue-100 hover:text-gold-300 transition">
+          <i class="uil uil-arrow-left"></i> Kembali ke Beranda
+        </button>
+        <div class="mt-7 mb-6 border-b border-white/10 pb-5">
+          <p class="text-xs font-extrabold tracking-[.2em] uppercase text-gold-400">DEWATHEMES GAMES</p>
+          <h1 id="static-page-title" class="mt-2 text-2xl sm:text-3xl lg:text-4xl font-display font-extrabold text-white"></h1>
+          <p id="static-page-updated" class="mt-2 text-xs text-blue-200/65">Terakhir diperbarui: 24 Desember 2026</p>
+        </div>
+        <div id="static-page-content" class="static-prose text-sm sm:text-base leading-7 text-blue-100/90"></div>
+        <div class="mt-9 pt-5 border-t border-white/10 flex flex-wrap gap-3 text-xs font-semibold">
+          <a href="#page/privacy-policy" onclick="openStaticPage('privacy-policy');return false" class="text-blue-200 hover:text-gold-300">Privacy Policy</a>
+          <a href="#page/terms-of-service" onclick="openStaticPage('terms-of-service');return false" class="text-blue-200 hover:text-gold-300">Terms of Service</a>
+          <a href="#page/dmca" onclick="openStaticPage('dmca');return false" class="text-blue-200 hover:text-gold-300">DMCA</a>
+          <a href="#page/contact" onclick="openStaticPage('contact');return false" class="text-blue-200 hover:text-gold-300">Contact</a>
+        </div>
+      </div>
+    </article>
+  </main>
+
   <footer class="bg-royal-950 border-t-2 border-blue-500/25 mt-auto">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
       <div class="md:col-span-4 space-y-2 text-center md:text-left">
@@ -694,12 +731,12 @@
         <p class="text-xs text-blue-200/80">Play. Explore. Enjoy. Portal game HTML5 gratis tanpa instalasi untuk semua perangkat.</p>
       </div>
       <div class="md:col-span-4 flex flex-wrap justify-center gap-x-5 gap-y-2 text-xs font-semibold text-blue-100">
-        <a href="#home" onclick="closeGameDetail(true)" class="hover:text-gold-400 transition">About Us</a>
-        <a href="#home" onclick="closeGameDetail(true)" class="hover:text-gold-400 transition">Contact</a>
-        <a href="#home" onclick="closeGameDetail(true)" class="hover:text-gold-400 transition">Privacy Policy</a>
-        <a href="#home" onclick="closeGameDetail(true)" class="hover:text-gold-400 transition">Disclaimer</a>
-        <a href="#home" onclick="closeGameDetail(true)" class="hover:text-gold-400 transition">DMCA</a>
-        <a href="#home" onclick="closeGameDetail(true)" class="hover:text-gold-400 transition">Terms of Service</a>
+        <a href="#page/about-us" onclick="openStaticPage('about-us');return false" class="hover:text-gold-400 transition">About Us</a>
+        <a href="#page/contact" onclick="openStaticPage('contact');return false" class="hover:text-gold-400 transition">Contact</a>
+        <a href="#page/privacy-policy" onclick="openStaticPage('privacy-policy');return false" class="hover:text-gold-400 transition">Privacy Policy</a>
+        <a href="#page/disclaimer" onclick="openStaticPage('disclaimer');return false" class="hover:text-gold-400 transition">Disclaimer</a>
+        <a href="#page/dmca" onclick="openStaticPage('dmca');return false" class="hover:text-gold-400 transition">DMCA</a>
+        <a href="#page/terms-of-service" onclick="openStaticPage('terms-of-service');return false" class="hover:text-gold-400 transition">Terms of Service</a>
       </div>
       <div class="md:col-span-4 flex flex-col items-center md:items-end gap-2">
         <span class="text-xs font-semibold text-blue-200">Follow Us:</span>
@@ -1475,6 +1512,143 @@
       });
     }
 
+    // 14A. STATIC INFORMATION PAGES
+    const STATIC_PAGES = {
+      'about-us': {
+        title: 'About Us',
+        description: 'Tentang DEWATHEMES Games, portal permainan HTML5 gratis.',
+        body: `
+          <p><strong>DEWATHEMES Games</strong> adalah portal permainan berbasis browser yang membantu pengunjung menemukan dan memainkan berbagai game HTML5 langsung dari perangkat mereka.</p>
+          <h2>Misi Kami</h2>
+          <p>Kami ingin menyediakan tempat bermain yang mudah diakses, praktis, dan nyaman. Pengunjung dapat menjelajahi kategori, mencari permainan, menyimpan favorit, serta memainkan game yang tersedia tanpa perlu memasang aplikasi tambahan untuk setiap game.</p>
+          <h2>Konten dan Permainan</h2>
+          <p>Katalog dapat memuat permainan yang disediakan oleh pengembang atau penyedia pihak ketiga. Hak cipta atas game, merek, ilustrasi, audio, dan materi terkait tetap berada pada pemilik masing-masing, kecuali dinyatakan lain.</p>
+          <h2>Pengalaman Pengguna</h2>
+          <p>Kami terus berupaya meningkatkan kemudahan navigasi, kompatibilitas perangkat, performa, dan keamanan pengalaman bermain. Ketersediaan permainan dapat berubah sewaktu-waktu.</p>
+        `
+      },
+      'contact': {
+        title: 'Contact',
+        description: 'Hubungi tim DEWATHEMES Games untuk pertanyaan, masukan, dan laporan.',
+        body: `
+          <p>Kami terbuka terhadap pertanyaan, saran, laporan kendala permainan, koreksi informasi, dan permintaan terkait hak cipta.</p>
+          <h2>Hubungi Kami</h2>
+          <p>Untuk menghubungi pengelola DEWATHEMES Games, kirim pesan ke alamat email berikut:</p>
+          <p><strong><a href="mailto:contact@dewathemes.it.com">contact@dewathemes.it.com</a></strong></p>
+          <p>Jika alamat email tersebut belum aktif, pengelola perlu mengaktifkan kotak surat pada domain sebelum pengunjung dapat menerima balasan. Sertakan judul game dan alamat halaman yang bermasalah agar laporan lebih mudah ditindaklanjuti.</p>
+          <h2>Jenis Laporan</h2>
+          <ul><li>Game tidak dapat dimuat atau mengalami gangguan.</li><li>Konten atau informasi yang perlu diperbaiki.</li><li>Permintaan penghapusan atau koreksi materi yang diduga melanggar hak cipta.</li><li>Pertanyaan umum dan saran pengembangan website.</li></ul>
+        `
+      },
+      'privacy-policy': {
+        title: 'Privacy Policy',
+        description: 'Kebijakan privasi DEWATHEMES Games dan informasi penggunaan data.',
+        body: `
+          <p>Kebijakan ini menjelaskan secara umum bagaimana DEWATHEMES Games menangani informasi ketika pengunjung menggunakan website. Dengan menggunakan website, pengunjung memahami praktik yang dijelaskan di halaman ini.</p>
+          <h2>Informasi yang Disimpan di Perangkat</h2>
+          <p>Fitur tertentu dapat menyimpan preferensi secara lokal di browser, misalnya pilihan tema, daftar favorit, dan komentar yang dibuat pada perangkat. Data lokal tersebut dapat hilang jika pengunjung menghapus data situs atau menggunakan perangkat/browser lain.</p>
+          <h2>Data Teknis dan Layanan Pihak Ketiga</h2>
+          <p>Server hosting, jaringan distribusi konten, penyedia game, atau layanan eksternal yang digunakan website dapat memproses informasi teknis seperti alamat IP, jenis browser, perangkat, permintaan halaman, dan data diagnostik sesuai kebijakan masing-masing. Saat game pihak ketiga dimuat, koneksi dapat dilakukan langsung ke server penyedia game tersebut.</p>
+          <h2>Cookies dan Penyimpanan Lokal</h2>
+          <p>Website dapat menggunakan penyimpanan browser untuk mengingat preferensi dan fitur. Penyedia pihak ketiga dapat menggunakan cookies atau teknologi serupa berdasarkan layanan yang mereka sediakan. Pengunjung dapat mengelola atau menghapus penyimpanan melalui pengaturan browser.</p>
+          <h2>Periklanan dan Analitik</h2>
+          <p>Jika layanan iklan atau analitik pihak ketiga diaktifkan pada website, penyedia tersebut dapat mengumpulkan data sesuai kebijakan privasi dan pengaturan yang berlaku. Informasi spesifik mengenai penyedia dan pilihan privasi perlu diperbarui apabila integrasi tersebut ditambahkan atau diubah.</p>
+          <h2>Keamanan dan Anak-anak</h2>
+          <p>Kami berupaya menjaga website dan membatasi pemrosesan data sesuai kebutuhan operasional. Orang tua atau wali disarankan mendampingi anak saat menggunakan layanan online dan memeriksa kebijakan penyedia game pihak ketiga.</p>
+          <h2>Perubahan Kebijakan</h2>
+          <p>Kebijakan ini dapat diperbarui ketika fitur atau layanan berubah. Versi terbaru akan ditampilkan pada halaman ini.</p>
+          <h2>Kontak Privasi</h2>
+          <p>Untuk pertanyaan mengenai privasi, hubungi <a href="mailto:contact@dewathemes.it.com">contact@dewathemes.it.com</a>.</p>
+        `
+      },
+      'disclaimer': {
+        title: 'Disclaimer',
+        description: 'Pernyataan batas tanggung jawab penggunaan DEWATHEMES Games.',
+        body: `
+          <p>DEWATHEMES Games disediakan untuk tujuan hiburan dan informasi. Website disediakan berdasarkan ketersediaan, tanpa jaminan bahwa seluruh fitur atau permainan akan selalu berjalan tanpa gangguan.</p>
+          <h2>Konten Pihak Ketiga</h2>
+          <p>Beberapa game, aset, atau layanan dapat berasal dari pengembang dan penyedia pihak ketiga. Nama, logo, karakter, dan hak kekayaan intelektual terkait merupakan milik pemegang hak masing-masing. Kehadiran konten di website ini tidak dengan sendirinya berarti DEWATHEMES memiliki atau mengklaim hak atas konten tersebut.</p>
+          <h2>Ketersediaan dan Risiko</h2>
+          <p>Game atau tautan eksternal dapat berubah, tidak tersedia, atau memiliki ketentuan sendiri. Pengunjung bertanggung jawab untuk menilai kesesuaian konten dan memeriksa kebijakan penyedia pihak ketiga sebelum menggunakannya.</p>
+          <h2>Batas Tanggung Jawab</h2>
+          <p>Sejauh diizinkan oleh hukum yang berlaku, pengelola tidak bertanggung jawab atas kerugian yang timbul dari gangguan layanan, ketidaktersediaan konten pihak ketiga, atau penggunaan layanan di luar kendali wajar pengelola.</p>
+          <h2>Pelaporan</h2>
+          <p>Jika menemukan konten yang diduga tidak akurat atau melanggar hak, silakan sampaikan laporan melalui halaman Contact atau DMCA.</p>
+        `
+      },
+      'dmca': {
+        title: 'DMCA & Copyright',
+        description: 'Prosedur pelaporan dugaan pelanggaran hak cipta di DEWATHEMES Games.',
+        body: `
+          <p>DEWATHEMES Games menghormati hak cipta dan hak kekayaan intelektual. Jika Anda adalah pemilik hak atau perwakilan resmi dan meyakini bahwa materi pada website melanggar hak Anda, kirimkan pemberitahuan yang jelas agar kami dapat meninjaunya.</p>
+          <h2>Informasi yang Perlu Disertakan</h2>
+          <ul><li>Identitas dan informasi kontak pelapor.</li><li>Identifikasi karya berhak cipta yang diklaim telah dilanggar.</li><li>URL lengkap halaman atau materi yang dilaporkan.</li><li>Penjelasan hubungan pelapor dengan pemilik hak.</li><li>Pernyataan bahwa informasi dalam laporan benar dan pelapor berwenang mengajukannya.</li><li>Tanda tangan fisik atau elektronik dari pemilik hak atau kuasa yang berwenang.</li></ul>
+          <h2>Alamat Pengiriman</h2>
+          <p>Kirimkan pemberitahuan ke <a href="mailto:contact@dewathemes.it.com">contact@dewathemes.it.com</a> dengan subjek <strong>Copyright / DMCA Notice</strong>.</p>
+          <h2>Peninjauan dan Tindakan</h2>
+          <p>Setelah menerima laporan yang memadai, pengelola akan meninjau informasi dan dapat membatasi akses atau menghapus materi yang dilaporkan apabila diperlukan. Kami dapat meminta informasi tambahan untuk memverifikasi laporan. Pengajuan laporan palsu atau menyesatkan dapat menimbulkan konsekuensi hukum.</p>
+          <p>Halaman ini merupakan prosedur pelaporan internal dan bukan pengganti nasihat hukum. Prosedur hukum yang berlaku bergantung pada yurisdiksi terkait.</p>
+        `
+      },
+      'terms-of-service': {
+        title: 'Terms of Service',
+        description: 'Ketentuan penggunaan layanan DEWATHEMES Games.',
+        body: `
+          <p>Dengan mengakses DEWATHEMES Games, pengunjung setuju menggunakan website secara wajar dan mematuhi ketentuan berikut. Jika tidak setuju, hentikan penggunaan website.</p>
+          <h2>Penggunaan Website</h2>
+          <ul><li>Website disediakan untuk hiburan dan penggunaan yang sah.</li><li>Dilarang mencoba mengganggu, merusak, atau mengakses sistem secara tidak sah.</li><li>Dilarang menggunakan fitur komentar untuk spam, ancaman, pelecehan, atau konten ilegal.</li><li>Jangan mengunggah atau menyebarkan materi yang melanggar hak pihak lain.</li></ul>
+          <h2>Game dan Materi Pihak Ketiga</h2>
+          <p>Game dapat disediakan oleh pengembang atau penyedia eksternal dan tunduk pada ketentuan serta kebijakan pemiliknya. Pengunjung wajib menghormati hak cipta, lisensi, dan aturan yang berlaku pada masing-masing game.</p>
+          <h2>Hak Kekayaan Intelektual</h2>
+          <p>Desain, nama, dan materi yang secara khusus dibuat untuk DEWATHEMES tetap dilindungi oleh ketentuan hak kekayaan intelektual yang berlaku. Hak atas materi pihak ketiga tetap dimiliki pemegang haknya.</p>
+          <h2>Ketersediaan Layanan</h2>
+          <p>Kami dapat memperbarui, mengubah, menangguhkan, atau menghentikan bagian website maupun game kapan saja untuk pemeliharaan, alasan teknis, atau alasan lain yang wajar.</p>
+          <h2>Penafian</h2>
+          <p>Website disediakan berdasarkan ketersediaan. Kami tidak menjamin layanan selalu bebas gangguan atau seluruh konten pihak ketiga selalu tersedia.</p>
+          <h2>Perubahan Ketentuan</h2>
+          <p>Ketentuan dapat diperbarui dari waktu ke waktu. Penggunaan website setelah perubahan dipublikasikan berarti pengunjung menggunakan layanan berdasarkan ketentuan terbaru.</p>
+          <h2>Kontak</h2>
+          <p>Pertanyaan mengenai ketentuan ini dapat dikirim ke <a href="mailto:contact@dewathemes.it.com">contact@dewathemes.it.com</a>.</p>
+        `
+      }
+    };
+
+    function openStaticPage(slug, updateHistory = true) {
+      const page = STATIC_PAGES[slug];
+      if (!page) return;
+      closeGameDetail(false);
+      document.getElementById('home').classList.add('hidden');
+      document.getElementById('games-container').classList.add('hidden');
+      document.getElementById('game-detail-view').classList.add('hidden');
+      document.getElementById('static-page-view').classList.remove('hidden');
+      document.getElementById('static-page-title').textContent = page.title;
+      document.getElementById('static-page-content').innerHTML = page.body;
+      document.title = page.title + ' | DEWATHEMES Games';
+      const meta = document.getElementById('metaDescription');
+      if (meta) meta.setAttribute('content', page.description);
+      if (updateHistory && location.hash !== '#page/' + slug) history.pushState({ staticPage: slug }, '', '#page/' + slug);
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    function closeStaticPage(updateHistory = true) {
+      const view = document.getElementById('static-page-view');
+      if (!view || view.classList.contains('hidden')) return;
+      view.classList.add('hidden');
+      document.getElementById('home').classList.remove('hidden');
+      document.getElementById('games-container').classList.remove('hidden');
+      document.title = 'DEWATHEMES GAMES - Play. Explore. Enjoy.';
+      const meta = document.getElementById('metaDescription');
+      if (meta) meta.setAttribute('content', 'Mainkan ratusan game HTML5 gratis tanpa instalasi di HP maupun desktop. Aksi, petualangan, puzzle, dan shooter instan dengan mode PWA super cepat.');
+      if (updateHistory && location.hash.startsWith('#page/')) history.pushState({}, '', location.pathname + location.search);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    window.addEventListener('popstate', () => {
+      const slug = location.hash.startsWith('#page/') ? location.hash.slice(6) : '';
+      if (slug && STATIC_PAGES[slug]) openStaticPage(slug, false);
+      else if (!document.getElementById('static-page-view').classList.contains('hidden')) closeStaticPage(false);
+    });
+
     // 15. INIT
     window.addEventListener('DOMContentLoaded', () => {
       initTheme();
@@ -1484,6 +1658,8 @@
       updateFavBadges();
       initEmojiPicker();
       setupPwa();
+      const staticSlug = location.hash.startsWith('#page/') ? location.hash.slice(6) : '';
+      if (staticSlug) openStaticPage(staticSlug, false);
       const sharedGame = new URLSearchParams(window.location.search).get('game');
       if (sharedGame) {
         const match = RAW_GAMES.find(game => game.title.toLowerCase() === sharedGame.toLowerCase());
