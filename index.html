@@ -3,11 +3,31 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DEWATHEMES GAMES — Play, Explore, Enjoy</title>
+  <title>DEWATHEMES GAMES - Play. Explore. Enjoy.</title>
+  <meta id="metaDescription" name="description" content="Mainkan ratusan game HTML5 gratis tanpa instalasi di HP maupun desktop. Aksi, petualangan, puzzle, dan shooter instan dengan mode PWA super cepat." />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#051c55" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta id="ogTitle" property="og:title" content="DEWATHEMES GAMES — Game HTML5 Gratis Instan" />
+  <meta id="ogDescription" property="og:description" content="Koleksi game HTML5 terkurasi: Action, Adventure, Puzzle, Casual & Shooter. Klik dan mainkan langsung." />
+  <link id="manifestLink" rel="manifest" href="" />
+  <link rel="icon" type="image/webp" href="https://i.ibb.co.com/9kvjD4SJ/logode.webp" />
+
+  <!-- Preconnect -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.4.0/css/line.css" />
+  <link rel="preconnect" href="https://feed.gamelauncher.net" crossorigin />
+  <link rel="preconnect" href="https://webglfeed.gamelauncher.net" crossorigin />
+
+  <!-- Google Fonts: Fredoka, Poppins & Noto Color Emoji -->
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Noto+Color+Emoji&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Iconscout Unicons -->
+  <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.8/css/line.css" />
+  <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.8/css/solid.css" />
+
+  <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -15,738 +35,1292 @@
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-            display: ['Fredoka', 'Inter', 'sans-serif']
+            sans: ['Poppins', 'system-ui', 'sans-serif'],
+            display: ['Fredoka', 'Poppins', 'sans-serif'],
           },
           colors: {
-            olympus: {
-              950: '#04143b',
-              900: '#082669',
-              800: '#0b358f',
-              700: '#0f47b8',
-              600: '#195ee0'
+            royal: {
+              950: '#03123d',
+              900: '#062066',
+              800: '#0a2f8f',
+              700: '#0e42b8',
+              600: '#1556de',
+              500: '#2570ff',
             },
             gold: {
-              300: '#ffec6e',
-              400: '#ffd11a',
-              500: '#ffb000',
-              600: '#e08d00'
+              300: '#fff066',
+              400: '#ffd700',
+              500: '#ffae00',
+              600: '#d97706',
             }
+          },
+          boxShadow: {
+            'gold-glow': '0 4px 20px rgba(255, 215, 0, 0.45)',
+            'card-glow': '0 10px 25px rgba(2, 12, 43, 0.45)',
           }
         }
       }
     };
   </script>
+
   <style>
-    html, body {
-      font-family: 'Inter', sans-serif;
-      scroll-behavior: smooth;
-      overflow-x: hidden;
+    /* Theme Variables */
+    :root {
+      --bg-main: #062169;
+      --bg-surface: #0b2d82;
+      --text-main: #f8fafc;
+      --card-bg: linear-gradient(180deg, #164ec9 0%, #0a2a7a 100%);
+      --card-border: rgba(125, 185, 255, 0.45);
     }
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-
-    /* Hero Background */
-    .hero-banner {
-      position: relative;
-      min-height: clamp(300px, 42vw, 480px);
-      background-color: #072264;
-      background-image: radial-gradient(circle at 75% 30%, #2a78ff 0%, #0b358f 55%, #04143b 100%);
-      background-size: cover;
-      background-position: center;
-      background-repeat: no-repeat;
-      overflow: hidden;
+    html:not(.dark) {
+      --bg-main: #e2eeff;
+      --bg-surface: #ffffff;
+      --text-main: #0a1f52;
+      --card-bg: linear-gradient(180deg, #ffffff 0%, #e6f0ff 100%);
+      --card-border: rgba(14, 66, 184, 0.25);
+    }
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      transition: background-color 0.25s ease, color 0.25s ease;
+      background-image: radial-gradient(circle at 50% 0%, #1553db 0%, var(--bg-main) 55%);
+      background-attachment: fixed;
     }
 
-    /* Tombol Kuning Glossy */
+    /* Gold 3D Button */
     .btn-gold {
-      background: linear-gradient(180deg, #ffeb66 0%, #ffbf00 100%);
-      border: 1.5px solid #fff3a1;
-      color: #061844;
-      box-shadow: 0 4px 0 #b87400, 0 8px 16px rgba(0, 0, 0, 0.25);
-      transition: transform 0.15s ease, filter 0.15s ease;
+      background: linear-gradient(180deg, #ffe74c 0%, #ffb700 100%);
+      color: #062066;
+      border: 1.5px solid #fff399;
+      box-shadow: 0 4px 0 #b86e00, 0 8px 18px rgba(255, 183, 0, 0.4);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease;
     }
     .btn-gold:hover {
-      filter: brightness(1.06);
-      transform: translateY(-1px);
+      filter: brightness(1.07);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 0 #b86e00, 0 12px 22px rgba(255, 183, 0, 0.5);
     }
     .btn-gold:active {
       transform: translateY(2px);
-      box-shadow: 0 1px 0 #b87400;
+      box-shadow: 0 2px 0 #b86e00, 0 4px 10px rgba(255, 183, 0, 0.35);
     }
 
-    /* Bar Kategori Biru Mengkilap */
-    .category-bar {
-      background: linear-gradient(180deg, #0d45ad 0%, #07286d 100%);
-      border: 2px solid #2e75f5;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    /* Game Card */
+    .game-card {
+      background: var(--card-bg);
+      border: 1.5px solid var(--card-border);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.2s ease;
     }
-    .cat-item {
-      transition: transform 0.18s ease, background 0.18s ease;
+    .game-card:hover {
+      transform: translateY(-6px);
+      border-color: #ffd700;
+      box-shadow: 0 16px 32px rgba(255, 215, 0, 0.28), 0 8px 20px rgba(0, 0, 0, 0.45);
     }
-    .cat-item:hover {
+    .game-card:hover .game-thumb {
+      transform: scale(1.07);
+    }
+
+    /* Category Icon Pill */
+    .cat-pill {
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .cat-pill:hover {
       transform: translateY(-2px);
     }
-    .cat-pill-active {
-      background: linear-gradient(180deg, #ffec6e 0%, #ffb700 100%);
-      color: #061844 !important;
-      box-shadow: 0 3px 10px rgba(255, 183, 0, 0.45);
+    .cat-pill.active-cat {
+      background: linear-gradient(180deg, #ffe74c 0%, #ffb700 100%);
+      color: #062066;
+      box-shadow: 0 4px 0 #b86e00;
     }
 
-    /* Kartu Game (Mode Terang Putih Bersih & Mode Gelap Olympus) */
-    .game-card-frame {
-      background: #ffffff;
-      border: 1.5px solid #dbeafe;
-      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
-      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-    .game-card-frame:hover {
-      transform: translateY(-3px);
-      border-color: #f59e0b;
-      box-shadow: 0 12px 24px rgba(15, 23, 42, 0.14);
-    }
-    .dark .game-card-frame {
-      background: linear-gradient(180deg, #134cb5 0%, #092561 100%);
-      border: 2px solid rgba(130, 185, 255, 0.55);
-      box-shadow: 0 8px 20px rgba(2, 10, 32, 0.45);
-    }
-    .dark .game-card-frame:hover {
-      border-color: #ffd11a;
-      box-shadow: 0 12px 24px rgba(2, 10, 32, 0.6);
+    /* Hide scrollbars cleanly */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Emoji font */
+    .emoji-font {
+      font-family: 'Noto Color Emoji', 'Apple Color Emoji', 'Segoe UI Emoji', sans-serif;
     }
 
-    /* Slider 10 x 3 (Horizontal Scroll Snap) */
-    .slider-track {
-      display: grid;
-      grid-auto-flow: column;
-      grid-template-rows: repeat(5, minmax(0, auto));
-      grid-auto-columns: 23%;
-      gap: 0.5rem;
-      overflow-x: auto;
-      overflow-y: hidden;
-      scroll-snap-type: x mandatory;
-      scroll-behavior: smooth;
-      -webkit-overflow-scrolling: touch;
-      overscroll-behavior-inline: contain;
-      padding: 0 0 0.65rem;
+    /* Lightning Glow Animation */
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.45; transform: scale(1); }
+      50% { opacity: 0.85; transform: scale(1.05); }
     }
-    @media (min-width: 640px) {
-      .slider-track {
-        gap: 0.75rem;
-        grid-auto-columns: 18%;
-      }
-    }
-    @media (min-width: 1024px) {
-      .slider-track {
-        grid-auto-columns: 15%;
-      }
-    }
-    .slider-track > article {
-      scroll-snap-align: start;
+    .lightning-glow {
+      animation: pulseGlow 4s ease-in-out infinite;
     }
   </style>
-</head>
-<body class="bg-slate-50 text-slate-900 dark:bg-olympus-950 dark:text-white min-h-screen flex flex-col transition-colors duration-200">
 
-  <!-- Navbar Utama -->
-  <header class="sticky top-0 z-50 bg-white/95 dark:bg-olympus-950/95 backdrop-blur-md border-b border-slate-200 dark:border-blue-400/25 shadow-sm dark:shadow-none transition-colors">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-      <!-- Logo Badge -->
-      <a href="#top" class="flex items-center gap-2 shrink-0 group">
+  <script id="jsonLdSchema" type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      "name": "DEWATHEMES GAMES — HTML5 Game Hub",
+      "description": "Portal game HTML5 gratis dengan pemuatan cepat dan dukungan PWA."
+    }
+  </script>
+</head>
+<body class="font-sans antialiased overflow-x-hidden selection:bg-gold-400 selection:text-royal-950 min-h-screen flex flex-col">
+
+  <!-- ==================== PWA INSTALL POP-UP BANNER ==================== -->
+  <div id="pwaTopPopup" class="hidden sticky top-0 z-[60] bg-gradient-to-r from-royal-900 via-royal-700 to-royal-900 text-white border-b border-gold-400/40 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 py-2 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-8 h-8 rounded-lg bg-gold-400/20 text-gold-400 flex items-center justify-center shrink-0">
+          <i class="uil uil-download-alt text-lg"></i>
+        </div>
+        <div class="min-w-0">
+          <p class="text-xs sm:text-sm font-bold leading-tight truncate">Install DEWATHEMES App</p>
+          <p class="text-[11px] text-blue-200 leading-tight truncate">Mainkan game HTML5 lebih cepat langsung dari layar utama.</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="pwaPopupInstallBtn" class="btn-gold px-3.5 py-1 rounded-full text-xs font-bold">Install</button>
+        <button id="pwaPopupCloseBtn" class="w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition" title="Tutup">
+          <i class="uil uil-times text-base"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== STICKY NAVBAR ==================== -->
+  <header class="sticky top-0 z-50 bg-royal-950/85 backdrop-blur-md border-b border-blue-400/25 shadow-xl">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <!-- Brand Logo -->
+      <a href="#home" onclick="closeGameDetail(true); filterCategory('All')" class="flex items-center gap-2.5 shrink-0 group">
         <img
-          src="./assets/logo.webp"
+          src="https://i.ibb.co.com/9kvjD4SJ/logode.webp"
           alt="DEWATHEMES GAMES"
-          class="h-10 sm:h-11 w-auto max-w-[190px] object-contain"
-          decoding="async"
+          loading="eager"
+          decoding="sync"
+          class="h-10 sm:h-11 w-auto object-contain bg-transparent drop-shadow-[0_2px_8px_rgba(255,215,0,0.4)] transition-transform group-hover:scale-105"
+          onerror="this.style.display='none'; document.getElementById('nav-logo-fallback').classList.remove('hidden');"
         />
+        <div id="nav-logo-fallback" class="hidden flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-gold-300 via-gold-400 to-gold-600 flex items-center justify-center shadow-gold-glow border-2 border-white/60 transition-transform group-hover:scale-105">
+            <i class="uil uil-bolt text-royal-950 text-2xl font-bold"></i>
+          </div>
+          <div class="leading-none">
+            <div class="font-display font-bold text-lg sm:text-xl text-white tracking-wide drop-shadow">DEWATHEMES</div>
+            <div class="text-[10px] font-bold tracking-[0.25em] text-gold-400 uppercase -mt-0.5">★ GAMES ★</div>
+          </div>
+        </div>
       </a>
 
-      <!-- Menu Navigasi Desktop -->
-      <nav class="hidden md:flex items-center gap-6 text-xs lg:text-sm font-bold text-slate-700 dark:text-blue-100">
-        <a href="#top" class="text-olympus-800 dark:text-white border-b-2 border-gold-500 dark:border-gold-400 pb-0.5 flex items-center gap-1">
-          <i class="uil uil-home text-gold-500 dark:text-gold-400"></i> Home
+      <!-- Desktop Menu -->
+      <nav class="hidden md:flex items-center gap-5 lg:gap-7 text-sm font-semibold text-blue-50">
+        <a href="#home" onclick="closeGameDetail(true); filterCategory('All')" class="flex items-center gap-1.5 hover:text-gold-400 transition border-b-2 border-gold-400 pb-0.5">
+          <i class="uil uil-estate text-base text-gold-400"></i> Home
         </a>
-        <a href="#categories" class="hover:text-olympus-700 dark:hover:text-gold-300 transition flex items-center gap-1">
-          Categories <i class="uil uil-angle-down"></i>
-        </a>
-        <a href="#new-games" class="hover:text-olympus-700 dark:hover:text-gold-300 transition">New Games</a>
-        <a href="#popular-games" class="hover:text-olympus-700 dark:hover:text-gold-300 transition">Popular</a>
-        <a href="#trending-games" class="hover:text-olympus-700 dark:hover:text-gold-300 transition">Trending</a>
-        <button id="navFavBtn" type="button" class="hover:text-olympus-700 dark:hover:text-gold-300 transition flex items-center gap-1">
-          Favorites <span id="favCount" class="px-1.5 py-0.5 rounded-full bg-rose-500 text-white text-[10px]">0</span>
+        <div class="relative group">
+          <button class="flex items-center gap-1 hover:text-gold-400 transition py-2">
+            Categories <i class="uil uil-angle-down text-base"></i>
+          </button>
+          <div class="absolute left-0 top-full w-48 pt-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
+            <div class="bg-royal-900 border border-blue-400/30 rounded-2xl p-2 shadow-2xl space-y-1">
+              <button onclick="closeGameDetail(false); filterCategory('New')" class="w-full text-left px-3 py-2 rounded-xl hover:bg-royal-700/80 text-xs font-semibold flex items-center gap-2"><i class="uil uil-fire text-amber-400"></i> New Games</button>
+              <button onclick="closeGameDetail(false); filterCategory('Adventure')" class="w-full text-left px-3 py-2 rounded-xl hover:bg-royal-700/80 text-xs font-semibold flex items-center gap-2"><i class="uil uil-compass text-emerald-400"></i> Adventure</button>
+              <button onclick="closeGameDetail(false); filterCategory('Action')" class="w-full text-left px-3 py-2 rounded-xl hover:bg-royal-700/80 text-xs font-semibold flex items-center gap-2"><i class="uil uil-crosshair text-rose-400"></i> Action</button>
+              <button onclick="closeGameDetail(false); filterCategory('Casual')" class="w-full text-left px-3 py-2 rounded-xl hover:bg-royal-700/80 text-xs font-semibold flex items-center gap-2"><i class="uil uil-smile text-sky-400"></i> Casual</button>
+              <button onclick="closeGameDetail(false); filterCategory('Logical')" class="w-full text-left px-3 py-2 rounded-xl hover:bg-royal-700/80 text-xs font-semibold flex items-center gap-2"><i class="uil uil-brain text-purple-400"></i> Logical</button>
+              <button onclick="closeGameDetail(false); filterCategory('Puzzle')" class="w-full text-left px-3 py-2 rounded-xl hover:bg-royal-700/80 text-xs font-semibold flex items-center gap-2"><i class="uil uil-puzzle-piece text-yellow-400"></i> Puzzle</button>
+              <button onclick="closeGameDetail(false); filterCategory('Shooter')" class="w-full text-left px-3 py-2 rounded-xl hover:bg-royal-700/80 text-xs font-semibold flex items-center gap-2"><i class="uil uil-rocket text-orange-400"></i> Shooter</button>
+            </div>
+          </div>
+        </div>
+        <button onclick="closeGameDetail(false); filterCategory('New')" class="hover:text-gold-400 transition">New Games</button>
+        <button onclick="closeGameDetail(false); filterCategory('Popular')" class="hover:text-gold-400 transition">Popular</button>
+        <button onclick="closeGameDetail(false); filterCategory('Favorites')" class="flex items-center gap-1.5 hover:text-gold-400 transition">
+          Favorites
+          <span id="nav-fav-count" class="px-1.5 py-0.5 text-[10px] rounded-full bg-rose-500 text-white font-bold">0</span>
         </button>
       </nav>
 
-      <!-- Kontrol Kanan: Search & Theme Switch -->
-      <div class="flex items-center gap-2.5 shrink-0">
-        <button id="focusSearchBtn" type="button" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-700 dark:bg-olympus-800 dark:hover:bg-olympus-700 dark:border-blue-400/35 dark:text-white flex items-center justify-center transition" title="Cari Game" aria-label="Cari Game">
-          <i class="uil uil-search"></i>
+      <!-- Right Controls: Search + Theme Pill Switch -->
+      <div class="flex items-center gap-2.5">
+        <button onclick="closeGameDetail(false); document.getElementById('search-input').focus(); document.getElementById('search-section').scrollIntoView({behavior:'smooth'});" title="Cari Game" class="w-9 h-9 rounded-full bg-royal-800/90 border border-blue-400/30 flex items-center justify-center text-white hover:text-gold-400 hover:bg-royal-700 transition">
+          <i class="uil uil-search text-lg"></i>
         </button>
-        <button id="themeSwitch" type="button" class="w-14 h-8 rounded-full bg-slate-200 dark:bg-olympus-800 border border-slate-300 dark:border-gold-400/50 p-1 flex items-center justify-between transition relative" title="Ganti Tema" aria-label="Ganti Tema">
-          <span class="w-6 h-6 rounded-full bg-gold-400 text-olympus-950 flex items-center justify-center text-xs transition-transform" id="themeKnob">
-            <i class="uil uil-sun"></i>
-          </span>
-          <i class="uil uil-moon text-slate-500 dark:text-blue-200 text-xs pr-1"></i>
+        <!-- Toggle Switch Pill (Light / Dark) -->
+        <button onclick="toggleTheme()" id="theme-btn" title="Ganti Tema" class="flex items-center gap-1.5 bg-royal-900 border-2 border-blue-400/40 rounded-full p-1 transition hover:border-gold-400">
+          <span id="theme-pill-light" class="w-6 h-6 rounded-full flex items-center justify-center text-xs text-blue-300 transition"><i class="uil uil-sun"></i></span>
+          <span id="theme-pill-dark" class="w-6 h-6 rounded-full bg-gold-400 text-royal-950 flex items-center justify-center text-xs font-bold shadow transition"><i class="uil uil-moon"></i></span>
         </button>
       </div>
     </div>
   </header>
 
-  <main id="top" class="flex-1">
-    <!-- HERO SECTION (Hanya Background & Tombol Start Playing) -->
-    <section class="hero-banner w-full flex items-end justify-center">
-      <!-- Gambar Background Hero (Gunakan direct link gambar dari ImgBB jika halaman viewer tidak ter-render) -->
+  <!-- ==================== HERO SECTION (OLYMPUS ZEUS STYLE) ==================== -->
+  <section id="home" class="relative overflow-hidden bg-gradient-to-b from-[#0b3ea8] via-[#1256d8] to-[#082875] flex items-center">
+    <!-- Background Hero Image -->
+    <div class="absolute inset-0 block z-0">
       <img
-        src="./assets/logo%20hero.gif"
-        alt="DEWATHEMES Hero Background"
-        class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none"
+        src="https://i.ibb.co.com/Xf7n4yLL/logo-hero.webp"
+        alt="Hero Background DEWATHEMES GAMES"
+        loading="eager"
+        decoding="sync"
+        class="w-full h-full object-cover object-center opacity-85"
         onerror="this.style.display='none'"
       />
+    </div>
+    <!-- Gradient Overlay for text readability -->
+    <div class="absolute inset-0 bg-gradient-to-b from-[#041d5e]/75 via-[#0b3ea8]/55 to-[#062169]/90 pointer-events-none z-0"></div>
 
-      <!-- Overlay gradien tipis agar tombol & search bar tetap kontras -->
-      <div class="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-olympus-900/90 pointer-events-none"></div>
-
-      <div class="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pb-14 pt-12 flex justify-center">
-        <a href="#popular-games" class="btn-gold inline-flex items-center gap-2 px-8 py-3.5 rounded-full font-extrabold text-sm sm:text-base shadow-2xl">
-          <i class="uil uil-play text-lg"></i> Start Playing
-        </a>
-      </div>
-    </section>
-
-    <!-- Floating Search Bar -->
-    <div class="relative z-20 max-w-2xl mx-auto px-4 -mt-7">
-      <form id="searchForm" class="flex items-center gap-2 bg-white/95 dark:bg-olympus-950/95 backdrop-blur-md border-2 border-blue-200 dark:border-blue-400/70 focus-within:border-gold-500 dark:focus-within:border-gold-400 focus-within:ring-4 focus-within:ring-gold-400/20 rounded-full p-1.5 shadow-xl dark:shadow-2xl transition">
-        <span class="w-9 h-9 rounded-full bg-slate-100 text-slate-600 dark:bg-olympus-800/80 dark:text-blue-200 flex items-center justify-center shrink-0">
-          <i class="uil uil-search text-base"></i>
-        </span>
-        <input
-          id="searchInput"
-          type="search"
-          placeholder="Cari game favoritmu (contoh: Puzzle, Racing)..."
-          class="flex-1 min-w-0 bg-transparent text-slate-900 placeholder-slate-400 dark:text-white dark:placeholder-blue-200/70 text-xs sm:text-sm focus:outline-none py-1.5"
-        />
-        <button
-          id="clearSearchBtn"
-          type="button"
-          class="hidden w-7 h-7 rounded-full bg-slate-200 hover:bg-slate-300 text-slate-600 dark:bg-olympus-800 dark:hover:bg-olympus-700 dark:text-blue-200 dark:hover:text-white items-center justify-center transition shrink-0"
-          title="Hapus pencarian"
-          aria-label="Hapus pencarian"
-        >
-          <i class="uil uil-times text-sm"></i>
-        </button>
-        <button type="submit" class="btn-gold px-5 sm:px-6 py-2 rounded-full text-xs sm:text-sm font-extrabold shrink-0">
-          Search
-        </button>
-      </form>
+    <!-- Ambient Glow Effects -->
+    <div class="absolute inset-0 pointer-events-none overflow-hidden z-0">
+      <div class="lightning-glow absolute -top-20 -right-10 w-[520px] h-[520px] rounded-full bg-sky-400/25 blur-3xl"></div>
+      <div class="lightning-glow absolute top-10 left-10 w-[340px] h-[340px] rounded-full bg-gold-400/15 blur-3xl"></div>
     </div>
 
-    <!-- Bar Kategori Ikonik (9 Kategori) -->
-    <section id="categories" class="max-w-7xl mx-auto px-4 sm:px-6 mt-5">
-      <div class="category-bar rounded-2xl px-3 sm:px-5 py-3">
-        <div id="categoryList" class="flex items-center justify-between gap-2 overflow-x-auto no-scrollbar">
-          <!-- Dirender oleh JS -->
+    <!-- Centered Hero Content -->
+    <div class="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-16 sm:pt-12 sm:pb-20 flex flex-col items-center text-center gap-5 sm:gap-7">
+      <!-- Centered Compact Hero Logo & Buttons -->
+      <div class="flex flex-col items-center space-y-3">
+        <h1 class="flex justify-center select-none">
+          <img
+            src="https://i.ibb.co.com/9kvjD4SJ/logode.webp"
+            alt="DEWATHEMES GAMES"
+            loading="eager"
+            decoding="sync"
+            class="w-36 sm:w-52 lg:w-60 h-auto object-contain drop-shadow-[0_8px_20px_rgba(0,0,0,0.55)]"
+          />
+        </h1>
+
+        <div class="flex flex-wrap items-center justify-center gap-2.5">
+          <a href="#games-container" class="btn-gold px-5 py-2 sm:px-6 sm:py-2 rounded-full font-display font-bold text-xs sm:text-sm inline-flex items-center gap-1.5">
+            <i class="uis uis-play text-sm sm:text-base"></i> Start Playing
+          </a>
+          <button onclick="openRandomGame()" class="px-4 py-2 sm:px-5 sm:py-2 rounded-full bg-white/15 hover:bg-white/25 border border-white/30 backdrop-blur-sm text-white font-semibold text-xs sm:text-sm inline-flex items-center gap-1.5 transition">
+            <i class="uil uil-dice-five text-sm sm:text-base text-gold-400"></i> Random
+          </button>
         </div>
       </div>
-    </section>
 
-    <!-- 1. POPULAR GAMES: Grid 3 Kolom (6 Game) -->
-    <section id="popular-games" class="max-w-7xl mx-auto px-3 sm:px-6 mt-8">
-      <div class="flex items-center justify-between mb-4">
-        <h2 class="text-lg sm:text-xl font-black tracking-tight flex items-center gap-2 text-slate-900 dark:text-white">
-          <span class="text-gold-500 dark:text-gold-400 text-xl">★</span> Popular Games
-        </h2>
-        <button type="button" data-view-all="ALL" class="view-all-btn text-xs font-extrabold text-olympus-700 hover:text-gold-600 dark:text-gold-300 dark:hover:text-gold-400 flex items-center gap-1 transition">
-          View All <i class="uil uil-arrow-right text-sm"></i>
+      <!-- 5 Random Featured Games Showcase in Hero -->
+      <div class="w-full max-w-3xl mx-auto">
+        <div id="hero-featured-grid" class="grid grid-cols-5 gap-1.5 sm:gap-2.5 md:gap-3"></div>
+      </div>
+    </div>
+
+    <!-- Wave Divider -->
+    <div class="absolute bottom-0 inset-x-0 pointer-events-none leading-none z-10">
+      <svg viewBox="0 0 1440 50" fill="none" class="w-full h-8 sm:h-12" preserveAspectRatio="none">
+        <path d="M0 25C360 55 1080 -5 1440 25V50H0V25Z" fill="var(--bg-main)" />
+      </svg>
+    </div>
+  </section>
+
+  <!-- ==================== MAIN CATALOG CONTAINER ==================== -->
+  <main id="games-container" class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 space-y-8 -mt-6 relative z-20">
+    <!-- Floating Search Bar -->
+    <div id="search-section" class="max-w-2xl mx-auto">
+      <div class="flex items-center gap-2 bg-royal-950/95 border-2 border-blue-400/60 focus-within:border-gold-400 rounded-full p-1.5 pl-4 shadow-2xl transition">
+        <i class="uil uil-search text-blue-200 text-xl"></i>
+        <input
+          id="search-input"
+          type="search"
+          oninput="handleSearch(this.value)"
+          placeholder="Search for games..."
+          class="flex-1 bg-transparent text-white placeholder-blue-200/70 text-sm sm:text-base focus:outline-none py-1.5"
+        />
+        <button onclick="handleSearch(document.getElementById('search-input').value)" class="btn-gold px-6 py-2 rounded-full text-xs sm:text-sm font-bold shrink-0">
+          Search
         </button>
       </div>
-      <div id="popularGrid" class="grid grid-cols-3 gap-2 sm:gap-4">
-        <!-- Dirender oleh JS (Grid 3 Kolom, 6 Game) -->
-      </div>
-    </section>
+    </div>
 
-    <!-- 2. GAME PILIHAN: 20 game, 5 baris, slider horizontal -->
-    <section id="new-games" class="max-w-7xl mx-auto px-3 sm:px-6 mt-10">
-      <div class="flex items-center justify-between mb-4">
-        <h2 class="text-lg sm:text-xl font-black tracking-tight flex items-center gap-2 text-slate-900 dark:text-white">
-          <span class="text-orange-500 dark:text-orange-400 text-xl">🔥</span> Game Pilihan
-        </h2>
-        <div class="flex items-center gap-2">
-          <div class="slider-nav flex items-center gap-1" data-target="newGrid">
-            <button type="button" class="slide-prev w-8 h-8 rounded-full bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 dark:bg-olympus-800 dark:hover:bg-olympus-700 dark:border-blue-400/40 dark:text-white flex items-center justify-center transition shadow-sm" aria-label="Geser Kiri">
-              <i class="uil uil-angle-left-b"></i>
-            </button>
-            <button type="button" class="slide-next w-8 h-8 rounded-full bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 dark:bg-olympus-800 dark:hover:bg-olympus-700 dark:border-blue-400/40 dark:text-white flex items-center justify-center transition shadow-sm" aria-label="Geser Kanan">
-              <i class="uil uil-angle-right-b"></i>
-            </button>
-          </div>
+    <!-- Category Icon Bar -->
+    <div class="bg-gradient-to-r from-royal-800 via-royal-700 to-royal-800 border-2 border-blue-400/35 rounded-3xl p-2.5 sm:p-3 shadow-card-glow">
+      <div id="category-bar" class="flex items-center justify-between gap-2 overflow-x-auto no-scrollbar pb-0.5">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+
+    <!-- Home Curated Sections -->
+    <div id="curated-sections" class="space-y-10">
+      <!-- Popular Games Row (Mobile 4 kolom grid, 8 game) -->
+      <section class="space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 class="font-display font-bold text-xl sm:text-2xl flex items-center gap-2">
+            <i class="uis uis-star text-gold-400 text-2xl drop-shadow"></i>
+            <span>Popular Games</span>
+          </h2>
+          <button onclick="filterCategory('Popular')" class="text-xs sm:text-sm font-bold text-gold-400 hover:text-gold-300 inline-flex items-center gap-1 transition">
+            View All <i class="uil uil-arrow-right text-base"></i>
+          </button>
         </div>
-      </div>
-      <div id="newGrid" class="slider-track no-scrollbar">
-        <!-- Dirender oleh JS (20 game, 5 baris, geser horizontal) -->
-      </div>
-    </section>
+        <div id="popular-grid" class="grid grid-cols-4 sm:grid-cols-4 md:grid-cols-4 lg:grid-cols-8 gap-2 sm:gap-3.5"></div>
+      </section>
 
-    <!-- 3. TRENDING GAMES: Gaya List 10 Kartu -->
-    <section id="trending-games" class="max-w-7xl mx-auto px-3 sm:px-6 mt-10">
-      <div class="flex items-center justify-between mb-4">
-        <h2 class="text-lg sm:text-xl font-black tracking-tight flex items-center gap-2 text-slate-900 dark:text-white">
-          <span class="text-rose-500 dark:text-rose-400 text-xl">📈</span> Trending Games
+      <!-- New Games Row (16 game: horizontal scroll 4 baris / geser samping & 4 kolom ke bawah) -->
+      <section class="space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 class="font-display font-bold text-xl sm:text-2xl flex items-center gap-2">
+            <i class="uil uil-fire text-amber-400 text-2xl drop-shadow"></i>
+            <span>New Games</span>
+          </h2>
+          <button onclick="filterCategory('New')" class="text-xs sm:text-sm font-bold text-gold-400 hover:text-gold-300 inline-flex items-center gap-1 transition">
+            View All <i class="uil uil-arrow-right text-base"></i>
+          </button>
+        </div>
+        <div class="overflow-x-auto no-scrollbar pb-2 -mx-1 px-1">
+          <div id="new-grid" class="grid grid-rows-4 grid-flow-col auto-cols-[minmax(88px,23%)] sm:auto-cols-[minmax(130px,23%)] lg:grid-rows-none lg:grid-flow-row lg:grid-cols-4 gap-2 sm:gap-3.5"></div>
+        </div>
+      </section>
+
+      <!-- Trending Games (Gaya List, 5 game) -->
+      <section class="space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 class="font-display font-bold text-xl sm:text-2xl flex items-center gap-2">
+            <i class="uil uil-chart-line text-emerald-400 text-2xl drop-shadow"></i>
+            <span>Trending Games</span>
+          </h2>
+          <button onclick="filterCategory('Popular')" class="text-xs sm:text-sm font-bold text-gold-400 hover:text-gold-300 inline-flex items-center gap-1 transition">
+            View All <i class="uil uil-arrow-right text-base"></i>
+          </button>
+        </div>
+        <div id="trending-list" class="flex flex-col gap-2.5"></div>
+      </section>
+
+      <!-- Game Pilihan (20 game, grid 5 kolom bisa digeser) -->
+      <section class="space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 class="font-display font-bold text-xl sm:text-2xl flex items-center gap-2">
+            <i class="uil uil-award text-sky-400 text-2xl drop-shadow"></i>
+            <span>Game Pilihan</span>
+          </h2>
+          <button onclick="filterCategory('All')" class="text-xs sm:text-sm font-bold text-gold-400 hover:text-gold-300 inline-flex items-center gap-1 transition">
+            View All <i class="uil uil-arrow-right text-base"></i>
+          </button>
+        </div>
+        <div class="overflow-x-auto no-scrollbar pb-2 -mx-1 px-1">
+          <div id="featured-grid" class="grid grid-rows-4 grid-flow-col auto-cols-[minmax(76px,18.5%)] sm:auto-cols-[minmax(120px,18.5%)] lg:grid-cols-5 lg:grid-rows-none lg:grid-flow-row gap-2 sm:gap-3.5"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Full Catalog / Filtered Section -->
+    <section id="all-games-section" class="space-y-4">
+      <div class="flex items-center justify-between gap-3">
+        <h2 id="section-title" class="font-display font-bold text-xl sm:text-2xl flex items-center gap-2">
+          <i class="uil uil-apps text-gold-400"></i>
+          <span>All Games</span>
         </h2>
+        <span id="games-count-badge" class="text-xs font-bold px-3 py-1 rounded-full bg-royal-800 border border-blue-400/30 text-blue-50">0 Games</span>
       </div>
-      <div id="trendingList" class="flex flex-col gap-3">
-        <!-- Dirender oleh JS (List 10 Kartu) -->
+
+      <!-- Games Grid (All Games 4 Kolom Grid) -->
+      <div id="games-grid" class="grid grid-cols-4 sm:grid-cols-4 md:grid-cols-4 lg:grid-cols-4 gap-2 sm:gap-4">
+        <!-- Populated by JS -->
       </div>
     </section>
 
-    <!-- 4. SEMUA GAME: Grid 4 Kolom (122 Game) -->
-    <section id="all-games" class="max-w-7xl mx-auto px-3 sm:px-6 mt-10 mb-14">
-      <div class="flex items-center justify-between mb-4">
-        <h2 class="text-lg sm:text-xl font-black tracking-tight flex items-center gap-2 text-slate-900 dark:text-white">
-          <span class="text-sky-500 dark:text-sky-400 text-xl">🎮</span> Semua Game
-        </h2>
-        <span id="allGamesCount" class="text-xs font-bold text-slate-500 dark:text-blue-200"></span>
-      </div>
-      <div id="allGamesGrid" class="grid grid-cols-4 gap-1.5 sm:gap-4">
-        <!-- Dirender oleh JS (Grid 4 Kolom, 122 Game) -->
-      </div>
-    </section>
-
-    <!-- State Kosong saat pencarian tidak ditemukan -->
-    <div id="emptyState" class="hidden max-w-md mx-auto text-center py-12 px-4 mb-10 rounded-2xl bg-white border border-slate-200 shadow-sm dark:bg-olympus-900 dark:border-blue-400/30">
-      <i class="uil uil-search-alt text-4xl text-gold-500 dark:text-gold-400"></i>
-      <p class="font-bold text-slate-900 dark:text-white mt-2">Game tidak ditemukan</p>
-      <p class="text-xs text-slate-500 dark:text-blue-200 mt-1">Coba kata kunci lain atau klik All Games.</p>
-      <button id="resetBtn" type="button" class="btn-gold mt-4 px-5 py-2 rounded-full text-xs font-extrabold">Reset Filter</button>
+    <!-- Empty State -->
+    <div id="empty-state" class="hidden text-center py-16 bg-royal-900/60 border-2 border-dashed border-blue-400/30 rounded-3xl">
+      <i class="uil uil-frown text-5xl text-gold-400/80 mb-3 block"></i>
+      <h3 class="font-display font-bold text-xl text-white">Game Tidak Ditemukan</h3>
+      <p class="text-sm text-blue-200 mt-1">Coba kata kunci lain atau kembali ke kategori semua game.</p>
+      <button onclick="filterCategory('All'); document.getElementById('search-input').value='';" class="btn-gold mt-5 px-6 py-2.5 rounded-full text-sm font-bold">
+        Tampilkan Semua Game
+      </button>
     </div>
   </main>
 
-  <!-- Toast Notifikasi -->
-  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[100] hidden px-5 py-2.5 rounded-full bg-olympus-950 border border-gold-400 text-gold-300 text-xs font-bold shadow-2xl"></div>
+  <!-- ==================== GAME DETAIL PAGE (STANDALONE VIEW) ==================== -->
+  <section id="game-detail-view" class="hidden flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+    <!-- Breadcrumb & Back -->
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <button onclick="closeGameDetail(true)" class="px-4 py-2 rounded-full bg-royal-800 hover:bg-royal-700 border border-blue-400/30 text-white text-sm font-semibold inline-flex items-center gap-2 transition">
+        <i class="uil uil-arrow-left text-lg text-gold-400"></i> Kembali ke Portal
+      </button>
+      <div class="text-xs text-blue-200 flex items-center gap-1.5">
+        <span>Home</span>
+        <i class="uil uil-angle-right"></i>
+        <span id="detail-breadcrumb-cat" class="text-gold-400 font-semibold">Category</span>
+        <i class="uil uil-angle-right"></i>
+        <span id="detail-breadcrumb-title" class="text-white font-semibold truncate max-w-[180px]">Game</span>
+      </div>
+    </div>
 
-  <!-- Footer -->
-  <footer class="bg-white dark:bg-olympus-950 border-t-2 border-slate-200 dark:border-gold-400/60 mt-auto transition-colors">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-8">
-      <div class="flex flex-col md:flex-row items-center md:items-start justify-between gap-6">
-        <!-- Logo Footer -->
-        <div class="text-center md:text-left">
-          <div class="inline-flex flex-col items-center px-3 py-1 rounded-lg bg-gradient-to-b from-olympus-700 to-olympus-950 border-2 border-gold-400 leading-none">
-            <span class="font-display font-bold text-sm text-white">DEWATHEMES</span>
-            <span class="font-display font-bold text-[9px] text-gold-400 tracking-[0.22em]">★ GAMES ★</span>
-          </div>
-          <p class="text-xs text-slate-500 dark:text-blue-200/80 mt-2 font-medium">Play. Explore. Enjoy.</p>
-        </div>
-
-        <!-- Links -->
-        <div class="grid grid-cols-2 gap-x-12 gap-y-2 text-xs font-semibold text-slate-600 dark:text-blue-100 text-center md:text-left">
-          <a href="#top" class="hover:text-olympus-700 dark:hover:text-gold-300 transition">About Us</a>
-          <a href="#top" class="hover:text-olympus-700 dark:hover:text-gold-300 transition">Disclaimer</a>
-          <a href="#top" class="hover:text-olympus-700 dark:hover:text-gold-300 transition">Contact</a>
-          <a href="#top" class="hover:text-olympus-700 dark:hover:text-gold-300 transition">DMCA</a>
-          <a href="#top" class="hover:text-olympus-700 dark:hover:text-gold-300 transition">Privacy Policy</a>
-          <a href="#top" class="hover:text-olympus-700 dark:hover:text-gold-300 transition">Terms of Service</a>
-        </div>
-
-        <!-- Social Icons -->
-        <div class="text-center md:text-right">
-          <p class="text-xs font-bold text-slate-700 dark:text-blue-100 mb-2">Follow Us:</p>
-          <div class="flex items-center justify-center md:justify-end gap-2">
-            <a href="#" class="w-8 h-8 rounded-full bg-slate-100 text-slate-700 hover:bg-gold-400 hover:text-olympus-950 dark:bg-olympus-700 dark:text-white flex items-center justify-center transition" aria-label="Facebook"><i class="uil uil-facebook-f"></i></a>
-            <a href="#" class="w-8 h-8 rounded-full bg-slate-100 text-slate-700 hover:bg-gold-400 hover:text-olympus-950 dark:bg-olympus-700 dark:text-white flex items-center justify-center transition" aria-label="YouTube"><i class="uil uil-youtube"></i></a>
-            <a href="#" class="w-8 h-8 rounded-full bg-slate-100 text-slate-700 hover:bg-gold-400 hover:text-olympus-950 dark:bg-olympus-700 dark:text-white flex items-center justify-center transition" aria-label="Twitter"><i class="uil uil-twitter"></i></a>
-            <a href="#" class="w-8 h-8 rounded-full bg-slate-100 text-slate-700 hover:bg-gold-400 hover:text-olympus-950 dark:bg-olympus-700 dark:text-white flex items-center justify-center transition" aria-label="Discord"><i class="uil uil-discord"></i></a>
-          </div>
-        </div>
+    <!-- Pure Game Embed Player -->
+    <div class="bg-royal-900 border-2 border-blue-400/30 rounded-3xl overflow-hidden shadow-2xl">
+      <div id="iframe-wrapper" class="relative w-full aspect-video min-h-[340px] sm:min-h-[480px] bg-black">
+        <iframe
+          id="detail-iframe"
+          src=""
+          class="w-full h-full border-0"
+          allow="fullscreen; autoplay; gamepad"
+          sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
+          loading="eager"
+        ></iframe>
       </div>
 
-      <div class="mt-6 pt-4 border-t border-slate-200 dark:border-gold-400/30 text-center text-[11px] text-slate-500 dark:text-blue-200/75">
-        © 2026 <strong class="text-slate-900 dark:text-white">DEWATHEMES Games</strong>. All rights reserved.
+      <!-- Player Control Bar -->
+      <div class="px-4 sm:px-6 py-3.5 bg-royal-950/95 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <img id="detail-thumb" src="" alt="" class="w-11 h-11 rounded-xl object-cover border border-white/20 shrink-0" onerror="this.src='https://placehold.co/100x100/0a2f8f/ffd700?text=GAME'" />
+          <div class="min-w-0">
+            <h1 id="detail-title" class="font-display font-bold text-lg sm:text-2xl text-white truncate">Judul Game</h1>
+            <span id="detail-cat" class="text-xs font-semibold text-gold-400">Category Game</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="switchServerBtn" onclick="switchEmbedServer()" title="Ganti Server CDN" class="px-3 h-10 rounded-xl bg-white/10 hover:bg-white/20 flex items-center gap-1.5 text-xs font-bold text-white transition">
+            <i class="uil uil-server text-gold-400 text-base"></i>
+            <span class="hidden sm:inline">Server</span>
+            <span id="serverIndexText">1/2</span>
+          </button>
+          <button onclick="document.getElementById('detail-iframe').src = document.getElementById('detail-iframe').src" title="Reload Game" class="w-10 h-10 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition">
+            <i class="uil uil-redo text-lg"></i>
+          </button>
+          <button id="detail-fav-btn" onclick="toggleCurrentGameFav()" title="Favorit" class="w-10 h-10 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition">
+            <i class="uil uil-heart text-lg"></i>
+          </button>
+          <button onclick="shareGame(currentGame?.title || '')" title="Bagikan Game" class="w-10 h-10 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition">
+            <i class="uil uil-share-alt text-lg"></i>
+          </button>
+          <button onclick="toggleFullscreen()" title="Layar Penuh" class="w-10 h-10 rounded-xl bg-gold-400 hover:bg-gold-300 flex items-center justify-center text-royal-950 font-bold transition">
+            <i class="uil uil-expand-arrows-alt text-lg"></i>
+          </button>
+        </div>
       </div>
+    </div>
+
+    <!-- Editorial & Nested Comments Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <article class="lg:col-span-7 bg-royal-900/90 border border-blue-400/25 rounded-3xl p-5 sm:p-7 space-y-5 h-fit">
+        <div class="flex items-center gap-2 text-gold-400 font-display font-bold text-lg border-b border-white/10 pb-3">
+          <i class="uil uil-book-open text-xl"></i> Editorial & Panduan Bermain
+        </div>
+        <div id="detail-editorial-content" class="space-y-4 text-sm text-blue-100/90 leading-relaxed"></div>
+      </article>
+
+      <aside class="lg:col-span-5 bg-royal-900/90 border border-blue-400/25 rounded-3xl p-5 sm:p-6 flex flex-col space-y-4">
+        <div class="flex items-center justify-between border-b border-white/10 pb-3">
+          <div class="flex items-center gap-2 font-display font-bold text-lg text-white">
+            <i class="uil uil-comment-dots text-gold-400 text-xl"></i> Komentar
+          </div>
+          <span id="comment-count" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-royal-800 text-gold-400">0</span>
+        </div>
+
+        <div id="comments-list" class="space-y-4 max-h-[380px] overflow-y-auto pr-1"></div>
+
+        <div id="reply-banner" class="hidden flex items-center justify-between px-3 py-1.5 rounded-xl bg-royal-800 text-xs text-blue-200">
+          <span>Membalas <strong id="reply-target-name" class="text-gold-400">@user</strong></span>
+          <button onclick="cancelReply()" class="hover:text-white"><i class="uil uil-times"></i></button>
+        </div>
+
+        <div id="emoji-picker" class="hidden bg-royal-950 border border-white/15 rounded-2xl p-2.5 grid grid-cols-8 gap-1 text-xl emoji-font max-h-36 overflow-y-auto"></div>
+
+        <form onsubmit="submitComment(event)" class="space-y-2 pt-2 border-t border-white/10">
+          <input
+            id="comment-name"
+            type="text"
+            placeholder="Nama kamu (opsional)"
+            class="w-full px-3.5 py-2 rounded-xl bg-royal-950 border border-white/15 focus:border-gold-400 focus:outline-none text-xs text-white placeholder-blue-200/50"
+          />
+          <div class="flex items-center gap-2 bg-royal-950 border border-white/15 focus-within:border-gold-400 rounded-2xl p-1.5 pl-3">
+            <button type="button" onclick="document.getElementById('emoji-picker').classList.toggle('hidden')" class="text-xl hover:scale-110 transition emoji-font" title="Pilih Emoji">😀</button>
+            <input
+              id="comment-input"
+              type="text"
+              required
+              placeholder="Tulis komentar seru..."
+              class="flex-1 bg-transparent text-sm text-white placeholder-blue-200/50 focus:outline-none emoji-font"
+            />
+            <button type="submit" class="btn-gold px-4 py-1.5 rounded-xl text-xs font-bold shrink-0">Kirim</button>
+          </div>
+        </form>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-royal-950 border-t-2 border-blue-500/25 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+      <div class="md:col-span-4 space-y-2 text-center md:text-left">
+        <div class="flex items-center justify-center md:justify-start gap-2.5">
+          <img
+            src="https://i.ibb.co.com/9kvjD4SJ/logode.webp"
+            alt="DEWATHEMES GAMES"
+            class="h-12 w-auto object-contain bg-transparent drop-shadow-[0_2px_10px_rgba(255,215,0,0.3)]"
+            onerror="this.style.display='none'; document.getElementById('footer-logo-fallback').classList.remove('hidden');"
+          />
+          <div id="footer-logo-fallback" class="hidden flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-gold-300 to-gold-600 flex items-center justify-center">
+              <i class="uil uil-bolt text-royal-950 text-xl font-bold"></i>
+            </div>
+            <div class="leading-none">
+              <div class="font-display font-bold text-lg text-white tracking-wide">DEWATHEMES</div>
+              <div class="text-[10px] font-bold tracking-[0.22em] text-gold-400 uppercase">★ GAMES ★</div>
+            </div>
+          </div>
+        </div>
+        <p class="text-xs text-blue-200/80">Play. Explore. Enjoy. Portal game HTML5 gratis tanpa instalasi untuk semua perangkat.</p>
+      </div>
+      <div class="md:col-span-4 flex flex-wrap justify-center gap-x-5 gap-y-2 text-xs font-semibold text-blue-100">
+        <a href="#home" onclick="closeGameDetail(true)" class="hover:text-gold-400 transition">About Us</a>
+        <a href="#home" onclick="closeGameDetail(true)" class="hover:text-gold-400 transition">Contact</a>
+        <a href="#home" onclick="closeGameDetail(true)" class="hover:text-gold-400 transition">Privacy Policy</a>
+        <a href="#home" onclick="closeGameDetail(true)" class="hover:text-gold-400 transition">Disclaimer</a>
+        <a href="#home" onclick="closeGameDetail(true)" class="hover:text-gold-400 transition">DMCA</a>
+        <a href="#home" onclick="closeGameDetail(true)" class="hover:text-gold-400 transition">Terms of Service</a>
+      </div>
+      <div class="md:col-span-4 flex flex-col items-center md:items-end gap-2">
+        <span class="text-xs font-semibold text-blue-200">Follow Us:</span>
+        <div class="flex items-center gap-2.5">
+          <a href="#" class="w-9 h-9 rounded-full bg-royal-700 hover:bg-gold-400 hover:text-royal-950 flex items-center justify-center text-white transition"><i class="uil uil-facebook-f"></i></a>
+          <a href="#" class="w-9 h-9 rounded-full bg-royal-700 hover:bg-gold-400 hover:text-royal-950 flex items-center justify-center text-white transition"><i class="uil uil-youtube"></i></a>
+          <a href="#" class="w-9 h-9 rounded-full bg-royal-700 hover:bg-gold-400 hover:text-royal-950 flex items-center justify-center text-white transition"><i class="uil uil-twitter"></i></a>
+          <a href="#" class="w-9 h-9 rounded-full bg-royal-700 hover:bg-gold-400 hover:text-royal-950 flex items-center justify-center text-white transition"><i class="uil uil-discord"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="border-t border-white/10 py-4 text-center text-xs text-blue-200/70">
+      © 2026 DEWATHEMES Games. All rights reserved.
     </div>
   </footer>
 
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-[70] hidden px-4 py-2.5 rounded-xl bg-royal-800 border border-gold-400/60 text-white text-xs sm:text-sm font-semibold shadow-2xl"></div>
+
+  <!-- ==================== SCRIPT ==================== -->
   <script>
-    // Kategori (9 Kategori)
-    const CATEGORIES = [
-      { id: 'ALL', label: 'All Games', icon: 'semua.webp' },
-      { id: 'Puzzle', label: 'Puzzle', icon: 'puzzle.webp' },
-      { id: 'Racing', label: 'Racing', icon: 'action.webp' },
-      { id: 'Arcade', label: 'Arcade', icon: 'casual.webp' },
-      { id: 'Adventure', label: 'Adventure', icon: 'adventur.webp' },
-      { id: 'Skill', label: 'Skill', icon: 'logical.webp' },
-      { id: 'Cards', label: 'Cards', icon: 'casual.webp' },
-      { id: 'Sports', label: 'Sports', icon: 'action.webp' },
-      { id: 'More', label: 'More', icon: 'New.webp' }
+    // 1. COMPLETE GAME CATALOG
+    const RAW_GAMES = [
+      // New Games
+      { title: "Alien Deadzone", category: "New", thumb: "https://webglfeed.gamelauncher.net/Alien%20Deadzone/thumb.png", url: "https://html5.gamelauncher.net/game/alien-deadzone" },
+      { title: "Tribal Match", category: "New", thumb: "https://feed.gamelauncher.net/Tribal%20Match/thumb.png", url: "https://html5.gamelauncher.net/game/tribal-match" },
+      { title: "Brainrots and Pets", category: "New", thumb: "https://webglfeed.gamelauncher.net/Brainrots%20and%20Pets/thumb.png", url: "https://html5.gamelauncher.net/game/brainrots-and-pets" },
+      { title: "Super Archer", category: "New", thumb: "https://feed.gamelauncher.net/Super%20Archer/thumb.png", url: "https://html5.gamelauncher.net/game/super-archer" },
+      { title: "Trigger Master", category: "New", thumb: "https://feed.gamelauncher.net/Trigger%20Master/thumb.png", url: "https://html5.gamelauncher.net/game/trigger-master" },
+      { title: "Timeless Trimble", category: "New", thumb: "https://feed.gamelauncher.net/Timeless%20Tumble/thumb.png", url: "https://html5.gamelauncher.net/game/timeless-trimble" },
+      { title: "Tiles Puzzle", category: "New", thumb: "https://feed.gamelauncher.net/Tiles%20Puzzle/thumb.png", url: "https://html5.gamelauncher.net/game/tiles-puzzle" },
+      { title: "Stickman Escape", category: "New", thumb: "https://feed.gamelauncher.net/Stickman%20Escape/thumb.png", url: "https://html5.gamelauncher.net/game/stickman-escape" },
+      { title: "Super Hexer", category: "New", thumb: "https://feed.gamelauncher.net/Super%20Hexar/thumb.png", url: "https://html5.gamelauncher.net/game/super-hexer" },
+      { title: "Tap Fun", category: "New", thumb: "https://feed.gamelauncher.net/Tap%20Fun/thumb.png", url: "https://html5.gamelauncher.net/game/tap-fun" },
+      { title: "The Memory Matrix", category: "New", thumb: "https://feed.gamelauncher.net/The%20Memory%20Matrix/thumb.png", url: "https://html5.gamelauncher.net/game/the-memory-matrix" },
+      { title: "Tile Merge", category: "New", thumb: "https://feed.gamelauncher.net/Tile%20Merge/thumb.png", url: "https://html5.gamelauncher.net/game/tile-merge" },
+      { title: "Triangle Merge", category: "New", thumb: "https://feed.gamelauncher.net/Triangle%20Merge/thumb.png", url: "https://html5.gamelauncher.net/game/triangle-merge" },
+      { title: "Tiny Racers", category: "New", thumb: "https://feed.gamelauncher.net/Tiny%20Racers/thumb.png", url: "https://html5.gamelauncher.net/game/tiny-racers" },
+      { title: "Tribal Twist", category: "New", thumb: "https://feed.gamelauncher.net/Tribal%20Twist/thumb.png", url: "https://html5.gamelauncher.net/game/tribal-twist" },
+      { title: "Kabeer - Born to Fight", category: "New", thumb: "https://feed.gamelauncher.net/Kabeer%20-%20Born%20to%20Fight/thumb.png", url: "https://html5.gamelauncher.net/game/kabeer-born-to-fight" },
+      { title: "Stickman Bow Master", category: "New", thumb: "https://feed.gamelauncher.net/Stickman%20Bow%20Master/thumb.png", url: "https://html5.gamelauncher.net/game/stickman-bow-master" },
+      { title: "Street Skater", category: "New", thumb: "https://feed.gamelauncher.net/Street%20Skater/thumb.png", url: "https://html5.gamelauncher.net/game/street-skater" },
+
+      // Adventure Games
+      { title: "Gonist Adventure", category: "Adventure", thumb: "https://feed.gamelauncher.net/Gonist%20Adventure/thumb.png", url: "https://html5.gamelauncher.net/game/gonist-adventure" },
+      { title: "Red Ball Breakout", category: "Adventure", thumb: "https://feed.gamelauncher.net/Red%20Ball%20Breakout/thumb.png", url: "https://html5.gamelauncher.net/game/red-ball-breakout" },
+      { title: "Candy Boy", category: "Adventure", thumb: "https://feed.gamelauncher.net/Candy%20boy/thumb.png", url: "https://html5.gamelauncher.net/game/candy-boy" },
+      { title: "Snowland Adventure", category: "Adventure", thumb: "https://feed.gamelauncher.net/Snowland%20Adventure/thumb.png", url: "https://html5.gamelauncher.net/game/snowland-adventure" },
+      { title: "Heroes Rush Adventure", category: "Adventure", thumb: "https://feed.gamelauncher.net/Heroes%20Rush%20Adventure/thumb.png", url: "https://html5.gamelauncher.net/game/heroes-rush-adventure" },
+      { title: "Shaolins Path", category: "Adventure", thumb: "https://feed.gamelauncher.net/Shaolins%20Path/thumb.png", url: "https://html5.gamelauncher.net/game/shaolins-path" },
+      { title: "Adventure of Tommy", category: "Adventure", thumb: "https://feed.gamelauncher.net/Advanture%20Of%20Tommy/thumb.png", url: "https://html5.gamelauncher.net/game/adventure-of-tommy" },
+      { title: "Moo Harbor", category: "Adventure", thumb: "https://feed.gamelauncher.net/Moo%20Harbor/thumb.png", url: "https://html5.gamelauncher.net/game/moo-harbor" },
+      { title: "Lily Adventure", category: "Adventure", thumb: "https://feed.gamelauncher.net/Lily%20Adventure/thumb.png", url: "https://html5.gamelauncher.net/game/lily-adventure" },
+      { title: "Shadow Quest", category: "Adventure", thumb: "https://feed.gamelauncher.net/Shadow%20Quest/thumb.png", url: "https://html5.gamelauncher.net/game/shadow-quest" },
+      { title: "Buddy Rescue", category: "Adventure", thumb: "https://feed.gamelauncher.net/Buddy%20Rescue/thumb.png", url: "https://html5.gamelauncher.net/game/buddy-rescue" },
+      { title: "Skyward Princess", category: "Adventure", thumb: "https://feed.gamelauncher.net/Skyward%20Princess/thumb.png", url: "https://html5.gamelauncher.net/game/skyward-princess" },
+      { title: "Lukas Adventure", category: "Adventure", thumb: "https://feed.gamelauncher.net/Lukas%20Adventure/thumb.png", url: "https://html5.gamelauncher.net/game/lukas-adventure" },
+      { title: "Hidden Treasures", category: "Adventure", thumb: "https://feed.gamelauncher.net/Hidden%20Treasures/thumb.png", url: "https://html5.gamelauncher.net/game/hidden-treasures" },
+      { title: "Runner Boy Henry", category: "Adventure", thumb: "https://feed.gamelauncher.net/Runner%20Boy%20Henry/thumb.png", url: "https://html5.gamelauncher.net/game/runner-boy-henry" },
+      { title: "Majestic Dash", category: "Adventure", thumb: "https://feed.gamelauncher.net/Majestic%20Dash/thumb.png", url: "https://html5.gamelauncher.net/game/majestic-dash" },
+      { title: "Wizard Adventure", category: "Adventure", thumb: "https://feed.gamelauncher.net/Wizard%20Adventure/thumb.png", url: "https://html5.gamelauncher.net/game/wizard-adventure" },
+
+      // Action Games
+      { title: "Target Tracer", category: "Action", thumb: "https://feed.gamelauncher.net/Target%20Tracer/thumb.jpg", url: "https://html5.gamelauncher.net/game/target-tracer" },
+      { title: "Metal Warfare Elite", category: "Action", thumb: "https://webglfeed.gamelauncher.net/Metal%20Warfare%20Elite/thumb.png", url: "https://html5.gamelauncher.net/game/metal-warfare-elite" },
+      { title: "Fire Arc Dragon", category: "Action", thumb: "https://feed.gamelauncher.net/Fire%20Arc%20Dragon/thumb.png", url: "https://html5.gamelauncher.net/game/fire-arc-dragon" },
+      { title: "Tower Defender", category: "Action", thumb: "https://feed.gamelauncher.net/Tower%20Defender/thumb.png", url: "https://html5.gamelauncher.net/game/tower-defender" },
+      { title: "Face Breaker", category: "Action", thumb: "https://feed.gamelauncher.net/Face%20Breaker/thumb.png", url: "https://html5.gamelauncher.net/game/face-breaker" },
+      { title: "Stickman Payback", category: "Action", thumb: "https://feed.gamelauncher.net/Stickman%20Payback/thumb.png", url: "https://html5.gamelauncher.net/game/stickman-payback" },
+      { title: "Sand Reaper", category: "Action", thumb: "https://feed.gamelauncher.net/Sand%20Reaper/thumb.png", url: "https://html5.gamelauncher.net/game/sand-reaper" },
+      { title: "Zombie Slayer", category: "Action", thumb: "https://feed.gamelauncher.net/Zombie%20Slayer/thumb.png", url: "https://html5.gamelauncher.net/game/zombie-slayer" },
+      { title: "Hit Clash", category: "Action", thumb: "https://feed.gamelauncher.net/Hit%20Clash/thumb.png", url: "https://html5.gamelauncher.net/game/hit-clash" },
+      { title: "Stick Clash", category: "Action", thumb: "https://feed.gamelauncher.net/Stick%20Clash%20%281%29/thumb.png", url: "https://html5.gamelauncher.net/game/stick-clash" },
+      { title: "Urban Protector", category: "Action", thumb: "https://feed.gamelauncher.net/Urban%20Protector/thumb.png", url: "https://html5.gamelauncher.net/game/urban-protector" },
+      { title: "Car Fighter", category: "Action", thumb: "https://feed.gamelauncher.net/Car%20Fighter%20%281%29/thumb.png", url: "https://html5.gamelauncher.net/game/car-fighter" },
+      { title: "Urban Defence", category: "Action", thumb: "https://feed.gamelauncher.net/Urban%20Defense/thumb.png", url: "https://html5.gamelauncher.net/game/urban-defence" },
+      { title: "Zombie Breaker", category: "Action", thumb: "https://feed.gamelauncher.net/Zombie%20Breaker/thumb.png", url: "https://html5.gamelauncher.net/game/zombie-breaker" },
+      { title: "Bullet Man", category: "Action", thumb: "https://feed.gamelauncher.net/Bullet%20Man/thumb.png", url: "https://html5.gamelauncher.net/game/bullet-man" },
+      { title: "Ninja Phantom", category: "Action", thumb: "https://feed.gamelauncher.net/Ninja%20Phantom/thumb.png", url: "https://html5.gamelauncher.net/game/ninja-phantom" },
+      { title: "Zombie Redemption", category: "Action", thumb: "https://feed.gamelauncher.net/Zombie%20Redemption/thumb.png", url: "https://html5.gamelauncher.net/game/zombie-redemption" },
+      { title: "Stickman Dash", category: "Action", thumb: "https://feed.gamelauncher.net/Stickman%20Dash/thumb.png", url: "https://html5.gamelauncher.net/game/stickman-dash" },
+
+      // Casual Games
+      { title: "Block Blaster", category: "Casual", thumb: "https://webglfeed.gamelauncher.net/Block%20Blaster/thumb.png", url: "https://html5.gamelauncher.net/game/block-blaster" },
+      { title: "Art Solve Master", category: "Casual", thumb: "https://webglfeed.gamelauncher.net/Art%20Solve%20Master/thumb.png", url: "https://html5.gamelauncher.net/game/art-solve-master" },
+      { title: "Battle Tower Quest", category: "Casual", thumb: "https://webglfeed.gamelauncher.net/Battle%20Tower%20Quest/thumb.png", url: "https://html5.gamelauncher.net/game/battle-tower-quest" },
+      { title: "Wave Rider", category: "Casual", thumb: "https://feed.gamelauncher.net/Wave%20Rider/thumb.png", url: "https://html5.gamelauncher.net/game/wave-rider" },
+      { title: "Monster Smash", category: "Casual", thumb: "https://webglfeed.gamelauncher.net/Monster%20Smash/thumb.png", url: "https://html5.gamelauncher.net/game/monster-smash" },
+      { title: "Watermelon Fun", category: "Casual", thumb: "https://feed.gamelauncher.net/Watermelon%20Fun/thumb.png", url: "https://html5.gamelauncher.net/game/watermelon-fun" },
+      { title: "Snake Climb Rush", category: "Casual", thumb: "https://webglfeed.gamelauncher.net/Snake%20Climb%20Rush/thumb.png", url: "https://html5.gamelauncher.net/game/snake-climb-rush" },
+      { title: "Tetra Challenge", category: "Casual", thumb: "https://feed.gamelauncher.net/Tetra%20Challenge/thumb.png", url: "https://html5.gamelauncher.net/game/tetra-challenge" },
+      { title: "Hexa Puzzle Jam", category: "Casual", thumb: "https://webglfeed.gamelauncher.net/Hexa%20Sort/thumb.png", url: "https://html5.gamelauncher.net/game/hexa-puzzle-jam" },
+      { title: "Honey Catcher", category: "Casual", thumb: "https://feed.gamelauncher.net/Honey%20Catcher/thumb.png", url: "https://html5.gamelauncher.net/game/honey-catcher" },
+      { title: "Ultimate Boat", category: "Casual", thumb: "https://feed.gamelauncher.net/Ultimate%20Boat/thumb.png", url: "https://html5.gamelauncher.net/game/ultimate-boat" },
+      { title: "Satisly", category: "Casual", thumb: "https://webglfeed.gamelauncher.net/Satisly/thumb.png", url: "https://html5.gamelauncher.net/game/satisly" },
+      { title: "Wash Master Garage", category: "Casual", thumb: "https://webglfeed.gamelauncher.net/Wash%20Master%20Garage/thumb.png", url: "https://html5.gamelauncher.net/game/wash-master-garage" },
+      { title: "Solo Wheel Master", category: "Casual", thumb: "https://webglfeed.gamelauncher.net/Solo%20Wheel%20Master/thumb.png", url: "https://html5.gamelauncher.net/game/solo-wheel-master" },
+      { title: "Ludo Roll Royale", category: "Casual", thumb: "https://webglfeed.gamelauncher.net/Ludo%20Roll%20Royale/thumb.png", url: "https://html5.gamelauncher.net/game/ludo-roll-royale" },
+      { title: "Kitty Shuffle", category: "Casual", thumb: "https://webglfeed.gamelauncher.net/Kitty%20Shuffle/thumb.png", url: "https://html5.gamelauncher.net/game/kitty-shuffle" },
+      { title: "Magic Line Draw", category: "Casual", thumb: "https://webglfeed.gamelauncher.net/Magic%20Line%20Draw/thumb.png", url: "https://html5.gamelauncher.net/game/magic-line-draw" },
+      { title: "Bubble Burst Tower", category: "Casual", thumb: "https://webglfeed.gamelauncher.net/Bubble%20Burst%20Tower/thumb.png", url: "https://html5.gamelauncher.net/game/bubble-burst-tower" },
+
+      // Logical Games
+      { title: "Card Master", category: "Logical", thumb: "https://feed.gamelauncher.net/Card%20Master/thumb.png", url: "https://html5.gamelauncher.net/game/card-master" },
+      { title: "Color Fun", category: "Logical", thumb: "https://feed.gamelauncher.net/Color%20Fun/thumb.png", url: "https://html5.gamelauncher.net/game/color-fun" },
+      { title: "Number Linker", category: "Logical", thumb: "https://feed.gamelauncher.net/Number%20Linker/thumb.png", url: "https://html5.gamelauncher.net/game/number-linker" },
+      { title: "Magnet Fun", category: "Logical", thumb: "https://feed.gamelauncher.net/Magnet%20Fun/thumb.png", url: "https://html5.gamelauncher.net/game/magnet-fun" },
+      { title: "Light Stream", category: "Logical", thumb: "https://feed.gamelauncher.net/Light%20Stream/thumb.png", url: "https://html5.gamelauncher.net/game/light-stream" },
+      { title: "Mystic Stones", category: "Logical", thumb: "https://feed.gamelauncher.net/Mystic%20Stones/thumb.png", url: "https://html5.gamelauncher.net/game/mystic-stones" },
+      { title: "Pin Puzzle Escape", category: "Logical", thumb: "https://feed.gamelauncher.net/Pin%20Puzzle%20Escape/thumb.png", url: "https://html5.gamelauncher.net/game/pin-puzzle-escape" },
+      { title: "Mythical Merge", category: "Logical", thumb: "https://feed.gamelauncher.net/Mythical%20Merge/thumb.png", url: "https://html5.gamelauncher.net/game/mythical-merge" },
+      { title: "Zenith Rescue", category: "Logical", thumb: "https://feed.gamelauncher.net/Zenith%20Rescue/thumb.png", url: "https://html5.gamelauncher.net/game/zenith-rescue" },
+      { title: "Detective And Thief", category: "Logical", thumb: "https://feed.gamelauncher.net/Detective%20%26%20the%20thief/thumb.png", url: "https://html5.gamelauncher.net/game/detective-and-thief" },
+      { title: "Twisted Rummy", category: "Logical", thumb: "https://feed.gamelauncher.net/Twisted%20Rummy/thumb.png", url: "https://html5.gamelauncher.net/game/twisted-rummy" },
+      { title: "Line Merge", category: "Logical", thumb: "https://feed.gamelauncher.net/Line%20Merge/thumb.png", url: "https://html5.gamelauncher.net/game/line-merge" },
+      { title: "Cat Challenge", category: "Logical", thumb: "https://feed.gamelauncher.net/Cat%20Challenge/thumb.png", url: "https://html5.gamelauncher.net/game/cat-challenge" },
+      { title: "Number Merger", category: "Logical", thumb: "https://feed.gamelauncher.net/Number%20merger/thumb.png", url: "https://html5.gamelauncher.net/game/number-merger" },
+      { title: "Magical Water", category: "Logical", thumb: "https://feed.gamelauncher.net/Magical%20Water/thumb.png", url: "https://html5.gamelauncher.net/game/magical-water" },
+      { title: "Tap Puzzle", category: "Logical", thumb: "https://feed.gamelauncher.net/Tap%20Puzzle/thumb.png", url: "https://html5.gamelauncher.net/game/tap-puzzle" },
+
+      // Puzzle Games
+      { title: "Paper Merge", category: "Puzzle", thumb: "https://feed.gamelauncher.net/Paper%20Merge/thumb.png", url: "https://html5.gamelauncher.net/game/paper-merge" },
+      { title: "Space Quest", category: "Puzzle", thumb: "https://feed.gamelauncher.net/Space%20Quest/thumb.png", url: "https://html5.gamelauncher.net/game/space-quest" },
+      { title: "Nut & Bolt Saga", category: "Puzzle", thumb: "https://feed.gamelauncher.net/Nut%20%26%20Bolt%20Saga/thumb.png", url: "https://html5.gamelauncher.net/game/nut-bolt-saga" },
+      { title: "Puzzle Slide", category: "Puzzle", thumb: "https://feed.gamelauncher.net/Puzzle%20Slide/thumb.png", url: "https://html5.gamelauncher.net/game/puzzle-slide" },
+      { title: "Outer Space", category: "Puzzle", thumb: "https://feed.gamelauncher.net/Outer%20Space/thumb.png", url: "https://html5.gamelauncher.net/game/outer-space" },
+      { title: "Brush & Paint Play", category: "Puzzle", thumb: "https://feed.gamelauncher.net/Brush%20%26%20Paint%20Play/thumb.png", url: "https://html5.gamelauncher.net/game/brush-paint-play" },
+      { title: "Burst Hue", category: "Puzzle", thumb: "https://feed.gamelauncher.net/Burst%20Hue/thumb.png", url: "https://html5.gamelauncher.net/game/burst-hue" },
+      { title: "Unscrew Wood", category: "Puzzle", thumb: "https://feed.gamelauncher.net/Unscrew%20Wood/thumb.png", url: "https://html5.gamelauncher.net/game/unscrew-wood" },
+      { title: "Kitty Maze", category: "Puzzle", thumb: "https://feed.gamelauncher.net/Kitty%20Maze/thumb.png", url: "https://html5.gamelauncher.net/game/kitty-maze" },
+      { title: "Numerix Merge", category: "Puzzle", thumb: "https://feed.gamelauncher.net/Numerix%20Merge/thumb.png", url: "https://html5.gamelauncher.net/game/numerix-merge" },
+      { title: "Can You Find It", category: "Puzzle", thumb: "https://feed.gamelauncher.net/Can%20You%20Find%20It/thumb.png", url: "https://html5.gamelauncher.net/game/can-you-find-it" },
+      { title: "Sugar Loop", category: "Puzzle", thumb: "https://feed.gamelauncher.net/Sugar%20Loop/thumb.png", url: "https://html5.gamelauncher.net/game/sugar-loop" },
+      { title: "Neon Booster", category: "Puzzle", thumb: "https://feed.gamelauncher.net/Neon%20Booster/thumb.png", url: "https://html5.gamelauncher.net/game/neon-booster" },
+      { title: "Nature Night", category: "Puzzle", thumb: "https://feed.gamelauncher.net/Nature%20Knight/thumb.png", url: "https://html5.gamelauncher.net/game/nature-night" },
+      { title: "Sugar Splash", category: "Puzzle", thumb: "https://feed.gamelauncher.net/Sugar%20Splash/thumb.png", url: "https://html5.gamelauncher.net/game/sugar-splash" },
+      { title: "Target Blocks", category: "Puzzle", thumb: "https://feed.gamelauncher.net/Target%20Blocks/thumb.png", url: "https://html5.gamelauncher.net/game/target-blocks" },
+      { title: "King of Ball", category: "Puzzle", thumb: "https://feed.gamelauncher.net/King%20of%20Ball/thumb.png", url: "https://html5.gamelauncher.net/game/king-of-ball" },
+      { title: "Lost Mine Explorer", category: "Puzzle", thumb: "https://feed.gamelauncher.net/Lost%20Mine%20Explorer/thumb.png", url: "https://html5.gamelauncher.net/game/lost-mine-explorer" },
+
+      // Shooter Games
+      { title: "Impostor Battle", category: "Shooter", thumb: "https://feed.gamelauncher.net/Impostor%20Battle/thumb.png", url: "https://html5.gamelauncher.net/game/impostor-battle" },
+      { title: "Poison Shooter", category: "Shooter", thumb: "https://feed.gamelauncher.net/Poison%20Shooter/thumb.png", url: "https://html5.gamelauncher.net/game/poison-shooter" },
+      { title: "Astro Blaster", category: "Shooter", thumb: "https://feed.gamelauncher.net/Astro%20Blaster/thumb.png", url: "https://html5.gamelauncher.net/game/astro-blaster" },
+      { title: "Shoot Battle", category: "Shooter", thumb: "https://feed.gamelauncher.net/Shoot%20Battle/thumb.png", url: "https://html5.gamelauncher.net/game/shoot-battle" },
+      { title: "Missile Destroyer", category: "Shooter", thumb: "https://feed.gamelauncher.net/Missile%20Destroyer/thumb.png", url: "https://html5.gamelauncher.net/game/missile-destroyer" },
+      { title: "Wave Blaster", category: "Shooter", thumb: "https://feed.gamelauncher.net/Wave%20Blaster/thumb.png", url: "https://html5.gamelauncher.net/game/wave-blaster" },
+      { title: "Dead Walk Night", category: "Shooter", thumb: "https://feed.gamelauncher.net/Dead%20Walk%20Night/thumb.png", url: "https://html5.gamelauncher.net/game/dead-walk-night" },
+      { title: "Arrow Clash", category: "Shooter", thumb: "https://feed.gamelauncher.net/Arrow%20Clash/thumb.png", url: "https://html5.gamelauncher.net/game/arrow-clash" },
+      { title: "Charlie and Kittens", category: "Shooter", thumb: "https://feed.gamelauncher.net/Charlie%20and%20Kittens/thumb.png", url: "https://html5.gamelauncher.net/game/charlie-and-kittens" },
+      { title: "Gun IQ", category: "Shooter", thumb: "https://feed.gamelauncher.net/Gun%20IQ/thumb.png", url: "https://html5.gamelauncher.net/game/gun-iq" },
+      { title: "Boss Blaze", category: "Shooter", thumb: "https://feed.gamelauncher.net/Boss%20Blaze/thumb.png", url: "https://html5.gamelauncher.net/game/boss-blaze" },
+      { title: "Cannon Buddy", category: "Shooter", thumb: "https://feed.gamelauncher.net/Cannon%20Buddy/thumb.png", url: "https://html5.gamelauncher.net/game/cannon-buddy" },
+      { title: "Stickman Archary", category: "Shooter", thumb: "https://feed.gamelauncher.net/Stickman%20Archary/thumb.png", url: "https://html5.gamelauncher.net/game/stickman-archary" },
+      { title: "Glow Sphere", category: "Shooter", thumb: "https://feed.gamelauncher.net/Glow%20Sphere/thumb.png", url: "https://html5.gamelauncher.net/game/glow-sphere" },
+      { title: "Stickman Firefight", category: "Shooter", thumb: "https://feed.gamelauncher.net/Stickman%20Firefight/thumb.png", url: "https://html5.gamelauncher.net/game/stickman-firefight" },
+      { title: "Force Of Order", category: "Shooter", thumb: "https://feed.gamelauncher.net/Force%20of%20Order/thumb.png", url: "https://html5.gamelauncher.net/game/force-of-order" },
+      { title: "Kick & Destroy", category: "Shooter", thumb: "https://feed.gamelauncher.net/Kick%20%26%20Destroy/thumb.png", url: "https://html5.gamelauncher.net/game/kick-destroy" }
     ];
 
-    // Katalog asli 122 game dari dewathemes.html (judul, kategori, thumbnail, URL).
-    const GAME_CATALOG = [{"id":"alien-deadzone-0","title":"Alien Deadzone","url":"https://html5.gamelauncher.net/game/alien-deadzone","cat":"More","rating":"—","bg":"123b80","emoji":"🎮","img":"https://webglfeed.gamelauncher.net/Alien%20Deadzone/thumb.png"},{"id":"tribal-match-1","title":"Tribal Match","url":"https://html5.gamelauncher.net/game/tribal-match","cat":"More","rating":"—","bg":"123b80","emoji":"🎮","img":"https://feed.gamelauncher.net/Tribal%20Match/thumb.png"},{"id":"brainrots-and-pets-2","title":"Brainrots and Pets","url":"https://html5.gamelauncher.net/game/brainrots-and-pets","cat":"More","rating":"—","bg":"123b80","emoji":"🎮","img":"https://webglfeed.gamelauncher.net/Brainrots%20and%20Pets/thumb.png"},{"id":"super-archer-3","title":"Super Archer","url":"https://html5.gamelauncher.net/game/super-archer","cat":"More","rating":"—","bg":"123b80","emoji":"🎮","img":"https://feed.gamelauncher.net/Super%20Archer/thumb.png"},{"id":"trigger-master-4","title":"Trigger Master","url":"https://html5.gamelauncher.net/game/trigger-master","cat":"More","rating":"—","bg":"123b80","emoji":"🎮","img":"https://feed.gamelauncher.net/Trigger%20Master/thumb.png"},{"id":"timeless-trimble-5","title":"Timeless Trimble","url":"https://html5.gamelauncher.net/game/timeless-trimble","cat":"More","rating":"—","bg":"123b80","emoji":"🎮","img":"https://feed.gamelauncher.net/Timeless%20Tumble/thumb.png"},{"id":"tiles-puzzle-6","title":"Tiles Puzzle","url":"https://html5.gamelauncher.net/game/tiles-puzzle","cat":"More","rating":"—","bg":"123b80","emoji":"🎮","img":"https://feed.gamelauncher.net/Tiles%20Puzzle/thumb.png"},{"id":"stickman-escape-7","title":"Stickman Escape","url":"https://html5.gamelauncher.net/game/stickman-escape","cat":"More","rating":"—","bg":"123b80","emoji":"🎮","img":"https://feed.gamelauncher.net/Stickman%20Escape/thumb.png"},{"id":"super-hexer-8","title":"Super Hexer","url":"https://html5.gamelauncher.net/game/super-hexer","cat":"More","rating":"—","bg":"123b80","emoji":"🎮","img":"https://feed.gamelauncher.net/Super%20Hexar/thumb.png"},{"id":"tap-fun-9","title":"Tap Fun","url":"https://html5.gamelauncher.net/game/tap-fun","cat":"More","rating":"—","bg":"123b80","emoji":"🎮","img":"https://feed.gamelauncher.net/Tap%20Fun/thumb.png"},{"id":"the-memory-matrix-10","title":"The Memory Matrix","url":"https://html5.gamelauncher.net/game/the-memory-matrix","cat":"More","rating":"—","bg":"123b80","emoji":"🎮","img":"https://feed.gamelauncher.net/The%20Memory%20Matrix/thumb.png"},{"id":"tile-merge-11","title":"Tile Merge","url":"https://html5.gamelauncher.net/game/tile-merge","cat":"More","rating":"—","bg":"123b80","emoji":"🎮","img":"https://feed.gamelauncher.net/Tile%20Merge/thumb.png"},{"id":"triangle-merge-12","title":"Triangle Merge","url":"https://html5.gamelauncher.net/game/triangle-merge","cat":"More","rating":"—","bg":"123b80","emoji":"🎮","img":"https://feed.gamelauncher.net/Triangle%20Merge/thumb.png"},{"id":"tiny-racers-13","title":"Tiny Racers","url":"https://html5.gamelauncher.net/game/tiny-racers","cat":"More","rating":"—","bg":"123b80","emoji":"🎮","img":"https://feed.gamelauncher.net/Tiny%20Racers/thumb.png"},{"id":"tribal-twist-14","title":"Tribal Twist","url":"https://html5.gamelauncher.net/game/tribal-twist","cat":"More","rating":"—","bg":"123b80","emoji":"🎮","img":"https://feed.gamelauncher.net/Tribal%20Twist/thumb.png"},{"id":"kabeer-born-to-fight-15","title":"Kabeer - Born to Fight","url":"https://html5.gamelauncher.net/game/kabeer-born-to-fight","cat":"More","rating":"—","bg":"123b80","emoji":"🎮","img":"https://feed.gamelauncher.net/Kabeer%20-%20Born%20to%20Fight/thumb.png"},{"id":"stickman-bow-master-16","title":"Stickman Bow Master","url":"https://html5.gamelauncher.net/game/stickman-bow-master","cat":"More","rating":"—","bg":"123b80","emoji":"🎮","img":"https://feed.gamelauncher.net/Stickman%20Bow%20Master/thumb.png"},{"id":"street-skater-17","title":"Street Skater","url":"https://html5.gamelauncher.net/game/street-skater","cat":"More","rating":"—","bg":"123b80","emoji":"🎮","img":"https://feed.gamelauncher.net/Street%20Skater/thumb.png"},{"id":"gonist-adventure-18","title":"Gonist Adventure","url":"https://html5.gamelauncher.net/game/gonist-adventure","cat":"Adventure","rating":"—","bg":"123b80","emoji":"🎮","img":"https://feed.gamelauncher.net/Gonist%20Adventure/thumb.png"},{"id":"red-ball-breakout-19","title":"Red Ball Breakout","url":"https://html5.gamelauncher.net/game/red-ball-breakout","cat":"Adventure","rating":"—","bg":"123b80","emoji":"🎮","img":"https://feed.gamelauncher.net/Red%20Ball%20Breakout/thumb.png"},{"id":"candy-boy-20","title":"Candy Boy","url":"https://html5.gamelauncher.net/game/candy-boy","cat":"Adventure","rating":"—","bg":"123b80","emoji":"🎮","img":"https://feed.gamelauncher.net/Candy%20boy/thumb.png"},{"id":"snowland-adventure-21","title":"Snowland Adventure","url":"https://html5.gamelauncher.net/game/snowland-adventure","cat":"Adventure","rating":"—","bg":"123b80","emoji":"🎮","img":"https://feed.gamelauncher.net/Snowland%20Adventure/thumb.png"},{"id":"heroes-rush-adventure-22","title":"Heroes Rush Adventure","url":"https://html5.gamelauncher.net/game/heroes-rush-adventure","cat":"Adventure","rating":"—","bg":"123b80","emoji":"🎮","img":"https://feed.gamelauncher.net/Heroes%20Rush%20Adventure/thumb.png"},{"id":"shaolins-path-23","title":"Shaolins Path","url":"https://html5.gamelauncher.net/game/shaolins-path","cat":"Adventure","rating":"—","bg":"123b80","emoji":"🎮","img":"https://feed.gamelauncher.net/Shaolins%20Path/thumb.png"},{"id":"adventure-of-tommy-24","title":"Adventure of Tommy","url":"https://html5.gamelauncher.net/game/adventure-of-tommy","cat":"Adventure","rating":"—","bg":"123b80","emoji":"🎮","img":"https://feed.gamelauncher.net/Advanture%20Of%20Tommy/thumb.png"},{"id":"moo-harbor-25","title":"Moo Harbor","url":"https://html5.gamelauncher.net/game/moo-harbor","cat":"Adventure","rating":"—","bg":"123b80","emoji":"🎮","img":"https://feed.gamelauncher.net/Moo%20Harbor/thumb.png"},{"id":"lily-adventure-26","title":"Lily Adventure","url":"https://html5.gamelauncher.net/game/lily-adventure","cat":"Adventure","rating":"—","bg":"123b80","emoji":"🎮","img":"https://feed.gamelauncher.net/Lily%20Adventure/thumb.png"},{"id":"shadow-quest-27","title":"Shadow Quest","url":"https://html5.gamelauncher.net/game/shadow-quest","cat":"Adventure","rating":"—","bg":"123b80","emoji":"🎮","img":"https://feed.gamelauncher.net/Shadow%20Quest/thumb.png"},{"id":"buddy-rescue-28","title":"Buddy Rescue","url":"https://html5.gamelauncher.net/game/buddy-rescue","cat":"Adventure","rating":"—","bg":"123b80","emoji":"🎮","img":"https://feed.gamelauncher.net/Buddy%20Rescue/thumb.png"},{"id":"skyward-princess-29","title":"Skyward Princess","url":"https://html5.gamelauncher.net/game/skyward-princess","cat":"Adventure","rating":"—","bg":"123b80","emoji":"🎮","img":"https://feed.gamelauncher.net/Skyward%20Princess/thumb.png"},{"id":"lukas-adventure-30","title":"Lukas Adventure","url":"https://html5.gamelauncher.net/game/lukas-adventure","cat":"Adventure","rating":"—","bg":"123b80","emoji":"🎮","img":"https://feed.gamelauncher.net/Lukas%20Adventure/thumb.png"},{"id":"hidden-treasures-31","title":"Hidden Treasures","url":"https://html5.gamelauncher.net/game/hidden-treasures","cat":"Adventure","rating":"—","bg":"123b80","emoji":"🎮","img":"https://feed.gamelauncher.net/Hidden%20Treasures/thumb.png"},{"id":"runner-boy-henry-32","title":"Runner Boy Henry","url":"https://html5.gamelauncher.net/game/runner-boy-henry","cat":"Adventure","rating":"—","bg":"123b80","emoji":"🎮","img":"https://feed.gamelauncher.net/Runner%20Boy%20Henry/thumb.png"},{"id":"majestic-dash-33","title":"Majestic Dash","url":"https://html5.gamelauncher.net/game/majestic-dash","cat":"Adventure","rating":"—","bg":"123b80","emoji":"🎮","img":"https://feed.gamelauncher.net/Majestic%20Dash/thumb.png"},{"id":"wizard-adventure-34","title":"Wizard Adventure","url":"https://html5.gamelauncher.net/game/wizard-adventure","cat":"Adventure","rating":"—","bg":"123b80","emoji":"🎮","img":"https://feed.gamelauncher.net/Wizard%20Adventure/thumb.png"},{"id":"target-tracer-35","title":"Target Tracer","url":"https://html5.gamelauncher.net/game/target-tracer","cat":"Action","rating":"—","bg":"123b80","emoji":"🎮","img":"https://feed.gamelauncher.net/Target%20Tracer/thumb.jpg"},{"id":"metal-warfare-elite-36","title":"Metal Warfare Elite","url":"https://html5.gamelauncher.net/game/metal-warfare-elite","cat":"Action","rating":"—","bg":"123b80","emoji":"🎮","img":"https://webglfeed.gamelauncher.net/Metal%20Warfare%20Elite/thumb.png"},{"id":"fire-arc-dragon-37","title":"Fire Arc Dragon","url":"https://html5.gamelauncher.net/game/fire-arc-dragon","cat":"Action","rating":"—","bg":"123b80","emoji":"🎮","img":"https://feed.gamelauncher.net/Fire%20Arc%20Dragon/thumb.png"},{"id":"tower-defender-38","title":"Tower Defender","url":"https://html5.gamelauncher.net/game/tower-defender","cat":"Action","rating":"—","bg":"123b80","emoji":"🎮","img":"https://feed.gamelauncher.net/Tower%20Defender/thumb.png"},{"id":"face-breaker-39","title":"Face Breaker","url":"https://html5.gamelauncher.net/game/face-breaker","cat":"Action","rating":"—","bg":"123b80","emoji":"🎮","img":"https://feed.gamelauncher.net/Face%20Breaker/thumb.png"},{"id":"stickman-payback-40","title":"Stickman Payback","url":"https://html5.gamelauncher.net/game/stickman-payback","cat":"Action","rating":"—","bg":"123b80","emoji":"🎮","img":"https://feed.gamelauncher.net/Stickman%20Payback/thumb.png"},{"id":"sand-reaper-41","title":"Sand Reaper","url":"https://html5.gamelauncher.net/game/sand-reaper","cat":"Action","rating":"—","bg":"123b80","emoji":"🎮","img":"https://feed.gamelauncher.net/Sand%20Reaper/thumb.png"},{"id":"zombie-slayer-42","title":"Zombie Slayer","url":"https://html5.gamelauncher.net/game/zombie-slayer","cat":"Action","rating":"—","bg":"123b80","emoji":"🎮","img":"https://feed.gamelauncher.net/Zombie%20Slayer/thumb.png"},{"id":"hit-clash-43","title":"Hit Clash","url":"https://html5.gamelauncher.net/game/hit-clash","cat":"Action","rating":"—","bg":"123b80","emoji":"🎮","img":"https://feed.gamelauncher.net/Hit%20Clash/thumb.png"},{"id":"stick-clash-44","title":"Stick Clash","url":"https://html5.gamelauncher.net/game/stick-clash","cat":"Action","rating":"—","bg":"123b80","emoji":"🎮","img":"https://feed.gamelauncher.net/Stick%20Clash%20%281%29/thumb.png"},{"id":"urban-protector-45","title":"Urban Protector","url":"https://html5.gamelauncher.net/game/urban-protector","cat":"Action","rating":"—","bg":"123b80","emoji":"🎮","img":"https://feed.gamelauncher.net/Urban%20Protector/thumb.png"},{"id":"car-fighter-46","title":"Car Fighter","url":"https://html5.gamelauncher.net/game/car-fighter","cat":"Action","rating":"—","bg":"123b80","emoji":"🎮","img":"https://feed.gamelauncher.net/Car%20Fighter%20%281%29/thumb.png"},{"id":"urban-defence-47","title":"Urban Defence","url":"https://html5.gamelauncher.net/game/urban-defence","cat":"Action","rating":"—","bg":"123b80","emoji":"🎮","img":"https://feed.gamelauncher.net/Urban%20Defense/thumb.png"},{"id":"zombie-breaker-48","title":"Zombie Breaker","url":"https://html5.gamelauncher.net/game/zombie-breaker","cat":"Action","rating":"—","bg":"123b80","emoji":"🎮","img":"https://feed.gamelauncher.net/Zombie%20Breaker/thumb.png"},{"id":"bullet-man-49","title":"Bullet Man","url":"https://html5.gamelauncher.net/game/bullet-man","cat":"Action","rating":"—","bg":"123b80","emoji":"🎮","img":"https://feed.gamelauncher.net/Bullet%20Man/thumb.png"},{"id":"ninja-phantom-50","title":"Ninja Phantom","url":"https://html5.gamelauncher.net/game/ninja-phantom","cat":"Action","rating":"—","bg":"123b80","emoji":"🎮","img":"https://feed.gamelauncher.net/Ninja%20Phantom/thumb.png"},{"id":"zombie-redemption-51","title":"Zombie Redemption","url":"https://html5.gamelauncher.net/game/zombie-redemption","cat":"Action","rating":"—","bg":"123b80","emoji":"🎮","img":"https://feed.gamelauncher.net/Zombie%20Redemption/thumb.png"},{"id":"stickman-dash-52","title":"Stickman Dash","url":"https://html5.gamelauncher.net/game/stickman-dash","cat":"Action","rating":"—","bg":"123b80","emoji":"🎮","img":"https://feed.gamelauncher.net/Stickman%20Dash/thumb.png"},{"id":"block-blaster-53","title":"Block Blaster","url":"https://html5.gamelauncher.net/game/block-blaster","cat":"Cards","rating":"—","bg":"123b80","emoji":"🎮","img":"https://webglfeed.gamelauncher.net/Block%20Blaster/thumb.png"},{"id":"art-solve-master-54","title":"Art Solve Master","url":"https://html5.gamelauncher.net/game/art-solve-master","cat":"Cards","rating":"—","bg":"123b80","emoji":"🎮","img":"https://webglfeed.gamelauncher.net/Art%20Solve%20Master/thumb.png"},{"id":"battle-tower-quest-55","title":"Battle Tower Quest","url":"https://html5.gamelauncher.net/game/battle-tower-quest","cat":"Cards","rating":"—","bg":"123b80","emoji":"🎮","img":"https://webglfeed.gamelauncher.net/Battle%20Tower%20Quest/thumb.png"},{"id":"wave-rider-56","title":"Wave Rider","url":"https://html5.gamelauncher.net/game/wave-rider","cat":"Cards","rating":"—","bg":"123b80","emoji":"🎮","img":"https://feed.gamelauncher.net/Wave%20Rider/thumb.png"},{"id":"monster-smash-57","title":"Monster Smash","url":"https://html5.gamelauncher.net/game/monster-smash","cat":"Cards","rating":"—","bg":"123b80","emoji":"🎮","img":"https://webglfeed.gamelauncher.net/Monster%20Smash/thumb.png"},{"id":"watermelon-fun-58","title":"Watermelon Fun","url":"https://html5.gamelauncher.net/game/watermelon-fun","cat":"Cards","rating":"—","bg":"123b80","emoji":"🎮","img":"https://feed.gamelauncher.net/Watermelon%20Fun/thumb.png"},{"id":"snake-climb-rush-59","title":"Snake Climb Rush","url":"https://html5.gamelauncher.net/game/snake-climb-rush","cat":"Cards","rating":"—","bg":"123b80","emoji":"🎮","img":"https://webglfeed.gamelauncher.net/Snake%20Climb%20Rush/thumb.png"},{"id":"tetra-challenge-60","title":"Tetra Challenge","url":"https://html5.gamelauncher.net/game/tetra-challenge","cat":"Cards","rating":"—","bg":"123b80","emoji":"🎮","img":"https://feed.gamelauncher.net/Tetra%20Challenge/thumb.png"},{"id":"hexa-puzzle-jam-61","title":"Hexa Puzzle Jam","url":"https://html5.gamelauncher.net/game/hexa-puzzle-jam","cat":"Cards","rating":"—","bg":"123b80","emoji":"🎮","img":"https://webglfeed.gamelauncher.net/Hexa%20Sort/thumb.png"},{"id":"honey-catcher-62","title":"Honey Catcher","url":"https://html5.gamelauncher.net/game/honey-catcher","cat":"Cards","rating":"—","bg":"123b80","emoji":"🎮","img":"https://feed.gamelauncher.net/Honey%20Catcher/thumb.png"},{"id":"ultimate-boat-63","title":"Ultimate Boat","url":"https://html5.gamelauncher.net/game/ultimate-boat","cat":"Cards","rating":"—","bg":"123b80","emoji":"🎮","img":"https://feed.gamelauncher.net/Ultimate%20Boat/thumb.png"},{"id":"satisly-64","title":"Satisly","url":"https://html5.gamelauncher.net/game/satisly","cat":"Cards","rating":"—","bg":"123b80","emoji":"🎮","img":"https://webglfeed.gamelauncher.net/Satisly/thumb.png"},{"id":"wash-master-garage-65","title":"Wash Master Garage","url":"https://html5.gamelauncher.net/game/wash-master-garage","cat":"Cards","rating":"—","bg":"123b80","emoji":"🎮","img":"https://webglfeed.gamelauncher.net/Wash%20Master%20Garage/thumb.png"},{"id":"solo-wheel-master-66","title":"Solo Wheel Master","url":"https://html5.gamelauncher.net/game/solo-wheel-master","cat":"Cards","rating":"—","bg":"123b80","emoji":"🎮","img":"https://webglfeed.gamelauncher.net/Solo%20Wheel%20Master/thumb.png"},{"id":"ludo-roll-royale-67","title":"Ludo Roll Royale","url":"https://html5.gamelauncher.net/game/ludo-roll-royale","cat":"Cards","rating":"—","bg":"123b80","emoji":"🎮","img":"https://webglfeed.gamelauncher.net/Ludo%20Roll%20Royale/thumb.png"},{"id":"kitty-shuffle-68","title":"Kitty Shuffle","url":"https://html5.gamelauncher.net/game/kitty-shuffle","cat":"Cards","rating":"—","bg":"123b80","emoji":"🎮","img":"https://webglfeed.gamelauncher.net/Kitty%20Shuffle/thumb.png"},{"id":"magic-line-draw-69","title":"Magic Line Draw","url":"https://html5.gamelauncher.net/game/magic-line-draw","cat":"Cards","rating":"—","bg":"123b80","emoji":"🎮","img":"https://webglfeed.gamelauncher.net/Magic%20Line%20Draw/thumb.png"},{"id":"bubble-burst-tower-70","title":"Bubble Burst Tower","url":"https://html5.gamelauncher.net/game/bubble-burst-tower","cat":"Cards","rating":"—","bg":"123b80","emoji":"🎮","img":"https://webglfeed.gamelauncher.net/Bubble%20Burst%20Tower/thumb.png"},{"id":"card-master-71","title":"Card Master","url":"https://html5.gamelauncher.net/game/card-master","cat":"Skill","rating":"—","bg":"123b80","emoji":"🎮","img":"https://feed.gamelauncher.net/Card%20Master/thumb.png"},{"id":"color-fun-72","title":"Color Fun","url":"https://html5.gamelauncher.net/game/color-fun","cat":"Skill","rating":"—","bg":"123b80","emoji":"🎮","img":"https://feed.gamelauncher.net/Color%20Fun/thumb.png"},{"id":"number-linker-73","title":"Number Linker","url":"https://html5.gamelauncher.net/game/number-linker","cat":"Skill","rating":"—","bg":"123b80","emoji":"🎮","img":"https://feed.gamelauncher.net/Number%20Linker/thumb.png"},{"id":"magnet-fun-74","title":"Magnet Fun","url":"https://html5.gamelauncher.net/game/magnet-fun","cat":"Skill","rating":"—","bg":"123b80","emoji":"🎮","img":"https://feed.gamelauncher.net/Magnet%20Fun/thumb.png"},{"id":"light-stream-75","title":"Light Stream","url":"https://html5.gamelauncher.net/game/light-stream","cat":"Skill","rating":"—","bg":"123b80","emoji":"🎮","img":"https://feed.gamelauncher.net/Light%20Stream/thumb.png"},{"id":"mystic-stones-76","title":"Mystic Stones","url":"https://html5.gamelauncher.net/game/mystic-stones","cat":"Skill","rating":"—","bg":"123b80","emoji":"🎮","img":"https://feed.gamelauncher.net/Mystic%20Stones/thumb.png"},{"id":"pin-puzzle-escape-77","title":"Pin Puzzle Escape","url":"https://html5.gamelauncher.net/game/pin-puzzle-escape","cat":"Skill","rating":"—","bg":"123b80","emoji":"🎮","img":"https://feed.gamelauncher.net/Pin%20Puzzle%20Escape/thumb.png"},{"id":"mythical-merge-78","title":"Mythical Merge","url":"https://html5.gamelauncher.net/game/mythical-merge","cat":"Skill","rating":"—","bg":"123b80","emoji":"🎮","img":"https://feed.gamelauncher.net/Mythical%20Merge/thumb.png"},{"id":"zenith-rescue-79","title":"Zenith Rescue","url":"https://html5.gamelauncher.net/game/zenith-rescue","cat":"Skill","rating":"—","bg":"123b80","emoji":"🎮","img":"https://feed.gamelauncher.net/Zenith%20Rescue/thumb.png"},{"id":"detective-and-thief-80","title":"Detective And Thief","url":"https://html5.gamelauncher.net/game/detective-and-thief","cat":"Skill","rating":"—","bg":"123b80","emoji":"🎮","img":"https://feed.gamelauncher.net/Detective%20%26%20the%20thief/thumb.png"},{"id":"twisted-rummy-81","title":"Twisted Rummy","url":"https://html5.gamelauncher.net/game/twisted-rummy","cat":"Skill","rating":"—","bg":"123b80","emoji":"🎮","img":"https://feed.gamelauncher.net/Twisted%20Rummy/thumb.png"},{"id":"line-merge-82","title":"Line Merge","url":"https://html5.gamelauncher.net/game/line-merge","cat":"Skill","rating":"—","bg":"123b80","emoji":"🎮","img":"https://feed.gamelauncher.net/Line%20Merge/thumb.png"},{"id":"cat-challenge-83","title":"Cat Challenge","url":"https://html5.gamelauncher.net/game/cat-challenge","cat":"Skill","rating":"—","bg":"123b80","emoji":"🎮","img":"https://feed.gamelauncher.net/Cat%20Challenge/thumb.png"},{"id":"number-merger-84","title":"Number Merger","url":"https://html5.gamelauncher.net/game/number-merger","cat":"Skill","rating":"—","bg":"123b80","emoji":"🎮","img":"https://feed.gamelauncher.net/Number%20merger/thumb.png"},{"id":"magical-water-85","title":"Magical Water","url":"https://html5.gamelauncher.net/game/magical-water","cat":"Skill","rating":"—","bg":"123b80","emoji":"🎮","img":"https://feed.gamelauncher.net/Magical%20Water/thumb.png"},{"id":"tap-puzzle-86","title":"Tap Puzzle","url":"https://html5.gamelauncher.net/game/tap-puzzle","cat":"Skill","rating":"—","bg":"123b80","emoji":"🎮","img":"https://feed.gamelauncher.net/Tap%20Puzzle/thumb.png"},{"id":"paper-merge-87","title":"Paper Merge","url":"https://html5.gamelauncher.net/game/paper-merge","cat":"Puzzle","rating":"—","bg":"123b80","emoji":"🎮","img":"https://feed.gamelauncher.net/Paper%20Merge/thumb.png"},{"id":"space-quest-88","title":"Space Quest","url":"https://html5.gamelauncher.net/game/space-quest","cat":"Puzzle","rating":"—","bg":"123b80","emoji":"🎮","img":"https://feed.gamelauncher.net/Space%20Quest/thumb.png"},{"id":"nut-bolt-saga-89","title":"Nut & Bolt Saga","url":"https://html5.gamelauncher.net/game/nut-bolt-saga","cat":"Puzzle","rating":"—","bg":"123b80","emoji":"🎮","img":"https://feed.gamelauncher.net/Nut%20%26%20Bolt%20Saga/thumb.png"},{"id":"puzzle-slide-90","title":"Puzzle Slide","url":"https://html5.gamelauncher.net/game/puzzle-slide","cat":"Puzzle","rating":"—","bg":"123b80","emoji":"🎮","img":"https://feed.gamelauncher.net/Puzzle%20Slide/thumb.png"},{"id":"outer-space-91","title":"Outer Space","url":"https://html5.gamelauncher.net/game/outer-space","cat":"Puzzle","rating":"—","bg":"123b80","emoji":"🎮","img":"https://feed.gamelauncher.net/Outer%20Space/thumb.png"},{"id":"brush-paint-play-92","title":"Brush & Paint Play","url":"https://html5.gamelauncher.net/game/brush-paint-play","cat":"Puzzle","rating":"—","bg":"123b80","emoji":"🎮","img":"https://feed.gamelauncher.net/Brush%20%26%20Paint%20Play/thumb.png"},{"id":"burst-hue-93","title":"Burst Hue","url":"https://html5.gamelauncher.net/game/burst-hue","cat":"Puzzle","rating":"—","bg":"123b80","emoji":"🎮","img":"https://feed.gamelauncher.net/Burst%20Hue/thumb.png"},{"id":"unscrew-wood-94","title":"Unscrew Wood","url":"https://html5.gamelauncher.net/game/unscrew-wood","cat":"Puzzle","rating":"—","bg":"123b80","emoji":"🎮","img":"https://feed.gamelauncher.net/Unscrew%20Wood/thumb.png"},{"id":"kitty-maze-95","title":"Kitty Maze","url":"https://html5.gamelauncher.net/game/kitty-maze","cat":"Puzzle","rating":"—","bg":"123b80","emoji":"🎮","img":"https://feed.gamelauncher.net/Kitty%20Maze/thumb.png"},{"id":"numerix-merge-96","title":"Numerix Merge","url":"https://html5.gamelauncher.net/game/numerix-merge","cat":"Puzzle","rating":"—","bg":"123b80","emoji":"🎮","img":"https://feed.gamelauncher.net/Numerix%20Merge/thumb.png"},{"id":"can-you-find-it-97","title":"Can You Find It","url":"https://html5.gamelauncher.net/game/can-you-find-it","cat":"Puzzle","rating":"—","bg":"123b80","emoji":"🎮","img":"https://feed.gamelauncher.net/Can%20You%20Find%20It/thumb.png"},{"id":"sugar-loop-98","title":"Sugar Loop","url":"https://html5.gamelauncher.net/game/sugar-loop","cat":"Puzzle","rating":"—","bg":"123b80","emoji":"🎮","img":"https://feed.gamelauncher.net/Sugar%20Loop/thumb.png"},{"id":"neon-booster-99","title":"Neon Booster","url":"https://html5.gamelauncher.net/game/neon-booster","cat":"Puzzle","rating":"—","bg":"123b80","emoji":"🎮","img":"https://feed.gamelauncher.net/Neon%20Booster/thumb.png"},{"id":"nature-night-100","title":"Nature Night","url":"https://html5.gamelauncher.net/game/nature-night","cat":"Puzzle","rating":"—","bg":"123b80","emoji":"🎮","img":"https://feed.gamelauncher.net/Nature%20Knight/thumb.png"},{"id":"sugar-splash-101","title":"Sugar Splash","url":"https://html5.gamelauncher.net/game/sugar-splash","cat":"Puzzle","rating":"—","bg":"123b80","emoji":"🎮","img":"https://feed.gamelauncher.net/Sugar%20Splash/thumb.png"},{"id":"target-blocks-102","title":"Target Blocks","url":"https://html5.gamelauncher.net/game/target-blocks","cat":"Puzzle","rating":"—","bg":"123b80","emoji":"🎮","img":"https://feed.gamelauncher.net/Target%20Blocks/thumb.png"},{"id":"king-of-ball-103","title":"King of Ball","url":"https://html5.gamelauncher.net/game/king-of-ball","cat":"Puzzle","rating":"—","bg":"123b80","emoji":"🎮","img":"https://feed.gamelauncher.net/King%20of%20Ball/thumb.png"},{"id":"lost-mine-explorer-104","title":"Lost Mine Explorer","url":"https://html5.gamelauncher.net/game/lost-mine-explorer","cat":"Puzzle","rating":"—","bg":"123b80","emoji":"🎮","img":"https://feed.gamelauncher.net/Lost%20Mine%20Explorer/thumb.png"},{"id":"impostor-battle-105","title":"Impostor Battle","url":"https://html5.gamelauncher.net/game/impostor-battle","cat":"Action","rating":"—","bg":"123b80","emoji":"🎮","img":"https://feed.gamelauncher.net/Impostor%20Battle/thumb.png"},{"id":"poison-shooter-106","title":"Poison Shooter","url":"https://html5.gamelauncher.net/game/poison-shooter","cat":"Action","rating":"—","bg":"123b80","emoji":"🎮","img":"https://feed.gamelauncher.net/Poison%20Shooter/thumb.png"},{"id":"astro-blaster-107","title":"Astro Blaster","url":"https://html5.gamelauncher.net/game/astro-blaster","cat":"Action","rating":"—","bg":"123b80","emoji":"🎮","img":"https://feed.gamelauncher.net/Astro%20Blaster/thumb.png"},{"id":"shoot-battle-108","title":"Shoot Battle","url":"https://html5.gamelauncher.net/game/shoot-battle","cat":"Action","rating":"—","bg":"123b80","emoji":"🎮","img":"https://feed.gamelauncher.net/Shoot%20Battle/thumb.png"},{"id":"missile-destroyer-109","title":"Missile Destroyer","url":"https://html5.gamelauncher.net/game/missile-destroyer","cat":"Action","rating":"—","bg":"123b80","emoji":"🎮","img":"https://feed.gamelauncher.net/Missile%20Destroyer/thumb.png"},{"id":"wave-blaster-110","title":"Wave Blaster","url":"https://html5.gamelauncher.net/game/wave-blaster","cat":"Action","rating":"—","bg":"123b80","emoji":"🎮","img":"https://feed.gamelauncher.net/Wave%20Blaster/thumb.png"},{"id":"dead-walk-night-111","title":"Dead Walk Night","url":"https://html5.gamelauncher.net/game/dead-walk-night","cat":"Action","rating":"—","bg":"123b80","emoji":"🎮","img":"https://feed.gamelauncher.net/Dead%20Walk%20Night/thumb.png"},{"id":"arrow-clash-112","title":"Arrow Clash","url":"https://html5.gamelauncher.net/game/arrow-clash","cat":"Action","rating":"—","bg":"123b80","emoji":"🎮","img":"https://feed.gamelauncher.net/Arrow%20Clash/thumb.png"},{"id":"charlie-and-kittens-113","title":"Charlie and Kittens","url":"https://html5.gamelauncher.net/game/charlie-and-kittens","cat":"Action","rating":"—","bg":"123b80","emoji":"🎮","img":"https://feed.gamelauncher.net/Charlie%20and%20Kittens/thumb.png"},{"id":"gun-iq-114","title":"Gun IQ","url":"https://html5.gamelauncher.net/game/gun-iq","cat":"Action","rating":"—","bg":"123b80","emoji":"🎮","img":"https://feed.gamelauncher.net/Gun%20IQ/thumb.png"},{"id":"boss-blaze-115","title":"Boss Blaze","url":"https://html5.gamelauncher.net/game/boss-blaze","cat":"Action","rating":"—","bg":"123b80","emoji":"🎮","img":"https://feed.gamelauncher.net/Boss%20Blaze/thumb.png"},{"id":"cannon-buddy-116","title":"Cannon Buddy","url":"https://html5.gamelauncher.net/game/cannon-buddy","cat":"Action","rating":"—","bg":"123b80","emoji":"🎮","img":"https://feed.gamelauncher.net/Cannon%20Buddy/thumb.png"},{"id":"stickman-archary-117","title":"Stickman Archary","url":"https://html5.gamelauncher.net/game/stickman-archary","cat":"Action","rating":"—","bg":"123b80","emoji":"🎮","img":"https://feed.gamelauncher.net/Stickman%20Archary/thumb.png"},{"id":"glow-sphere-118","title":"Glow Sphere","url":"https://html5.gamelauncher.net/game/glow-sphere","cat":"Action","rating":"—","bg":"123b80","emoji":"🎮","img":"https://feed.gamelauncher.net/Glow%20Sphere/thumb.png"},{"id":"stickman-firefight-119","title":"Stickman Firefight","url":"https://html5.gamelauncher.net/game/stickman-firefight","cat":"Action","rating":"—","bg":"123b80","emoji":"🎮","img":"https://feed.gamelauncher.net/Stickman%20Firefight/thumb.png"},{"id":"force-of-order-120","title":"Force Of Order","url":"https://html5.gamelauncher.net/game/force-of-order","cat":"Action","rating":"—","bg":"123b80","emoji":"🎮","img":"https://feed.gamelauncher.net/Force%20of%20Order/thumb.png"},{"id":"kick-destroy-121","title":"Kick & Destroy","url":"https://html5.gamelauncher.net/game/kick-destroy","cat":"Action","rating":"—","bg":"123b80","emoji":"🎮","img":"https://feed.gamelauncher.net/Kick%20%26%20Destroy/thumb.png"}];
-    const POPULAR_GAMES = GAME_CATALOG.slice(0, 6);
-    const NEW_GAMES = GAME_CATALOG.slice(6, 26);
-    const BASE_GAMES = GAME_CATALOG;
-    const SLIDER_GAMES = NEW_GAMES;
-    const ALL_GAMES_LIST = GAME_CATALOG;
+    const CATEGORIES = [
+      { id: 'All', label: 'All Games', icon: '🎮' },
+      { id: 'Popular', label: 'Popular', icon: '⭐' },
+      { id: 'New', label: 'New', icon: '🔥' },
+      { id: 'Adventure', label: 'Adventure', icon: '🧭' },
+      { id: 'Action', label: 'Action', icon: '⚔️' },
+      { id: 'Casual', label: 'Casual', icon: '😊' },
+      { id: 'Logical', label: 'Logical', icon: '🧠' },
+      { id: 'Puzzle', label: 'Puzzle', icon: '🧩' },
+      { id: 'Shooter', label: 'Shooter', icon: '🚀' },
+      { id: 'Favorites', label: 'Favorites', icon: '❤️' },
+    ];
 
-    // Referensi Elemen DOM
-    const categoryListEl = document.getElementById('categoryList');
-    const popularGridEl = document.getElementById('popularGrid');
-    const newGridEl = document.getElementById('newGrid');
-    const trendingListEl = document.getElementById('trendingList');
-    const allGamesGridEl = document.getElementById('allGamesGrid');
-    const allGamesCountEl = document.getElementById('allGamesCount');
-    const popularSection = document.getElementById('popular-games');
-    const newSection = document.getElementById('new-games');
-    const trendingSection = document.getElementById('trending-games');
-    const allSection = document.getElementById('all-games');
-    const emptyStateEl = document.getElementById('emptyState');
-    const favCountEl = document.getElementById('favCount');
-    const toastEl = document.getElementById('toast');
-    const searchForm = document.getElementById('searchForm');
-    const searchInput = document.getElementById('searchInput');
-    const clearSearchBtn = document.getElementById('clearSearchBtn');
-    const focusSearchBtn = document.getElementById('focusSearchBtn');
-    const navFavBtn = document.getElementById('navFavBtn');
-    const themeSwitch = document.getElementById('themeSwitch');
-    const themeKnob = document.getElementById('themeKnob');
+    const EMOJIS = [
+      '😀','😃','😄','😁','😆','😂','🤣','😊','😇','😍','🤩','😎','🥳','🤯','😱','🔥',
+      '⭐','🌟','✨','💯','👑','🏆','🎮','🕹️','🎯','🚀','⚡','💎','❤️','💙','💜','👏',
+      '🙌','👍','👎','💪','🤝','🙏','😭','😤','🤔','😴','💀','👾','🤖','🐉','🦁','⚡'
+    ];
 
-    // Tampilkan Notifikasi Toast
+    let currentCategory = 'All';
+    let searchQuery = '';
+    let favorites = JSON.parse(localStorage.getItem('dewathemes_favs') || '[]');
+    let allComments = JSON.parse(localStorage.getItem('dewathemes_comments') || '{}');
+    let currentGame = null;
+    let replyingToId = null;
+    let currentEmbedList = [];
+    let currentEmbedIdx = 0;
+
+    // 2. TOAST
+    let toastTimer = null;
     function showToast(msg) {
-      toastEl.textContent = msg;
-      toastEl.classList.remove('hidden');
-      clearTimeout(window.__t);
-      window.__t = setTimeout(() => toastEl.classList.add('hidden'), 2200);
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 2400);
     }
 
-    // Render Kategori
-    function renderCategories() {
-      categoryListEl.innerHTML = CATEGORIES.map(cat => {
-        const isActive = !showFavs && activeCat === cat.id;
+    // 3. CATEGORY BAR
+    function renderCategoryBar() {
+      const bar = document.getElementById('category-bar');
+      bar.innerHTML = CATEGORIES.map(cat => {
+        const active = currentCategory === cat.id;
         return `
-          <button type="button" data-cat="${cat.id}" class="cat-item flex flex-col items-center justify-center min-w-[76px] sm:min-w-[92px] py-1.5 px-2 rounded-xl text-center">
-            <img src="./assets/kategori/${cat.icon}" alt="" loading="lazy" decoding="async" class="w-10 h-10 sm:w-11 sm:h-11 object-contain mb-1.5 drop-shadow-md" />
-            <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full whitespace-nowrap ${isActive ? 'cat-pill-active' : 'text-white'}">
-              ${cat.label}
-            </span>
+          <button
+            onclick="filterCategory('${cat.id}')"
+            class="cat-pill shrink-0 flex flex-col items-center justify-center gap-1 min-w-[74px] sm:min-w-[82px] px-3 py-2 rounded-2xl text-xs font-bold transition ${
+              active
+                ? 'active-cat'
+                : 'text-blue-50 hover:bg-white/10'
+            }"
+          >
+            <span class="text-2xl emoji-font leading-none drop-shadow">${cat.icon}</span>
+            <span class="whitespace-nowrap">${cat.label}</span>
           </button>
         `;
       }).join('');
-
-      categoryListEl.querySelectorAll('button[data-cat]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          activeCat = btn.dataset.cat;
-          showFavs = false;
-          renderCategories();
-          renderAllGrids();
-        });
-      });
     }
 
-    // Template Kartu Standar (Popular Grid 3 & Semua Game Grid 4) — Responsif Mobile
-    function cardTemplate(g) {
-      const isFav = favs.includes(g.id);
+    // 4. CREATE GAME CARD HTML
+    function createGameCard(game) {
+      const isFav = favorites.includes(game.title);
+      const safeTitle = game.title.replace(/'/g, "\\'");
+      const previewUrl = game.thumb.replace(/\/thumb\.(png|jpg|jpeg|webp)$/i, '/preview.mp4');
       return `
-        <article class="game-card-frame rounded-xl sm:rounded-2xl p-1 sm:p-2 flex flex-col items-center text-center relative group cursor-pointer" data-game-id="${g.id}">
-          <span class="absolute top-1.5 left-1.5 sm:top-3 sm:left-3 z-10 px-1 sm:px-2 py-0.5 rounded-full bg-white/95 text-slate-900 dark:bg-olympus-950/85 border border-gold-400/80 dark:border-gold-400/60 dark:text-gold-300 text-[8px] sm:text-[10px] font-extrabold flex items-center gap-0.5 shadow">
-            <i class="uil uil-star text-[8px] sm:text-[11px] text-gold-500 dark:text-gold-400"></i> ${g.rating}
-          </span>
-          <button type="button" data-fav="${g.id}" class="fav-btn absolute top-1.5 right-1.5 sm:top-3 sm:right-3 z-10 w-5 h-5 sm:w-7 sm:h-7 rounded-full bg-white/95 dark:bg-olympus-950/75 flex items-center justify-center hover:scale-110 transition shadow" aria-label="Favorit">
-            <i class="uil uil-heart text-[9px] sm:text-xs ${isFav ? 'text-rose-500' : 'text-slate-700 dark:text-white'}"></i>
-          </button>
-          <div class="w-full aspect-[4/3] rounded-lg sm:rounded-xl overflow-hidden bg-slate-100 dark:bg-olympus-800 border border-slate-200 dark:border-white/25 relative">
+        <div
+          class="game-card group relative rounded-xl sm:rounded-2xl p-1.5 sm:p-2.5 flex flex-col shadow-card-glow cursor-pointer"
+          onclick="openGameDetail('${safeTitle}')"
+          onmouseenter="const v=this.querySelector('video'); if(v){v.play().catch(()=>{})}"
+          onmouseleave="const v=this.querySelector('video'); if(v){v.pause(); v.currentTime=0;}"
+        >
+          <div class="relative aspect-square w-full rounded-lg sm:rounded-xl overflow-hidden bg-gradient-to-br from-royal-700 to-royal-950 mb-1.5 sm:mb-2.5 shadow-inner border border-white/15">
             <img
-              src="${g.img}"
-              alt="${g.title}"
+              src="${game.thumb}"
+              alt="${game.title}"
               loading="lazy"
-              onerror="this.src='https://placehold.co/320x240/${g.bg}/ffffff?text=${encodeURIComponent(g.emoji + ' ' + g.title)}'"
-              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+              class="game-thumb w-full h-full object-cover transition-transform duration-300"
+              onerror="this.src='https://placehold.co/300x300/0a2f8f/ffd700?text=${encodeURIComponent(game.title.slice(0,12))}';"
             />
-          </div>
-          <h3 class="mt-1 sm:mt-2 mb-1 sm:mb-2 font-extrabold text-[9px] sm:text-sm text-slate-900 dark:text-white leading-tight line-clamp-2 min-h-[2.2em] flex items-center justify-center px-0.5">
-            ${g.title}
-          </h3>
-          <div class="w-full flex items-center gap-1 sm:gap-1.5 px-0.5 mb-0.5">
-            <button type="button" data-play="${g.title}" class="play-btn btn-gold flex-1 py-1 sm:py-1.5 rounded-full text-[8px] sm:text-xs font-extrabold flex items-center justify-center gap-0.5">
-              Play <i class="uil uil-play text-[8px] sm:text-xs"></i>
+            <video
+              src="${previewUrl}"
+              muted loop playsinline preload="none"
+              onerror="this.remove()"
+              class="absolute inset-0 w-full h-full object-cover opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
+            ></video>
+            <button
+              onclick="event.stopPropagation(); toggleFavorite('${safeTitle}')"
+              title="${isFav ? 'Hapus dari Favorit' : 'Tambah ke Favorit'}"
+              class="absolute top-1 right-1 sm:top-2 sm:right-2 w-5 h-5 sm:w-8 sm:h-8 rounded-full bg-royal-950/75 backdrop-blur-sm border border-white/20 flex items-center justify-center transition hover:scale-110 ${isFav ? 'text-rose-500' : 'text-white/90 hover:text-rose-400'} z-10"
+            >
+              <i class="${isFav ? 'uis uis-heart' : 'uil uil-heart'} text-[10px] sm:text-base"></i>
             </button>
-            <button type="button" data-share="${g.title}" data-share-id="${g.id}" class="share-btn w-5 h-5 sm:w-8 sm:h-8 rounded-full bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-700 dark:bg-olympus-800 dark:hover:bg-olympus-700 dark:border-blue-300/40 dark:text-blue-100 dark:hover:text-gold-300 flex items-center justify-center transition shrink-0" title="Bagikan ${g.title}" aria-label="Bagikan ${g.title}">
-              <i class="uil uil-share-alt text-[9px] sm:text-xs"></i>
-            </button>
-          </div>
-        </article>
-      `;
-    }
-
-    // Template Kartu Kecil untuk New Games (10 x 3 Slider)
-    function miniCardTemplate(g) {
-      return `
-        <article class="game-card-frame rounded-xl p-1 sm:p-1.5 flex flex-col items-center text-center group cursor-pointer" data-game-id="${g.id}" title="${g.title}">
-          <div class="w-full aspect-square rounded-lg overflow-hidden bg-slate-100 dark:bg-olympus-800 border border-slate-200 dark:border-white/20">
-            <img
-              src="${g.img}"
-              alt="${g.title}"
-              loading="lazy"
-              onerror="this.src='https://placehold.co/160x160/${g.bg}/ffffff?text=${encodeURIComponent(g.emoji)}'"
-              class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
-            />
-          </div>
-          <h3 class="mt-1 font-bold text-[9px] sm:text-[10px] text-slate-800 dark:text-white truncate w-full px-0.5">${g.title}</h3>
-        </article>
-      `;
-    }
-
-    // Template List untuk Trending Games (10 Kartu) — Rapi di Mobile, Tablet & Desktop
-    function listCardTemplate(g, idx) {
-      const isFav = favs.includes(g.id);
-      return `
-        <article class="game-card-frame rounded-2xl p-2.5 sm:p-3 flex flex-wrap sm:flex-nowrap items-center gap-3 sm:gap-4 group cursor-pointer" data-game-id="${g.id}">
-          <div class="flex items-center gap-2.5 sm:gap-4 flex-1 min-w-0 w-full sm:w-auto">
-            <span class="w-6 text-center font-black text-sm text-gold-600 dark:text-gold-400 shrink-0">#${idx + 1}</span>
-            <div class="w-16 sm:w-24 aspect-[4/3] rounded-xl overflow-hidden bg-slate-100 dark:bg-olympus-800 border border-slate-200 dark:border-white/25 shrink-0">
-              <img
-                src="${g.img}"
-                alt="${g.title}"
-                loading="lazy"
-                onerror="this.src='https://placehold.co/320x240/${g.bg}/ffffff?text=${encodeURIComponent(g.emoji + ' ' + g.title)}'"
-                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-              />
-            </div>
-            <div class="flex-1 min-w-0 text-left">
-              <div class="flex flex-wrap items-center gap-1.5 mb-1">
-                <span class="px-2 py-0.5 rounded-full bg-blue-50 text-olympus-800 border border-blue-200 dark:bg-olympus-950/80 dark:border-blue-400/40 dark:text-blue-100 text-[10px] font-bold">${g.cat}</span>
-                <span class="px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200 dark:bg-olympus-950/85 dark:border-gold-400/60 dark:text-gold-300 text-[10px] font-extrabold flex items-center gap-1">
-                  <i class="uil uil-star text-[11px] text-gold-500 dark:text-gold-400"></i> ${g.rating}
-                </span>
-              </div>
-              <h3 class="font-extrabold text-sm sm:text-base text-slate-900 dark:text-white truncate">${g.title}</h3>
-            </div>
-          </div>
-          <div class="flex items-center gap-2 w-full sm:w-auto pl-8 sm:pl-0 shrink-0">
-            <button type="button" data-play="${g.title}" class="play-btn btn-gold flex-1 sm:flex-none px-4 py-2 rounded-full text-xs font-extrabold flex items-center justify-center gap-1">
-              Play <i class="uil uil-play text-xs"></i>
-            </button>
-            <button type="button" data-share="${g.title}" data-share-id="${g.id}" class="share-btn w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-700 dark:bg-olympus-800 dark:hover:bg-olympus-700 dark:border-blue-300/40 dark:text-blue-100 dark:hover:text-gold-300 flex items-center justify-center transition shrink-0" title="Bagikan ${g.title}" aria-label="Bagikan ${g.title}">
+            <button
+              onclick="event.stopPropagation(); shareGame('${safeTitle}')"
+              title="Bagikan Game"
+              class="hidden sm:flex absolute top-2 left-2 w-8 h-8 rounded-full bg-royal-950/75 backdrop-blur-sm border border-white/20 items-center justify-center transition hover:scale-110 text-white/90 hover:text-gold-400 z-10"
+            >
               <i class="uil uil-share-alt text-sm"></i>
             </button>
-            <button type="button" data-fav="${g.id}" class="fav-btn w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 border border-slate-300 dark:bg-olympus-950/75 dark:border-white/15 flex items-center justify-center hover:scale-105 transition shrink-0" aria-label="Favorit">
-              <i class="uil uil-heart text-sm ${isFav ? 'text-rose-500' : 'text-slate-700 dark:text-white'}"></i>
-            </button>
           </div>
-        </article>
+          <h3 class="font-display font-bold text-[10px] sm:text-sm text-center truncate px-0.5 mb-1 sm:mb-2 drop-shadow-sm">${game.title}</h3>
+          <button class="btn-gold w-full py-1 sm:py-1.5 rounded-full text-[9px] sm:text-xs font-extrabold flex items-center justify-center gap-0.5 sm:gap-1 mt-auto">
+            Play <i class="uis uis-play text-[9px] sm:text-xs"></i>
+          </button>
+        </div>
       `;
     }
 
-    // Filter Game berdasarkan Kategori, Favorit, & Pencarian
-    function filterList(list) {
-      const q = searchQuery.trim().toLowerCase();
-      return list.filter(g => {
-        const matchCat = showFavs ? favs.includes(g.id) : (activeCat === 'ALL' || g.cat === activeCat);
-        const matchQ = !q || g.title.toLowerCase().includes(q) || g.cat.toLowerCase().includes(q);
-        return matchCat && matchQ;
-      });
+    // 4B. CREATE TRENDING LIST ITEM HTML
+    function createTrendingItem(game, rank) {
+      const safeTitle = game.title.replace(/'/g, "\\'");
+      const rankColor =
+        rank === 1 ? 'text-amber-500 dark:text-gold-400' :
+        rank === 2 ? 'text-slate-600 dark:text-slate-200' :
+        rank === 3 ? 'text-orange-600 dark:text-amber-500' :
+        'text-royal-700 dark:text-blue-200';
+      return `
+        <div
+          onclick="openGameDetail('${safeTitle}')"
+          class="game-card group rounded-2xl p-2.5 sm:p-3 flex items-center gap-3 sm:gap-4 cursor-pointer shadow-card-glow"
+        >
+          <span class="font-display font-extrabold text-lg sm:text-2xl w-6 sm:w-8 text-center shrink-0 ${rankColor}">#${rank}</span>
+          <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl overflow-hidden bg-royal-950 border border-blue-900/15 dark:border-white/15 shrink-0">
+            <img
+              src="${game.thumb}"
+              alt="${game.title}"
+              loading="lazy"
+              class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"
+              onerror="this.src='https://placehold.co/150x150/0a2f8f/ffd700?text=GAME';"
+            />
+          </div>
+          <div class="flex-1 min-w-0">
+            <h3 class="font-display font-bold text-sm sm:text-base text-royal-950 dark:text-white truncate">${game.title}</h3>
+            <p class="text-[11px] sm:text-xs text-royal-700/80 dark:text-blue-200/80 font-medium">${game.category} • Trending</p>
+          </div>
+          <button class="btn-gold px-4 sm:px-5 py-1.5 rounded-full text-xs font-extrabold inline-flex items-center gap-1 shrink-0">
+            Play <i class="uis uis-play text-xs"></i>
+          </button>
+        </div>
+      `;
     }
 
-    // Pasang Event pada Aksi Kartu (Favorit, Play, Share)
-    function bindCardActions(container) {
-      container.querySelectorAll('.fav-btn').forEach(btn => {
-        btn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          const id = btn.dataset.fav;
-          if (favs.includes(id)) {
-            favs = favs.filter(f => f !== id);
-            showToast('Dihapus dari favorit');
-          } else {
-            favs.push(id);
-            showToast('Ditambahkan ke favorit');
-          }
-          try {
-            localStorage.setItem('dt_favs_v2', JSON.stringify(favs));
-          } catch (err) {}
-          renderAllGrids();
-        });
-      });
-
-      container.querySelectorAll('.play-btn').forEach(btn => {
-        btn.addEventListener('click', (e) => {
-          e.preventDefault();
-          e.stopPropagation();
-          const title = btn.dataset.play;
-          const game = GAME_CATALOG.find(g => g.title === title);
-          if (!game || !game.url) {
-            showToast(`Link game "${title}" tidak tersedia.`);
-            return;
-          }
-          window.location.href = './game.html?id=' + encodeURIComponent(game.id);
-        });
-      });
-
-      container.querySelectorAll('article[data-game-id]').forEach(card => {
-        card.addEventListener('click', (e) => {
-          if (e.target.closest('button, a')) return;
-          window.location.href = './game.html?id=' + encodeURIComponent(card.dataset.gameId);
-        });
-      });
-
-      container.querySelectorAll('.share-btn').forEach(btn => {
-        btn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          const title = btn.dataset.share;
-          const url = new URL('./game.html?id=' + encodeURIComponent(btn.dataset.shareId), window.location.href).href;
-          const tempInput = document.createElement('input');
-          tempInput.value = `${title} — ${url}`;
-          document.body.appendChild(tempInput);
-          tempInput.select();
-          try {
-            document.execCommand('copy');
-            showToast(`Link "${title}" disalin!`);
-          } catch (err) {
-            showToast(`Gagal menyalin link "${title}"`);
-          }
-          document.body.removeChild(tempInput);
-        });
-      });
+    // 5. HERO FEATURED (5 RANDOM GAMES)
+    function renderHeroFeatured() {
+      const container = document.getElementById('hero-featured-grid');
+      if (!container) return;
+      const shuffled = [...RAW_GAMES].sort(() => 0.5 - Math.random()).slice(0, 5);
+      container.innerHTML = shuffled.map(game => {
+        const safeTitle = game.title.replace(/'/g, "\\'");
+        return `
+          <div
+            onclick="openGameDetail('${safeTitle}')"
+            class="group bg-royal-900/80 backdrop-blur-md border border-blue-300/35 hover:border-gold-400 rounded-xl sm:rounded-2xl p-1 sm:p-1.5 flex flex-col cursor-pointer transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_8px_20px_rgba(255,215,0,0.3)]"
+          >
+            <div class="relative aspect-square w-full rounded-lg sm:rounded-xl overflow-hidden bg-royal-950 mb-1 border border-white/15">
+              <img
+                src="${game.thumb}"
+                alt="${game.title}"
+                loading="eager"
+                class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                onerror="this.src='https://placehold.co/300x300/0a2f8f/ffd700?text=${encodeURIComponent(game.title.slice(0,12))}';"
+              />
+            </div>
+            <h3 class="font-display font-bold text-[9px] sm:text-[11px] text-white text-center truncate px-0.5 mb-1">${game.title}</h3>
+            <span class="btn-gold w-full py-0.5 sm:py-1 rounded-full text-[8px] sm:text-[10px] font-extrabold flex items-center justify-center gap-0.5 mt-auto">
+              Play <i class="uis uis-play text-[8px] sm:text-[10px]"></i>
+            </span>
+          </div>
+        `;
+      }).join('');
     }
 
-    // Render Semua Section Game
-    function renderAllGrids() {
-      const pop = filterList(POPULAR_GAMES);
-      const nw = filterList(SLIDER_GAMES).slice(0, 20);
-      const trend = filterList(BASE_GAMES.slice(26, 36)).slice(0, 10);
-      const all = filterList(ALL_GAMES_LIST);
-      favCountEl.textContent = favs.length;
-
-      const hasAny = pop.length > 0 || nw.length > 0 || trend.length > 0 || all.length > 0;
-      popularSection.classList.toggle('hidden', pop.length === 0);
-      newSection.classList.toggle('hidden', nw.length === 0);
-      trendingSection.classList.toggle('hidden', trend.length === 0);
-      allSection.classList.toggle('hidden', all.length === 0);
-      emptyStateEl.classList.toggle('hidden', hasAny);
-
-      popularGridEl.innerHTML = pop.map(cardTemplate).join('');
-      newGridEl.innerHTML = nw.map(miniCardTemplate).join('');
-      trendingListEl.innerHTML = trend.map((g, i) => listCardTemplate(g, i)).join('');
-      allGamesGridEl.innerHTML = all.map(cardTemplate).join('');
-      allGamesCountEl.textContent = `${all.length} Game`;
-
-      bindCardActions(popularGridEl);
-      bindCardActions(newGridEl);
-      bindCardActions(trendingListEl);
-      bindCardActions(allGamesGridEl);
+    // 6. FILTER & RENDER GAMES
+    function filterCategory(cat) {
+      currentCategory = cat;
+      renderCategoryBar();
+      renderGames();
+      if (cat !== 'All') {
+        document.getElementById('all-games-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
     }
 
-    // Event Pencarian
-    function updateClearBtn() {
-      const hasValue = searchInput.value.trim().length > 0;
-      clearSearchBtn.classList.toggle('hidden', !hasValue);
-      clearSearchBtn.classList.toggle('flex', hasValue);
+    function handleSearch(val) {
+      searchQuery = (val || '').trim().toLowerCase();
+      renderGames();
     }
 
-    searchInput.addEventListener('input', () => {
-      searchQuery = searchInput.value;
-      updateClearBtn();
-      renderAllGrids();
-    });
+    function renderGames() {
+      const curated = document.getElementById('curated-sections');
+      const showCurated = currentCategory === 'All' && !searchQuery;
+      curated.classList.toggle('hidden', !showCurated);
 
-    searchForm.addEventListener('submit', (e) => {
+      if (showCurated) {
+        const popularSlice = RAW_GAMES.slice(18, 26); // 8 games
+        const newSlice = RAW_GAMES.filter(g => g.category === 'New').slice(0, 16); // 16 games
+        const trendingSlice = RAW_GAMES.slice(35, 40); // 5 games
+        const featuredSlice = RAW_GAMES.slice(40, 60); // 20 games
+
+        document.getElementById('popular-grid').innerHTML = popularSlice.map(createGameCard).join('');
+        document.getElementById('new-grid').innerHTML = newSlice.map(createGameCard).join('');
+        document.getElementById('trending-list').innerHTML = trendingSlice.map((g, i) => createTrendingItem(g, i + 1)).join('');
+        document.getElementById('featured-grid').innerHTML = featuredSlice.map(createGameCard).join('');
+      }
+
+      let list = [...RAW_GAMES];
+      if (currentCategory === 'Favorites') {
+        list = list.filter(g => favorites.includes(g.title));
+      } else if (currentCategory === 'Popular') {
+        list = list.slice(0, 20);
+      } else if (currentCategory !== 'All') {
+        list = list.filter(g => g.category === currentCategory);
+      }
+
+      if (searchQuery) {
+        list = list.filter(g =>
+          g.title.toLowerCase().includes(searchQuery) ||
+          g.category.toLowerCase().includes(searchQuery)
+        );
+      }
+
+      document.getElementById('games-count-badge').textContent = `${list.length} Games`;
+      document.getElementById('section-title').innerHTML = `
+        <i class="uis uis-star text-gold-400"></i>
+        <span>${currentCategory === 'All' ? 'All Games' : currentCategory + ' Games'}</span>
+      `;
+
+      const grid = document.getElementById('games-grid');
+      const empty = document.getElementById('empty-state');
+      if (list.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+      } else {
+        empty.classList.add('hidden');
+        grid.innerHTML = list.map(createGameCard).join('');
+      }
+    }
+
+    // 7. FAVORITES
+    function updateFavBadges() {
+      document.getElementById('nav-fav-count').textContent = favorites.length;
+    }
+
+    function toggleFavorite(title) {
+      const idx = favorites.indexOf(title);
+      if (idx >= 0) {
+        favorites.splice(idx, 1);
+        showToast(`"${title}" dihapus dari favorit`);
+      } else {
+        favorites.push(title);
+        showToast(`"${title}" ditambahkan ke favorit`);
+      }
+      localStorage.setItem('dewathemes_favs', JSON.stringify(favorites));
+      updateFavBadges();
+      renderGames();
+      if (currentGame && currentGame.title === title) updateDetailFavBtn();
+    }
+
+    function updateDetailFavBtn() {
+      if (!currentGame) return;
+      const isFav = favorites.includes(currentGame.title);
+      document.getElementById('detail-fav-btn').innerHTML = `<i class="${isFav ? 'uis uis-heart text-rose-500' : 'uil uil-heart'} text-lg"></i>`;
+    }
+
+    function toggleCurrentGameFav() {
+      if (currentGame) toggleFavorite(currentGame.title);
+    }
+
+    // 8. DIRECT GAME EMBED & MULTI-SERVER SWITCHER
+    function getDirectEmbedUrls(game) {
+      const urls = [];
+      if (game.thumb) {
+        const direct = game.thumb.replace(/\/thumb\.(png|jpg|jpeg|webp)$/i, '/index.html');
+        urls.push(direct);
+        if (direct.includes('feed.gamelauncher.net')) {
+          urls.push(direct.replace('feed.gamelauncher.net', 'webglfeed.gamelauncher.net'));
+        } else if (direct.includes('webglfeed.gamelauncher.net')) {
+          urls.push(direct.replace('webglfeed.gamelauncher.net', 'feed.gamelauncher.net'));
+        }
+      }
+      if (game.url && !urls.includes(game.url)) urls.push(game.url);
+      return urls;
+    }
+
+    function switchEmbedServer() {
+      if (!currentEmbedList.length) return;
+      currentEmbedIdx = (currentEmbedIdx + 1) % currentEmbedList.length;
+      document.getElementById('detail-iframe').src = currentEmbedList[currentEmbedIdx];
+      document.getElementById('serverIndexText').textContent = `${currentEmbedIdx + 1}/${currentEmbedList.length}`;
+      showToast(`Beralih ke Server ${currentEmbedIdx + 1}/${currentEmbedList.length}`);
+    }
+
+    // 9. SEO & SHARE
+    function updateSeoMetadata(game) {
+      const schemaEl = document.getElementById('jsonLdSchema');
+      if (game) {
+        const desc = `Mainkan ${game.title} (${game.category}) gratis langsung di browser tanpa download di DEWATHEMES GAMES.`;
+        document.title = `${game.title} — Main Gratis | DEWATHEMES GAMES`;
+        document.getElementById('metaDescription')?.setAttribute('content', desc);
+        document.getElementById('ogTitle')?.setAttribute('content', `${game.title} — DEWATHEMES GAMES`);
+        document.getElementById('ogDescription')?.setAttribute('content', desc);
+        if (schemaEl) {
+          schemaEl.textContent = JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "VideoGame",
+            "name": game.title,
+            "genre": [game.category],
+            "applicationCategory": "Game",
+            "operatingSystem": "Web Browser",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+          });
+        }
+      } else {
+        document.title = 'DEWATHEMES GAMES - Play. Explore. Enjoy.';
+      }
+    }
+
+    async function shareGame(title) {
+      if (!title) return;
+      const shareUrl = `${window.location.origin}${window.location.pathname}#${encodeURIComponent(title)}`;
+      if (navigator.share) {
+        try { await navigator.share({ title: `${title} — DEWATHEMES GAMES`, url: shareUrl }); return; } catch (_) {}
+      }
+      try {
+        const input = document.createElement('input');
+        input.value = shareUrl;
+        document.body.appendChild(input);
+        input.select();
+        document.execCommand('copy');
+        document.body.removeChild(input);
+        showToast('Tautan game disalin!');
+      } catch (_) {
+        showToast('Gagal menyalin tautan');
+      }
+    }
+
+    // 10. EDITORIAL GENERATOR
+    function generateEditorial(game) {
+      return `
+        <p><strong>${game.title}</strong> adalah game <strong>${game.category}</strong> HTML5 pilihan di DEWATHEMES GAMES yang dirancang untuk dimainkan secara instan langsung dari browser desktop maupun smartphone tanpa perlu mengunduh file tambahan.</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+          <div class="bg-royal-950/70 border border-white/10 rounded-2xl p-4 space-y-1.5">
+            <h4 class="font-bold text-gold-400 text-xs uppercase tracking-wider flex items-center gap-1.5"><i class="uil uil-keyboard text-base"></i> Kontrol Dasar</h4>
+            <p class="text-xs text-blue-100/80">Gunakan mouse/klik kiri di PC atau sentuhan layar di HP. Beberapa game aksi juga mendukung tombol panah / WASD.</p>
+          </div>
+          <div class="bg-royal-950/70 border border-white/10 rounded-2xl p-4 space-y-1.5">
+            <h4 class="font-bold text-emerald-400 text-xs uppercase tracking-wider flex items-center gap-1.5"><i class="uil uil-lightbulb-alt text-base"></i> Tips Skor Tinggi</h4>
+            <p class="text-xs text-blue-100/80">Fokus pada ritme permainan, gunakan mode layar penuh untuk visibilitas maksimal, dan simpan ke Favorit agar mudah dimainkan kembali.</p>
+          </div>
+        </div>
+      `;
+    }
+
+    // 11. DETAIL VIEW OPEN / CLOSE
+    function openGameDetail(title) {
+      const game = RAW_GAMES.find(g => g.title === title);
+      if (!game) return;
+      currentGame = game;
+      currentEmbedList = getDirectEmbedUrls(game);
+      currentEmbedIdx = 0;
+
+      document.getElementById('games-container').classList.add('hidden');
+      document.getElementById('home').classList.add('hidden');
+      document.getElementById('game-detail-view').classList.remove('hidden');
+
+      document.getElementById('detail-breadcrumb-cat').textContent = game.category;
+      document.getElementById('detail-breadcrumb-title').textContent = game.title;
+      document.getElementById('detail-title').textContent = game.title;
+      document.getElementById('detail-cat').textContent = game.category + ' Game';
+      document.getElementById('detail-thumb').src = game.thumb;
+      document.getElementById('detail-iframe').src = currentEmbedList[0];
+      document.getElementById('serverIndexText').textContent = `1/${currentEmbedList.length}`;
+      document.getElementById('detail-editorial-content').innerHTML = generateEditorial(game);
+      updateDetailFavBtn();
+      updateSeoMetadata(game);
+      renderComments();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function closeGameDetail(scrollTop = true) {
+      const detail = document.getElementById('game-detail-view');
+      if (detail.classList.contains('hidden')) return;
+      detail.classList.add('hidden');
+      document.getElementById('detail-iframe').src = '';
+      document.getElementById('home').classList.remove('hidden');
+      document.getElementById('games-container').classList.remove('hidden');
+      currentGame = null;
+      cancelReply();
+      updateSeoMetadata(null);
+      if (scrollTop) window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openRandomGame() {
+      const g = RAW_GAMES[Math.floor(Math.random() * RAW_GAMES.length)];
+      if (g) openGameDetail(g.title);
+    }
+
+    function toggleFullscreen() {
+      const el = document.getElementById('iframe-wrapper');
+      if (!document.fullscreenElement) el.requestFullscreen?.().catch(() => showToast('Fullscreen tidak didukung'));
+      else document.exitFullscreen?.();
+    }
+
+    // 12. NESTED COMMENTS + EMOJI PICKER
+    function initEmojiPicker() {
+      const picker = document.getElementById('emoji-picker');
+      picker.innerHTML = EMOJIS.map(e =>
+        `<button type="button" onclick="insertEmoji('${e}')" class="hover:bg-royal-800 rounded-lg p-1 transition">${e}</button>`
+      ).join('');
+    }
+
+    function insertEmoji(e) {
+      const input = document.getElementById('comment-input');
+      input.value += e;
+      input.focus();
+    }
+
+    function startReply(id, name) {
+      replyingToId = id;
+      document.getElementById('reply-target-name').textContent = '@' + name;
+      document.getElementById('reply-banner').classList.remove('hidden');
+      document.getElementById('comment-input').focus();
+    }
+
+    function cancelReply() {
+      replyingToId = null;
+      document.getElementById('reply-banner').classList.add('hidden');
+    }
+
+    function toggleLikeComment(id) {
+      if (!currentGame) return;
+      const list = allComments[currentGame.title] || [];
+      for (const c of list) {
+        if (c.id === id) { c.likes = (c.likes || 0) + (c.liked ? -1 : 1); c.liked = !c.liked; break; }
+        for (const r of (c.replies || [])) {
+          if (r.id === id) { r.likes = (r.likes || 0) + (r.liked ? -1 : 1); r.liked = !r.liked; break; }
+        }
+      }
+      localStorage.setItem('dewathemes_comments', JSON.stringify(allComments));
+      renderComments();
+    }
+
+    function submitComment(e) {
       e.preventDefault();
-      searchQuery = searchInput.value;
-      updateClearBtn();
-      renderAllGrids();
-      document.getElementById('categories').scrollIntoView({ behavior: 'smooth' });
-    });
+      if (!currentGame) return;
+      const name = document.getElementById('comment-name').value.trim() || 'Gamer';
+      const text = document.getElementById('comment-input').value.trim();
+      if (!text) return;
 
-    clearSearchBtn.addEventListener('click', () => {
-      searchInput.value = '';
-      searchQuery = '';
-      updateClearBtn();
-      renderAllGrids();
-      searchInput.focus();
-    });
+      if (!allComments[currentGame.title]) allComments[currentGame.title] = [];
+      const newObj = { id: Date.now().toString(), name, text, likes: 0, liked: false, time: 'Baru saja', replies: [] };
 
-    focusSearchBtn.addEventListener('click', () => {
-      searchInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      setTimeout(() => searchInput.focus(), 300);
-    });
-
-    // Event Favorit di Navbar
-    navFavBtn.addEventListener('click', () => {
-      showFavs = !showFavs;
-      renderCategories();
-      renderAllGrids();
-      if (showFavs) {
-        showToast('Menampilkan game favorit');
+      if (replyingToId) {
+        const parent = allComments[currentGame.title].find(c => c.id === replyingToId);
+        if (parent) parent.replies.push(newObj);
+        cancelReply();
+      } else {
+        allComments[currentGame.title].unshift(newObj);
       }
-      document.getElementById('categories').scrollIntoView({ behavior: 'smooth' });
-    });
 
-    // Event Tombol View All
-    document.querySelectorAll('.view-all-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        showFavs = false;
-        activeCat = 'ALL';
-        searchQuery = '';
-        searchInput.value = '';
-        updateClearBtn();
-        renderCategories();
-        renderAllGrids();
-        allSection.scrollIntoView({ behavior: 'smooth' });
-      });
-    });
-
-    // Event Tombol Geser Slider
-    document.querySelectorAll('.slider-nav').forEach(nav => {
-      const target = document.getElementById(nav.dataset.target);
-      nav.querySelector('.slide-prev').addEventListener('click', () => {
-        target.scrollBy({ left: -target.clientWidth * 0.85, behavior: 'smooth' });
-      });
-      nav.querySelector('.slide-next').addEventListener('click', () => {
-        target.scrollBy({ left: target.clientWidth * 0.85, behavior: 'smooth' });
-      });
-    });
-
-    // Reset Filter saat State Kosong
-    document.getElementById('resetBtn').addEventListener('click', () => {
-      activeCat = 'ALL';
-      showFavs = false;
-      searchQuery = '';
-      searchInput.value = '';
-      updateClearBtn();
-      renderCategories();
-      renderAllGrids();
-    });
-
-    // Switch Tema Gelap / Terang
-    themeSwitch.addEventListener('click', () => {
-      const isDark = document.documentElement.classList.toggle('dark');
-      themeKnob.style.transform = isDark ? 'translateX(0)' : 'translateX(22px)';
-      themeKnob.innerHTML = isDark ? '<i class="uil uil-sun"></i>' : '<i class="uil uil-moon"></i>';
-    });
-
-    // Inisialisasi aman + fallback katalog agar game tetap tampil jika ada komponen lain bermasalah.
-    try {
-      renderCategories();
-      renderAllGrids();
-    } catch (error) {
-      console.error('DEWATHEMES render error:', error);
-      const categoryHost = document.getElementById('categoryList');
-      const gameHost = document.getElementById('allGamesGrid');
-      const countHost = document.getElementById('allGamesCount');
-      if (categoryHost) {
-        categoryHost.innerHTML = CATEGORIES.map(cat =>
-          '<button type="button" data-fallback-cat="' + cat.id + '" class="cat-item flex flex-col items-center justify-center min-w-[76px] py-1.5 px-2 rounded-xl text-center"><img src="./assets/kategori/' + cat.icon + '" alt="" class="w-10 h-10 object-contain mb-1"><span class="text-[11px] font-extrabold text-white">' + cat.label + '</span></button>'
-        ).join('');
-      }
-      if (gameHost) {
-        gameHost.innerHTML = GAME_CATALOG.map(g =>
-          '<article class="game-card-frame rounded-xl p-2 flex flex-col items-center text-center"><a href="./game.html?id=' + encodeURIComponent(g.id) + '" class="block w-full"><img src="' + g.img + '" alt="' + g.title + '" loading="lazy" class="w-full aspect-[4/3] object-cover rounded-lg"><h3 class="font-bold text-sm my-2">' + g.title + '</h3></a><a href="./game.html?id=' + encodeURIComponent(g.id) + '" class="btn-gold rounded-full px-5 py-2 text-xs font-bold">DETAIL GAME</a></article>'
-        ).join('');
-      }
-      if (countHost) countHost.textContent = GAME_CATALOG.length + ' Game';
-      ['popular-games','new-games','trending-games'].forEach(id => {
-        const section = document.getElementById(id);
-        if (section) section.classList.add('hidden');
-      });
-      const allSection = document.getElementById('all-games');
-      if (allSection) allSection.classList.remove('hidden');
+      localStorage.setItem('dewathemes_comments', JSON.stringify(allComments));
+      document.getElementById('comment-input').value = '';
+      document.getElementById('emoji-picker').classList.add('hidden');
+      renderComments();
     }
+
+    function renderComments() {
+      if (!currentGame) return;
+      const list = allComments[currentGame.title] || [];
+      const container = document.getElementById('comments-list');
+      let total = list.length;
+      list.forEach(c => total += (c.replies || []).length);
+      document.getElementById('comment-count').textContent = total;
+
+      if (list.length === 0) {
+        container.innerHTML = `<div class="text-center py-8 text-xs text-blue-200/60 emoji-font">Belum ada komentar. Jadilah yang pertama! 🎮</div>`;
+        return;
+      }
+
+      container.innerHTML = list.map(c => `
+        <div class="space-y-2">
+          <div class="flex gap-2.5">
+            <div class="w-8 h-8 rounded-full bg-gradient-to-br from-gold-400 to-royal-600 flex items-center justify-center text-royal-950 font-bold text-xs shrink-0">${c.name.charAt(0).toUpperCase()}</div>
+            <div class="flex-1 min-w-0">
+              <div class="text-xs leading-relaxed">
+                <span class="font-bold text-white mr-1.5">${c.name}</span>
+                <span class="text-blue-100/90 emoji-font">${c.text}</span>
+              </div>
+              <div class="flex items-center gap-3 mt-1 text-[11px] text-blue-200/60 font-semibold">
+                <span>${c.time}</span>
+                <button onclick="startReply('${c.id}','${c.name.replace(/'/g,"\\'")}')" class="hover:text-gold-400">Balas</button>
+                <button onclick="toggleLikeComment('${c.id}')" class="hover:text-rose-400 ${c.liked ? 'text-rose-500' : ''}">${c.liked ? '❤️' : '🤍'} ${c.likes || 0}</button>
+              </div>
+            </div>
+          </div>
+          ${(c.replies || []).length > 0 ? `
+            <div class="pl-10 space-y-2 border-l border-white/10 ml-4">
+              ${c.replies.map(r => `
+                <div class="flex gap-2">
+                  <div class="w-6 h-6 rounded-full bg-royal-700 flex items-center justify-center text-white font-bold text-[10px] shrink-0">${r.name.charAt(0).toUpperCase()}</div>
+                  <div class="flex-1 min-w-0">
+                    <div class="text-xs leading-relaxed">
+                      <span class="font-bold text-white mr-1.5">${r.name}</span>
+                      <span class="text-blue-100/90 emoji-font">${r.text}</span>
+                    </div>
+                    <div class="flex items-center gap-3 mt-0.5 text-[10px] text-blue-200/60 font-semibold">
+                      <span>${r.time}</span>
+                      <button onclick="toggleLikeComment('${r.id}')" class="hover:text-rose-400 ${r.liked ? 'text-rose-500' : ''}">${r.liked ? '❤️' : '🤍'} ${r.likes || 0}</button>
+                    </div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          ` : ''}
+        </div>
+      `).join('');
+    }
+
+    // 13. THEME TOGGLE
+    function toggleTheme() {
+      const html = document.documentElement;
+      const isDark = html.classList.toggle('dark');
+      const lightPill = document.getElementById('theme-pill-light');
+      const darkPill = document.getElementById('theme-pill-dark');
+      if (isDark) {
+        darkPill.className = 'w-6 h-6 rounded-full bg-gold-400 text-royal-950 flex items-center justify-center text-xs font-bold shadow transition';
+        lightPill.className = 'w-6 h-6 rounded-full flex items-center justify-center text-xs text-blue-300 transition';
+      } else {
+        lightPill.className = 'w-6 h-6 rounded-full bg-gold-400 text-royal-950 flex items-center justify-center text-xs font-bold shadow transition';
+        darkPill.className = 'w-6 h-6 rounded-full flex items-center justify-center text-xs text-blue-300 transition';
+      }
+    }
+
+    // 14. PWA SETUP
+    function setupPwa() {
+      const manifest = {
+        name: 'DEWATHEMES GAMES — HTML5 Game Hub',
+        short_name: 'DEWATHEMES',
+        start_url: './',
+        display: 'standalone',
+        background_color: '#03123d',
+        theme_color: '#051c55',
+        icons: [{
+          src: 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="40" fill="#062066"/><path d="M108 32L52 108h44l-12 52 56-76H96l12-52z" fill="#ffd700"/></svg>'),
+          sizes: '192x192',
+          type: 'image/svg+xml'
+        }]
+      };
+      const link = document.getElementById('manifestLink');
+      if (link) link.href = URL.createObjectURL(new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' }));
+
+      const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+      const popup = document.getElementById('pwaTopPopup');
+      const installBtn = document.getElementById('pwaPopupInstallBtn');
+      const closeBtn = document.getElementById('pwaPopupCloseBtn');
+      if (isStandalone || !popup) return;
+
+      closeBtn?.addEventListener('click', () => {
+        sessionStorage.setItem('dt_pwa_hide', '1');
+        popup.classList.add('hidden');
+      });
+
+      let deferredPrompt = null;
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+        if (sessionStorage.getItem('dt_pwa_hide') !== '1') popup.classList.remove('hidden');
+      });
+
+      installBtn?.addEventListener('click', async () => {
+        if (deferredPrompt) {
+          deferredPrompt.prompt();
+          const { outcome } = await deferredPrompt.userChoice;
+          if (outcome === 'accepted') popup.classList.add('hidden');
+          deferredPrompt = null;
+        } else {
+          showToast('Gunakan menu browser lalu pilih "Install / Tambah ke Layar Utama"');
+        }
+      });
+
+      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+        const sw = `self.addEventListener('install',()=>self.skipWaiting());self.addEventListener('fetch',e=>{if(e.request.method==='GET')e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request).catch(()=>r)));});`;
+        navigator.serviceWorker.register(URL.createObjectURL(new Blob([sw], { type: 'application/javascript' }))).catch(() => {});
+      }
+    }
+
+    // 15. INIT
+    window.addEventListener('DOMContentLoaded', () => {
+      renderHeroFeatured();
+      renderCategoryBar();
+      renderGames();
+      updateFavBadges();
+      initEmojiPicker();
+      setupPwa();
+    });
   </script>
 </body>
 </html>
