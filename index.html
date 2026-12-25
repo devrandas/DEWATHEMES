@@ -206,6 +206,76 @@
       #hero-featured-grid > div { padding:3px; }
       #search-section button { padding-left:11px; padding-right:11px; }
     }
+    /* Comment panel: prevent intrinsic form controls from widening the mobile layout. */
+    @media (max-width: 767px) {
+      #game-detail-view > .grid,
+      #game-detail-view > .grid > article,
+      #game-detail-view > .grid > aside {
+        width:100%;
+        max-width:100%;
+        min-width:0;
+        box-sizing:border-box;
+      }
+      #game-detail-view > .grid > aside {
+        padding:14px;
+        overflow:hidden;
+      }
+      #game-detail-view #comments-list,
+      #game-detail-view #reply-banner,
+      #game-detail-view #emoji-picker,
+      #game-detail-view #game-detail-view form,
+      #game-detail-view aside form {
+        width:100%;
+        min-width:0;
+        max-width:100%;
+        box-sizing:border-box;
+      }
+      #game-detail-view aside form input,
+      #game-detail-view aside form button {
+        min-width:0;
+        box-sizing:border-box;
+      }
+      #game-detail-view #comment-name {
+        display:block;
+        width:100%;
+        max-width:100%;
+      }
+      #game-detail-view #comment-input {
+        flex:1 1 0%;
+        width:0;
+        min-width:0;
+        max-width:100%;
+        font-size:13px;
+      }
+      #game-detail-view aside form > div {
+        display:flex;
+        width:100%;
+        min-width:0;
+        max-width:100%;
+        gap:7px;
+        padding:7px 8px 7px 10px;
+        align-items:center;
+      }
+      #game-detail-view aside form > div > button[type="button"] {
+        flex:0 0 26px;
+        width:26px;
+        padding:0;
+      }
+      #game-detail-view aside form > div > button[type="submit"] {
+        flex:0 0 auto;
+        padding:8px 12px;
+        white-space:nowrap;
+      }
+      #game-detail-view aside .text-lg { min-width:0; }
+      #game-detail-view #comment-count { flex:0 0 auto; }
+    }
+    @media (max-width: 380px) {
+      #game-detail-view > .grid > aside { padding:12px; }
+      #game-detail-view aside form > div { gap:5px; padding:6px; }
+      #game-detail-view aside form > div > button[type="submit"] { padding:7px 9px; font-size:11px; }
+      #game-detail-view #comment-input { font-size:12px; }
+    }
+
     @media (prefers-reduced-motion:reduce) {
       .lightning-glow, .game-card, .cat-pill { animation:none !important; transition:none !important; }
       html { scroll-behavior:auto !important; }
