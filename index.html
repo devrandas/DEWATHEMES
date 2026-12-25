@@ -746,10 +746,19 @@
       '🙌','👍','👎','💪','🤝','🙏','😭','😤','🤔','😴','💀','👾','🤖','🐉','🦁','⚡'
     ];
 
+    function readStoredJSON(key, fallback) {
+      try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; } catch (_) { return fallback; }
+    }
+    function escapeHTML(value) {
+      return String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+    }
+    function safeInlineArg(value) { return encodeURIComponent(String(value ?? '')).replace(/'/g, '%27'); }
     let currentCategory = 'All';
     let searchQuery = '';
-    let favorites = JSON.parse(localStorage.getItem('dewathemes_favs') || '[]');
-    let allComments = JSON.parse(localStorage.getItem('dewathemes_comments') || '{}');
+    let favorites = readStoredJSON('dewathemes_favs', []);
+    if (!Array.isArray(favorites)) favorites = [];
+    let allComments = readStoredJSON('dewathemes_comments', {});
+    if (!allComments || typeof allComments !== 'object' || Array.isArray(allComments)) allComments = {};
     let currentGame = null;
     let replyingToId = null;
     let currentEmbedList = [];
@@ -997,16 +1006,16 @@
     // 8. DIRECT GAME EMBED & MULTI-SERVER SWITCHER
     function getDirectEmbedUrls(game) {
       const urls = [];
+      const addUrl = value => { if (value && !urls.includes(value)) urls.push(value); };
+      addUrl(game.url); // Primary: explicit playable URL from the game catalog.
       if (game.thumb) {
         const direct = game.thumb.replace(/\/thumb\.(png|jpg|jpeg|webp)$/i, '/index.html');
-        urls.push(direct);
-        if (direct.includes('feed.gamelauncher.net')) {
-          urls.push(direct.replace('feed.gamelauncher.net', 'webglfeed.gamelauncher.net'));
-        } else if (direct.includes('webglfeed.gamelauncher.net')) {
-          urls.push(direct.replace('webglfeed.gamelauncher.net', 'feed.gamelauncher.net'));
+        if (direct !== game.thumb) {
+          addUrl(direct);
+          if (direct.includes('feed.gamelauncher.net')) addUrl(direct.replace('feed.gamelauncher.net', 'webglfeed.gamelauncher.net'));
+          else if (direct.includes('webglfeed.gamelauncher.net')) addUrl(direct.replace('webglfeed.gamelauncher.net', 'feed.gamelauncher.net'));
         }
       }
-      if (game.url && !urls.includes(game.url)) urls.push(game.url);
       return urls;
     }
 
@@ -1045,13 +1054,16 @@
 
     async function shareGame(title) {
       if (!title) return;
-      const shareUrl = `${window.location.origin}${window.location.pathname}#${encodeURIComponent(title)}`;
+      const shareUrl = new URL(window.location.href);
+      shareUrl.searchParams.set('game', title);
+      shareUrl.hash = '';
+      const shareLink = shareUrl.href;
       if (navigator.share) {
-        try { await navigator.share({ title: `${title} — DEWATHEMES GAMES`, url: shareUrl }); return; } catch (_) {}
+        try { await navigator.share({ title: `${title} — DEWATHEMES GAMES`, url: shareLink }); return; } catch (_) {}
       }
       try {
         const input = document.createElement('input');
-        input.value = shareUrl;
+        input.value = shareLink;
         document.body.appendChild(input);
         input.select();
         document.execCommand('copy');
@@ -1144,7 +1156,8 @@
     }
 
     function startReply(id, name) {
-      replyingToId = id;
+      replyingToId = decodeURIComponent(id);
+      name = decodeURIComponent(name);
       document.getElementById('reply-target-name').textContent = '@' + name;
       document.getElementById('reply-banner').classList.remove('hidden');
       document.getElementById('comment-input').focus();
@@ -1211,13 +1224,13 @@
             <div class="w-8 h-8 rounded-full bg-gradient-to-br from-gold-400 to-royal-600 flex items-center justify-center text-royal-950 font-bold text-xs shrink-0">${c.name.charAt(0).toUpperCase()}</div>
             <div class="flex-1 min-w-0">
               <div class="text-xs leading-relaxed">
-                <span class="font-bold text-white mr-1.5">${c.name}</span>
-                <span class="text-blue-100/90 emoji-font">${c.text}</span>
+                <span class="font-bold text-white mr-1.5">${escapeHTML(c.name || 'Gamer')}</span>
+                <span class="text-blue-100/90 emoji-font">${escapeHTML(c.text)}</span>
               </div>
               <div class="flex items-center gap-3 mt-1 text-[11px] text-blue-200/60 font-semibold">
-                <span>${c.time}</span>
-                <button onclick="startReply('${c.id}','${c.name.replace(/'/g,"\\'")}')" class="hover:text-gold-400">Balas</button>
-                <button onclick="toggleLikeComment('${c.id}')" class="hover:text-rose-400 ${c.liked ? 'text-rose-500' : ''}">${c.liked ? '❤️' : '🤍'} ${c.likes || 0}</button>
+                <span>${escapeHTML(c.time || '')}</span>
+                <button onclick="startReply('${safeInlineArg(c.id)}','${safeInlineArg(c.name || 'Gamer')}')" class="hover:text-gold-400">Balas</button>
+                <button onclick="toggleLikeComment('${safeInlineArg(c.id)}')" class="hover:text-rose-400 ${c.liked ? 'text-rose-500' : ''}">${c.liked ? '❤️' : '🤍'} ${c.likes || 0}</button>
               </div>
             </div>
           </div>
@@ -1225,15 +1238,15 @@
             <div class="pl-10 space-y-2 border-l border-white/10 ml-4">
               ${c.replies.map(r => `
                 <div class="flex gap-2">
-                  <div class="w-6 h-6 rounded-full bg-royal-700 flex items-center justify-center text-white font-bold text-[10px] shrink-0">${r.name.charAt(0).toUpperCase()}</div>
+                  <div class="w-6 h-6 rounded-full bg-royal-700 flex items-center justify-center text-white font-bold text-[10px] shrink-0">${escapeHTML(String(r.name || 'G').charAt(0).toUpperCase())}</div>
                   <div class="flex-1 min-w-0">
                     <div class="text-xs leading-relaxed">
-                      <span class="font-bold text-white mr-1.5">${r.name}</span>
-                      <span class="text-blue-100/90 emoji-font">${r.text}</span>
+                      <span class="font-bold text-white mr-1.5">${escapeHTML(r.name || 'Gamer')}</span>
+                      <span class="text-blue-100/90 emoji-font">${escapeHTML(r.text)}</span>
                     </div>
                     <div class="flex items-center gap-3 mt-0.5 text-[10px] text-blue-200/60 font-semibold">
-                      <span>${r.time}</span>
-                      <button onclick="toggleLikeComment('${r.id}')" class="hover:text-rose-400 ${r.liked ? 'text-rose-500' : ''}">${r.liked ? '❤️' : '🤍'} ${r.likes || 0}</button>
+                      <span>${escapeHTML(r.time || '')}</span>
+                      <button onclick="toggleLikeComment('${safeInlineArg(r.id)}')" class="hover:text-rose-400 ${r.liked ? 'text-rose-500' : ''}">${r.liked ? '❤️' : '🤍'} ${r.likes || 0}</button>
                     </div>
                   </div>
                 </div>
@@ -1245,11 +1258,11 @@
     }
 
     // 13. THEME TOGGLE
-    function toggleTheme() {
-      const html = document.documentElement;
-      const isDark = html.classList.toggle('dark');
+    function syncThemeControls() {
+      const isDark = document.documentElement.classList.contains('dark');
       const lightPill = document.getElementById('theme-pill-light');
       const darkPill = document.getElementById('theme-pill-dark');
+      if (!lightPill || !darkPill) return;
       if (isDark) {
         darkPill.className = 'w-6 h-6 rounded-full bg-gold-400 text-royal-950 flex items-center justify-center text-xs font-bold shadow transition';
         lightPill.className = 'w-6 h-6 rounded-full flex items-center justify-center text-xs text-blue-300 transition';
@@ -1257,6 +1270,16 @@
         lightPill.className = 'w-6 h-6 rounded-full bg-gold-400 text-royal-950 flex items-center justify-center text-xs font-bold shadow transition';
         darkPill.className = 'w-6 h-6 rounded-full flex items-center justify-center text-xs text-blue-300 transition';
       }
+    }
+    function initTheme() {
+      const savedTheme = localStorage.getItem('dewathemes_theme');
+      document.documentElement.classList.toggle('dark', savedTheme !== 'light');
+      syncThemeControls();
+    }
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem('dewathemes_theme', isDark ? 'dark' : 'light');
+      syncThemeControls();
     }
 
     // 14. PWA SETUP
@@ -1307,19 +1330,25 @@
       });
 
       if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-        const sw = `self.addEventListener('install',()=>self.skipWaiting());self.addEventListener('fetch',e=>{if(e.request.method==='GET')e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request).catch(()=>r)));});`;
-        navigator.serviceWorker.register(URL.createObjectURL(new Blob([sw], { type: 'application/javascript' }))).catch(() => {});
+        navigator.serviceWorker.register('./sw.js?v=25', { scope: './' })
+          .catch(() => showToast('Mode offline belum tersedia. Game online tetap bisa dimainkan.'));
       }
     }
 
     // 15. INIT
     window.addEventListener('DOMContentLoaded', () => {
+      initTheme();
       renderHeroFeatured();
       renderCategoryBar();
       renderGames();
       updateFavBadges();
       initEmojiPicker();
       setupPwa();
+      const sharedGame = new URLSearchParams(window.location.search).get('game');
+      if (sharedGame) {
+        const match = RAW_GAMES.find(game => game.title.toLowerCase() === sharedGame.toLowerCase());
+        if (match) openGameDetail(match.title);
+      }
     });
   </script>
 </body>
