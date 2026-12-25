@@ -1,5 +1,5 @@
-const CACHE_NAME = "dewathemes-shell-v24";
-const SHELL_URLS = ["/", "/index.html", "/manifest.webmanifest", "/favicon.svg", "/assets/logo.webp", "/assets/splash.webp", "/assets/kategori/New.png", "/assets/kategori/Logical.png"];
+const CACHE_NAME = "dewathemes-shell-v25";
+const SHELL_URLS = ["/", "/index.html"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
@@ -34,7 +34,7 @@ self.addEventListener("fetch", (event) => {
           }
           return response;
         })
-        .catch(() => caches.match("/") || caches.match("/index.html"))
+        .catch(async () => (await caches.match("/")) || (await caches.match("/index.html")) || Response.error())
     );
     return;
   }
