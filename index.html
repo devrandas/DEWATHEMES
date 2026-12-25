@@ -1478,7 +1478,7 @@
     function setupPwa() {
       // Always register the real same-origin service worker, including standalone mode.
       if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-        navigator.serviceWorker.register('./sw.js?v=28', { scope: './' })
+        navigator.serviceWorker.register('./sw.js?v=29', { scope: './' })
           .catch(() => showToast('Mode offline belum tersedia. Game online tetap bisa dimainkan.'));
       }
 
