@@ -1,4 +1,4 @@
-const CACHE_NAME = "dewathemes-shell-v26";
+const CACHE_NAME = "dewathemes-shell-v27";
 const SHELL_URLS = ["/", "/index.html"];
 
 self.addEventListener("install", (event) => {
