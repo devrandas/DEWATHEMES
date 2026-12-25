@@ -451,7 +451,7 @@
           src=""
           class="w-full h-full border-0"
           allow="fullscreen; autoplay; gamepad"
-          sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
+          sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-pointer-lock"
           loading="eager"
         ></iframe>
       </div>
@@ -1127,6 +1127,11 @@
       currentGame = null;
       cancelReply();
       updateSeoMetadata(null);
+      const cleanUrl = new URL(window.location.href);
+      if (cleanUrl.searchParams.has('game')) {
+        cleanUrl.searchParams.delete('game');
+        history.replaceState({}, '', cleanUrl);
+      }
       if (scrollTop) window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -1221,7 +1226,7 @@
       container.innerHTML = list.map(c => `
         <div class="space-y-2">
           <div class="flex gap-2.5">
-            <div class="w-8 h-8 rounded-full bg-gradient-to-br from-gold-400 to-royal-600 flex items-center justify-center text-royal-950 font-bold text-xs shrink-0">${c.name.charAt(0).toUpperCase()}</div>
+            <div class="w-8 h-8 rounded-full bg-gradient-to-br from-gold-400 to-royal-600 flex items-center justify-center text-royal-950 font-bold text-xs shrink-0">${escapeHTML(String(c.name || 'G').charAt(0).toUpperCase())}</div>
             <div class="flex-1 min-w-0">
               <div class="text-xs leading-relaxed">
                 <span class="font-bold text-white mr-1.5">${escapeHTML(c.name || 'Gamer')}</span>
